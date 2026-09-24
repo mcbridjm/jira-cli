@@ -1,0 +1,1611 @@
+Key:         EAWM-7327
+URL:         https://jira.devops.va.gov/browse/EAWM-7327
+Type:        Epic
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of all MAS Training Documents
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the PDF format of new MAS Training Documents
+
+*So that* the final versions of Maximo Application Suite (MAS) Training Documents display, function, and read correctly when accessed by all MAS User Guide audiences on the MAS Cloud SharePoint site.
+
+*Description:*┬á
+
+Maximo Application Suite - Manage offers functionality for the functional community to use asset management processes, which can be complex and intimidating for some users. The Training Team creates comprehensive Training Documents that walk the communities through MAS processes, step-by-step, and provide clear instructions and examples. These documents are created, peer reviewed, and updated in Microsoft Word before being converted to a PDF format. During the conversion process, some data and details may change slightly or pass through to the PDF that makes the new documents challenging for some readers and users. To address this, I need to check each new PDF for accessibility and other document properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+
+*Complexity:* The complexity of this epic is low to moderate, as it involves the review of multiple user-friendly documents covering various aspects of Maximo Application Suite - Manage. Complexity may vary among the individual user stories within the epic based on the documents' accessibility features to be enhanced or corrected.
+
+*In Scope:*
+ * Running accessibility features of Microsoft Word and Adobe Acrobat Pro on the master MAS training documents
+ * Reviewing and updating relevant sections of the MAS documents in MS Word and Adobe Acrobat Pro
+ * Developing a plan to maintain and update accessibility features of the MAS training documents on an ongoing basis
+
+*Out of Scope:*
+ * Changes to the underlying MAS system functionality or workflows
+ * Updates to other sections of the EAWM Maximo documentation that are not relevant to the MAS Manage implementation
+
+*Non-Functional Requirements:*
+ * The updated user guides should be easily accessible and viewable by users.
+ * The updates should not affect the system's performance or response time.
+----------------------------------------
+Key:         EAWM-6881
+URL:         https://jira.devops.va.gov/browse/EAWM-6881
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      id=40177 name=Sprint 139 state=CLOSED
+Summary:     Defect 22 / TS018652639 | Make Ticket Templates Page Accessible via Keyboard Interface
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* a User with a disability to be able to access all functionality of the Ticket Templates page using a keyboard interface, without requiring a mouse, 
+
+*so that:* they can use the page independently and efficiently.
+
+*Description:*
+
+The Ticket Templates page has certain actions that can only be activated by using a mouse, which makes it inaccessible to users who rely on a keyboard interface. This includes users who are blind or have low vision, and those who have mobility or dexterity impairments that make it difficult to use a mouse.
+
+*Complexity:* High
+
+*Volume:* Medium/High
+
+*Risk:* Medium (if not done correctly, it may impact the accessibility of the page and create usability issues for users with disabilities)
+
+*Dependencies:*
+
+* Knowledge of accessibility guidelines and standards (WCAG 2.1)
+* Familiarity with assistive technologies (screen readers, etc.)
+* Input and feedback from users with disabilities
+----------------------------------------
+Key:         EAWM-7335
+URL:         https://jira.devops.va.gov/browse/EAWM-7335
+Type:        Story
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of PDF - Job Aids
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the PDF format of new MAS Job Aids
+
+*So that* the final versions of Maximo Application Suite (MAS) Job Aids display, function, and read correctly when accessed by all MAS Job Aids audiences on the MAS Cloud SharePoint site.
+
+*Description:*
+
+Maximo Application Suite - Manage offers functionality for the functional communities to use asset management processes, which can be complex and intimidating for some users. The Training Team creates comprehensive Job Aids that walk the MAS users through MAS processes, step-by-step, and provide clear instructions and examples. These documents are created, peer reviewed, and updated in Microsoft Word before being converted to a PDF format. During the conversion process, some data and details may change slightly or pass through to the PDF that makes the new documents challenging for some readers and users. To address this, I need to check each new PDF for accessibility and other document properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+----------------------------------------
+Key:         EAWM-7336
+URL:         https://jira.devops.va.gov/browse/EAWM-7336
+Type:        Story
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of .mp4 - Training Videos
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the MAS Training Videos (.mp4 files)
+
+*So that* the final versions of Maximo Application Suite (MAS) training videos include features that display, function, and read correctly when accessed by all MAS audiences on the MAS Cloud SharePoint site.
+
+*Description:*
+
+Maximo Application Suite - Manage offers functionality for the functional communities to use asset management processes, which can be complex and intimidating for some users. The Training Team creates Training Videos that walk the communities through MAS processes, step-by-step, and provide clear instructions and examples. During the recording and finishing process, some data and details (such as captions and transcripts) are automatically generated, sometimes resulting in missing words, inexact text, or miscommunications. To address this, I need to check each new Training Video for accessibility and other file properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+----------------------------------------
+Key:         EAWM-7330
+URL:         https://jira.devops.va.gov/browse/EAWM-7330
+Type:        Story
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of PDF - HTM User Guides
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the PDF format of new MAS HTM User Guides
+
+*So that* the final versions of Maximo Application Suite (MAS) HTM User Guides display, function, and read correctly when accessed by all MAS User Guide audiences on the MAS Cloud SharePoint site.
+
+*Description:*
+
+Maximo Application Suite - Manage offers functionality for the HTM community to use asset management processes, which can be complex and intimidating for some users. The Training Team creates comprehensive User Guides that walk the HTM community through MAS processes, step-by-step, and provide clear instructions and examples. These documents are created, peer reviewed, and updated in Microsoft Word before being converted to a PDF format. During the conversion process, some data and details may change slightly or pass through to the PDF that makes the new documents challenging for some readers and users. To address this, I need to check each new PDF for accessibility and other document properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+----------------------------------------
+Key:         EAWM-7332
+URL:         https://jira.devops.va.gov/browse/EAWM-7332
+Type:        Story
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of PDF - FM User Guides
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the PDF format of new MAS FM User Guides
+
+*So that* the final versions of Maximo Application Suite (MAS) FM User Guides display, function, and read correctly when accessed by all MAS User Guide audiences on the MAS Cloud SharePoint site.
+
+*Description:*
+
+Maximo Application Suite - Manage offers functionality for the FM community to use asset management processes, which can be complex and intimidating for some users. The Training Team creates comprehensive User Guides that walk the FM community through MAS processes, step-by-step, and provide clear instructions and examples. These documents are created, peer reviewed, and updated in Microsoft Word before being converted to a PDF format. During the conversion process, some data and details may change slightly or pass through to the PDF that makes the new documents challenging for some readers and users. To address this, I need to check each new PDF for accessibility and other document properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+----------------------------------------
+Key:         EAWM-7333
+URL:         https://jira.devops.va.gov/browse/EAWM-7333
+Type:        Story
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of PDF - EPS User Guides
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the PDF format of new MAS EPS User Guides
+
+*So that* the final versions of Maximo Application Suite (MAS) EPS User Guides display, function, and read correctly when accessed by all MAS User Guide audiences on the MAS Cloud SharePoint site.
+
+*Description:*
+
+Maximo Application Suite - Manage offers functionality for the EPS community to use asset management processes, which can be complex and intimidating for some users. The Training Team creates comprehensive User Guides that walk the EPS community through MAS processes, step-by-step, and provide clear instructions and examples. These documents are created, peer reviewed, and updated in Microsoft Word before being converted to a PDF format. During the conversion process, some data and details may change slightly or pass through to the PDF that makes the new documents challenging for some readers and users. To address this, I need to check each new PDF for accessibility and other document properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+----------------------------------------
+Key:         EAWM-7331
+URL:         https://jira.devops.va.gov/browse/EAWM-7331
+Type:        Story
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of PDF - PPM User Guides
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the PDF format of new MAS PPM User Guides
+
+*So that* the final versions of Maximo Application Suite (MAS) PPM User Guides display, function, and read correctly when accessed by all MAS User Guide audiences on the MAS Cloud SharePoint site.
+
+*Description:*
+
+Maximo Application Suite - Manage offers functionality for the PPM community to use asset management processes, which can be complex and intimidating for some users. The Training Team creates comprehensive User Guides that walk the PPM community through MAS processes, step-by-step, and provide clear instructions and examples. These documents are created, peer reviewed, and updated in Microsoft Word before being converted to a PDF format. During the conversion process, some data and details may change slightly or pass through to the PDF that makes the new documents challenging for some readers and users. To address this, I need to check each new PDF for accessibility and other document properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+----------------------------------------
+Key:         EAWM-7337
+URL:         https://jira.devops.va.gov/browse/EAWM-7337
+Type:        Story
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of PDF - OIG Job Aids
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the PDF format of new MAS OIG Job Aids
+
+*So that* the final versions of Maximo Application Suite (MAS) OIG Job Aids display, function, and read correctly when accessed by all MAS Job Aids audiences on the MAS Cloud SharePoint site.
+
+*Description:*
+
+Maximo Application Suite - Manage offers functionality for the OIG community to use asset management processes, which can be complex and intimidating for some users. The Training Team creates comprehensive Job Aids that walk the OIG community through MAS processes, step-by-step, and provide clear instructions and examples. These documents are created, peer reviewed, and updated in Microsoft Word before being converted to a PDF format. During the conversion process, some data and details may change slightly or pass through to the PDF that makes the new documents challenging for some readers and users. To address this, I need to check each new PDF for accessibility and other document properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+----------------------------------------
+Key:         EAWM-7334
+URL:         https://jira.devops.va.gov/browse/EAWM-7334
+Type:        Story
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Check accessibility of PDF - ITAM User Guides
+Description:
+*As a* member of the EAWM Training Team
+
+*I want to* check the accessibility and details of the PDF format of new MAS ITAM User Guides
+
+*So that* the final versions of Maximo Application Suite (MAS) ITAM User Guides display, function, and read correctly when accessed by all MAS User Guide audiences on the MAS Cloud SharePoint site.
+
+*Description:*
+
+Maximo Application Suite - Manage offers functionality for the ITAM community to use asset management processes, which can be complex and intimidating for some users. The Training Team creates comprehensive User Guides that walk the ITAM community through MAS processes, step-by-step, and provide clear instructions and examples. These documents are created, peer reviewed, and updated in Microsoft Word before being converted to a PDF format. During the conversion process, some data and details may change slightly or pass through to the PDF that makes the new documents challenging for some readers and users. To address this, I need to check each new PDF for accessibility and other document properties before posting to a wider audience on the new MAS Cloud SharePoint site.
+----------------------------------------
+Key:         EAWM-7485
+URL:         https://jira.devops.va.gov/browse/EAWM-7485
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Validate Video Accessibility and Set Read-Only Passwords
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the Training Videos and set read-only passwords to ensure the videos are accessible and secure.
+
+*Description:*
+
+To ensure that the Training Videos are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the videos and prevent unauthorized playback or editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the Training Videos)
+
+*Dependencies:*
+
+* Access to the Training Videos and the video hosting platform or content management system.
+* Access to an accessibility checker tool compatible with the video hosting platform or content management system.
+* Input and feedback from stakeholders on the requirements and expectations of the Training Videos.
+
+By validating the accessibility of the Training Videos and setting read-only passwords, we can ensure that the videos are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-7480
+URL:         https://jira.devops.va.gov/browse/EAWM-7480
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Validate PDF Accessibility and Set Read-Only Passwords
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the PDF User Guides for functional communities and set read-only passwords to ensure the documents are accessible and secure.
+
+*Description:*
+
+To ensure that the User Guides for functional communities are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the documents and prevent unauthorized editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the User Guides)
+
+*Dependencies:*
+
+* Access to the PDF User Guides for functional communities.
+* Access to an accessibility checker tool.
+* Input and feedback from stakeholders on the requirements and expectations of the PDF User Guides.
+
+By validating the accessibility of the PDF User Guides and setting read-only passwords, we can ensure that the documents are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-7476
+URL:         https://jira.devops.va.gov/browse/EAWM-7476
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Validate PDF Accessibility and Set Read-Only Passwords
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the PDF User Guides for functional communities and set read-only passwords to ensure the documents are accessible and secure.
+
+*Description:*
+
+To ensure that the User Guides for functional communities are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the documents and prevent unauthorized editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the User Guides)
+
+*Dependencies:*
+
+* Access to the PDF User Guides for functional communities.
+* Access to an accessibility checker tool.
+* Input and feedback from stakeholders on the requirements and expectations of the PDF User Guides.
+
+By validating the accessibility of the PDF User Guides and setting read-only passwords, we can ensure that the documents are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-7479
+URL:         https://jira.devops.va.gov/browse/EAWM-7479
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Validate PDF Accessibility and Set Read-Only Passwords
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the PDF User Guides for functional communities and set read-only passwords to ensure the documents are accessible and secure.
+
+*Description:*
+
+To ensure that the User Guides for functional communities are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the documents and prevent unauthorized editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the User Guides)
+
+*Dependencies:*
+
+* Access to the PDF User Guides for functional communities.
+* Access to an accessibility checker tool.
+* Input and feedback from stakeholders on the requirements and expectations of the PDF User Guides.
+
+By validating the accessibility of the PDF User Guides and setting read-only passwords, we can ensure that the documents are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-7477
+URL:         https://jira.devops.va.gov/browse/EAWM-7477
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Validate PDF Accessibility and Set Read-Only Passwords
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the PDF User Guides for functional communities and set read-only passwords to ensure the documents are accessible and secure.
+
+*Description:*
+
+To ensure that the User Guides for functional communities are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the documents and prevent unauthorized editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the User Guides)
+
+*Dependencies:*
+
+* Access to the PDF User Guides for functional communities.
+* Access to an accessibility checker tool.
+* Input and feedback from stakeholders on the requirements and expectations of the PDF User Guides.
+
+By validating the accessibility of the PDF User Guides and setting read-only passwords, we can ensure that the documents are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-7478
+URL:         https://jira.devops.va.gov/browse/EAWM-7478
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Validate PDF Accessibility and Set Read-Only Passwords
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the PDF User Guides for functional communities and set read-only passwords to ensure the documents are accessible and secure.
+
+*Description:*
+
+To ensure that the User Guides for functional communities are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the documents and prevent unauthorized editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the User Guides)
+
+*Dependencies:*
+
+* Access to the PDF User Guides for functional communities.
+* Access to an accessibility checker tool.
+* Input and feedback from stakeholders on the requirements and expectations of the PDF User Guides.
+
+By validating the accessibility of the PDF User Guides and setting read-only passwords, we can ensure that the documents are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-7483
+URL:         https://jira.devops.va.gov/browse/EAWM-7483
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Validate PDF Accessibility and Set Read-Only Passwords
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the PDF User Guides for functional communities and set read-only passwords to ensure the documents are accessible and secure.
+
+*Description:*
+
+To ensure that the User Guides for functional communities are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the documents and prevent unauthorized editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the User Guides)
+
+*Dependencies:*
+
+* Access to the PDF User Guides for functional communities.
+* Access to an accessibility checker tool.
+* Input and feedback from stakeholders on the requirements and expectations of the PDF User Guides.
+
+By validating the accessibility of the PDF User Guides and setting read-only passwords, we can ensure that the documents are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-6929
+URL:         https://jira.devops.va.gov/browse/EAWM-6929
+Type:        Story
+Status:      Closed
+Assignee:    Adam Schaefer
+Sprint:      id=36450 name=EAWM Sprint 133 state=CLOSED
+Summary:     MAS admin page shows a black screen / spinning wheel and is longer accessible in PPD (other pods appear unaffected)
+Description:
+MAS admin page shows a black screen / spinning wheel and is longer accessible in PPD (other pods appear unaffected)
+
+┬á
+
+!image-2025-03-14-08-41-11-517.png|width=748,height=260!
+
+┬á
+
+Proposed steps:
+
+┬á
+
+Perform must-gather
+{code:java}
+mas must-gather -d /u01/must-gather --mas-instance-ids masppd --extra-namespaces vlp-max-mongodb-stg{code}
+┬á
+
+Open ticket with IBM support
+Comments:
+  [Adam Schaefer] Stale containers had also filled /var. Removed all stale mas-cli container builds to free space.
+
+┬á
+
+Had to run the below truncation to get enough space to run the prune
+{code:java}
+dzdo truncate s 0 /var/lib/containers/storage/overlaycontainers/<container-id>/userdata/ctr.log┬á{code}
+This freed up 11GB
+{code:java}
+dzdo podman system prune -a{code}
+┬á
+  [Adam Schaefer] Created TS018751565
+----------------------------------------
+Key:         EAWM-7484
+URL:         https://jira.devops.va.gov/browse/EAWM-7484
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     **Subtask:** Validate PDF Accessibility and Set Read-Only Passwords for Job Aids
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the PDF Job Aids for functional communities and set read-only passwords to ensure the documents are accessible and secure.
+
+*Description:*
+
+To ensure that the Job Aids for functional communities are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the documents and prevent unauthorized editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the Job Aids)
+
+*Dependencies:*
+
+* Access to the PDF Job Aids for functional communities.
+* Access to an accessibility checker tool.
+* Input and feedback from stakeholders on the requirements and expectations of the PDF Job Aids.
+
+By validating the accessibility of the PDF Job Aids and setting read-only passwords, we can ensure that the documents are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-7486
+URL:         https://jira.devops.va.gov/browse/EAWM-7486
+Type:        Sub-task
+Status:      Closed
+Assignee:    Beverly Baccala
+Sprint:      (none)
+Summary:     Validate PDF Accessibility and Set Read-Only Passwords for OIG Job Aids
+Description:
+*As a:* Quality Assurance Engineer
+
+*I want:* to validate the accessibility of the PDF Job Aids for the OIG community and set read-only passwords to ensure the documents are accessible and secure.
+
+*Description:*
+
+To ensure that the Job Aids for functional communities are accessible to all users, I need to validate their accessibility features. Additionally, to maintain the integrity of the documents and prevent unauthorized editing, I will set read-only passwords.
+
+*Complexity:* Low
+
+*Volume:* Low
+
+*Risk:* Low (if not done correctly, it may cause accessibility issues for some users, but it will not impact the overall functionality of the Job Aids)
+
+*Dependencies:*
+
+* Access to the PDF Job Aids for functional communities.
+* Access to an accessibility checker tool.
+* Input and feedback from stakeholders on the requirements and expectations of the PDF Job Aids.
+
+By validating the accessibility of the PDF Job Aids and setting read-only passwords, we can ensure that the documents are accessible to all users and maintain their integrity.
+----------------------------------------
+Key:         EAWM-6883
+URL:         https://jira.devops.va.gov/browse/EAWM-6883
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      id=40178 name=Sprint 140 state=CLOSED
+Summary:     Defect 24 / TS018652738 | Improve Accessibility of IBM Maximo Application Suite Homepage
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to be able to help a User with a disability navigate the IBM Maximo Application Suite homepage in a way that preserves meaning and operability, 
+
+*so that:* I can easily access the content and functionality of the page.
+
+*Description:*
+
+When I try to navigate to a new page, the focus automatically shifts to the first form field box, skipping the content within the navigational panel. This makes it difficult for me to access the additional content on the page, and may cause me to miss important information.
+
+*Complexity:* Medium
+
+*Volume:* Medium
+
+*Risk:* Low
+
+*Dependencies:*
+
+* Knowledge of accessibility guidelines and standards (WCAG 2.1)
+* Familiarity with IBM Maximo Application Suite homepage and its functionality
+* Input and feedback from users with disabilities
+
+By addressing this defect, we can improve the accessibility of the IBM Maximo Application Suite homepage and make it easier for users with disabilities to navigate and access the content and functionality of the page.
+Comments:
+  [Julian Stoudmire] IBM Product Support Response 3/13
+
+Development team provided the following update:
+
+┬á
+
+"{_}By design, focus is placed on the first focusable element within the main page. To change this behavior would require a redesign that cannot be done within the scope of an APAR. An enhancement request/idea would need to be submitted to change the design.{_}"
+
+┬á
+
+Here's the link to the IDEAS Portal (formerly RFE):┬á[https://ibm-ai-apps.ideas.ibm.com|https://ibm-ai-apps.ideas.ibm.com/]
+  [Julian Stoudmire] Next step forward is to submit a change of design to IDEAS Portal.┬á
+----------------------------------------
+Key:         EAWM-7806
+URL:         https://jira.devops.va.gov/browse/EAWM-7806
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     Resolve Screen Reader Spacing Issues for Improved Accessibility
+Description:
+*As a:*┬áAccessibility Specialist
+
+*I want:* to fix the issue where on ASSET page we see screen reader spacing issues that can result in issues with JAWS┬á
+
+*so that:*┬áusers with disabilities can navigate the product easily and effectively.
+
+*Description:*
+
+The current issue of the Asset page field┬á taking space out resulting into 1 field line when screen reader is on affecting JAWS. However, not visually issues occur either way if┬á properties are turned on/off making it difficult to for users and JAWS. This issue needs to be fixed to ensure that the product is accessible to all users, including those with disabilities. This issue is a UI problem is that is caused when the system property is turned on. The Case number is TS020474298
+
+*Complexity:*┬áMedium
+
+*Volume:*┬áMedium
+
+*Risk:*┬áLow
+----------------------------------------
+Key:         EAWM-2483
+URL:         https://jira.devops.va.gov/browse/EAWM-2483
+Type:        Story
+Status:      Closed
+Assignee:    Adam Schaefer
+Sprint:      id=8358 name=EAWM Sprint 45 state=CLOSED
+Summary:     Determine if iptables command can be made accessible to open one-off time limited firewall rule (Oracle)
+Description:
+IPtables is being brought back in-service in EAWM environments. However, some functions the team uses that would normally be blocked by a firewall, are allowed. Investigate opening iptables rules via Jenkins shell execution that would +temporarily+ open a firewall rule for Oracle access to a single IP per execution (specifically ports 1591-1599 on the Oracle servers).
+
+┬á
+
+┬á
+Comments:
+  [Adam Schaefer] The following commands would likely work when called as part of a simple Jenkins shell script:
+
+┬á
+
+┬á
+{code:java}
+#!/bin/sh
+#Open the rule
+dzdo firewall-cmd --zone=max_network --add-source=10.238.177.136/32
+#Sleep for 12 hours
+sleep 43200
+#Remove the rule
+dzdo firewall-cmd --zone=max_network --remove-source=10.238.177.136/32 {code}
+┬á
+  [Macklin Mcbride] CHeckin require with AITC - ROTHs
+----------------------------------------
+Key:         EAWM-6888
+URL:         https://jira.devops.va.gov/browse/EAWM-6888
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      id=40177 name=Sprint 139 state=CLOSED
+Summary:     Defect 29 / TS018652968 | Improve Accessibility on IBM Maximo Application Suite Homepage
+Description:
+*As a:* Accessibility Specialist assisting a User with visual impairment using assistive technologies
+
+*I want:* the IBM Maximo Application Suite homepage to automatically announce only essential information on page load, such as the page title or main heading, and allow me to navigate the content at my own pace, 
+
+*so that:* I can use the application independently and efficiently.
+
+*Description:*
+
+Currently, when I refresh the web application, my screen reader (JAWS) reads all the headers, list items, and other content on the page without allowing me to control the flow of information. This is overwhelming and makes it difficult for me to navigate the application. I need the application to manage focus properly on page load, announcing only essential information first, so that I can navigate the content at my own pace.
+
+*Complexity:* Medium
+
+*Volume:* Medium
+
+*Risk:* Medium (if not done correctly, it may impact the usability of the application for users with visual impairments)
+
+*Dependencies:*
+
+* Knowledge of accessibility standards and best practices.
+* Experience with assistive technologies, such as JAWS.
+* Input and feedback from users with visual impairments.
+----------------------------------------
+Key:         EAWM-537
+URL:         https://jira.devops.va.gov/browse/EAWM-537
+Type:        Story
+Status:      Closed
+Assignee:    Unassigned
+Sprint:      (none)
+Summary:     Investigate the following class file which appears to contain an erroneous reference to the Maximo Accessibility Help Page.
+Description:
+
+We originally thought this might be as simple as changing a URL, but the URL is a combination of system properties to allow language / other options to be linked back to the ibm.com website.  We believe a change needs to be made to insert /SSLKT6_7.6.1/ into the path of the accessibility link (see screenshot). Otherwise, Maximo is sending users to an invalid link.
+
+
+
+ !screenshot-1.png|thumbnail! 
+
+
+Investigate the attached class file:
+
+
+https://www.ibm.com/support/knowledgecenter/en/com.ibm.mam.doc/overview/c_accessibility_statement.html?origURL=com.ibm.mam.doc/overview/c_accessibility_statement.html
+
+
+to: 
+
+https://www.ibm.com/support/knowledgecenter/en/SSLKT6_7.6.1/com.ibm.mam.doc/overview/c_accessibility_statement.html
+
+then recompile and provide back.
+
+
+
+Comments:
+  [Richard Smith(VA,Ctr)] Recompiled with new link. Provided to Adam for testing.
+  [Adam Schaefer] I have the class posted to github in our Maximo overlay file ([https://github.com/department-of-veterans-affairs/eawm-maxoverlay/tree/master/maximo/applications/maximo/maximouiweb/webmodule/WEB-INF/classes/psdi/webclient/controls)]
+
+┬á
+
+We tried deploying the class to DEMO. We still seem to be calling the previous link. [~a461501]┬ácould you take a look? Enable the screen reader for your ID (in the Security->Users application) and try clicking the link in the header (logout/log back in to see it).
+
+┬á
+
+It is pointing here (error)... Not sure if we didn't get the right class for the link or something else is causing it to not get called.
+
+[http://www.ibm.com/support/knowledgecenter//com.ibm.mam.doc/overview/c_accessibility_statement.html?lang=en]
+
+┬á
+  [Adam Schaefer] Note this is in the DEMO environment [https://maxdemo.eawm.aac.va.gov/maximo]
+
+┬á
+  [Richard Smith(VA,Ctr)] interesting. It did change the link a little. Shows two slashes where I added the other piece. Will investigate further.┬á
+----------------------------------------
+Key:         EAWM-590
+URL:         https://jira.devops.va.gov/browse/EAWM-590
+Type:        Story
+Status:      Closed
+Assignee:    Unassigned
+Sprint:      (none)
+Summary:     ENABLER - Create process to push DEV cclass Maximo MIF flat-file output files to a group accessible CIFS share to support data loading activities
+Description:
+{noformat}
+RATIONAL Story: 1277667
+
+STATUS       : New
+IMPACT       : Moderate
+SEVERITY     : Medium
+REPORTED BY  : Unassigned
+CREATED BY   : Schaefer, Adam P. (IBM)
+CREATION DATE: 06/17/2020 09:40
+OWNED BY     : Schaefer, Adam P. (IBM)
+MODIFIED BY  : Schaefer, Adam P. (IBM)
+MODIFIED DATE: 06/17/2020 09:41
+PLANNED FOR  : Product Backlog
+APPROVALS    : None
+
+DESCRIPTION:
+
+This job will describe the Infrastructure integration hook to push files to a Windows CIFS share from Linux. 
+
+Bob requests a specific directory:
+
+\\vaausmaxrds80\Conversion\Scripts\Bob\BAC\Data
+ 
+
+To make this useful to others, we could write a push script that synchronizes the linux MIF directories back to Windows so that the team can view them. 
+ 
+
+
+COMMENTS:
+
+1. Schaefer, Adam P. (IBM) - Jun 17, 2020, 9:40 AM
+Copied from work item 1274712.
+
+
+{noformat}
+----------------------------------------
+Key:         EAWM-509
+URL:         https://jira.devops.va.gov/browse/EAWM-509
+Type:        Bug
+Status:      Closed
+Assignee:    Adam Schaefer
+Sprint:      id=3712 name=EAWM Sprint 22 state=CLOSED
+Summary:     Placeholder Defect - A user is having difficulty accessing Maximo possibly due to an accessibility defect. Work with the 508 office to work with the user and correct this defect
+Description:
+Due to concerns over privacy, additional details will not be captured here. However, Service Now has details on this incident. See INC12208946.
+
+Helpdesk is not to interact with this user directly, rather, troubleshooting should be coordinated with the 508 office POC.
+
+┬á
+
+┬á
+Comments:
+  [Adam Schaefer] ┬á[~a296689] -
+
+┬á
+
+With the 508 related release on 11/16/20 (which fixes the accesssibility link at the top of the screen with this setting).... requesting permission to turn the screen reader on for this user.
+  [John Cox] Approved as written.┬á Please proceed.
+  [Adam Schaefer] [~a296689]┬áAdded the screen reader option as approved.
+
+┬á
+
+┬á
+
+I am however noticing something... this user has not logged in at all since 2018.... That doesn't seem right...
+  [Adam Schaefer] Contacted 508 office w/ support from SPT to report findings. Remediations for immediate relief won't be felt if the user cannot access Maximo at all.
+  [Adam Schaefer] There are no actionable tasks on the placeholder defect that are not covered by the existing 508 defects under the 508 epic. A new defect will be opened this sprint if an item specific to this user's issue needs to be planned. A check yesterday indicates this user has still not attemtped a login to Maximo since 2018 (or made an attempt that reached Maximo with their userid).
+  [Adam Schaefer] Closing this portion of the 508 issue as there is no user contact requested or needed at this time. Defects uncovered are still being processed and are not directly related to the user's query.
+
+┬á
+
+The user has not hit Maximo via SSOi since 2018.
+----------------------------------------
+Key:         EAWM-944
+URL:         https://jira.devops.va.gov/browse/EAWM-944
+Type:        Story
+Status:      Closed
+Assignee:    Unassigned
+Sprint:      (none)
+Summary:     ENABLER - Research spike - Investigate options for VA POP3/IMAP account w/ service account to enable a POC. We would need POP/IMAP accessibility.
+Description:
+{noformat}
+RATIONAL Story: 1277038
+
+STATUS       : New
+IMPACT       : Moderate
+SEVERITY     : Medium
+REPORTED BY  : Unassigned
+CREATED BY   : Schaefer, Adam P. (IBM)
+CREATION DATE: 06/15/2020 03:18
+OWNED BY     : Unassigned
+MODIFIED BY  : Schaefer, Adam P. (IBM)
+MODIFIED DATE: 06/15/2020 03:19
+PLANNED FOR  : Product Backlog
+APPROVALS    : None
+
+DESCRIPTION:
+
+As an alternative, pop3/imap could be enabled on a tools node for eval purposes.
+
+
+
+{noformat}
+----------------------------------------
+Key:         EAWM-8739
+URL:         https://jira.devops.va.gov/browse/EAWM-8739
+Type:        Initiative
+Status:      Done
+Assignee:    Justin Nichols
+Sprint:      (none)
+Summary:     Training Material Updates and Alignment for MAS Manage 9.1.18
+Description:
+This initiative updates, validates, and aligns all training materials to reflect changes introduced with MAS Manage 9.1.18. It ensures users and support teams have accurate, complete, and accessible guidance on system updates, functionality changes, and required workflows.
+┬á
+Suggested Epics and User Stories
+┬á
+Training Content
+Epic: Update Training Materials to Align with MAS Manage 9.1.18
+ΓÇó As a training coordinator, I want to review existing training materials so that outdated content is identified.
+ΓÇó As a trainer, I want to update user guides, manuals, and visual materials so that they reflect MAS Manage 9.1.18 functionality.
+ΓÇó As a training coordinator, I want to validate updated materials with SMEs so that content accuracy is confirmed.
+┬á
+Training Delivery
+Epic: Prepare Training Delivery for MAS Manage 9.1.18
+ΓÇó As a trainer, I want to prepare training modules for new functionality so that users understand changes prior to go-live.
+ΓÇó As a training coordinator, I want to distribute training updates to all relevant stakeholders so that they are prepared for the transition.
+Comments:
+  [Macklin Mcbride] The training material update effort for MAS Manage 9.1.18 is in progress across the planned workstreams, including user guide updates, job aid revisions, training video refinement, and alignment of training content to the target release through the associated child issues.
+From a project management perspective, the initiative is advancing its primary objective of ensuring training materials are accurate, validated, and accessible in support of the MAS Manage 9.1.18 deployment.
+----------------------------------------
+Key:         EAWM-8708
+URL:         https://jira.devops.va.gov/browse/EAWM-8708
+Type:        Initiative
+Status:      Implementing
+Assignee:    Justin Nichols
+Sprint:      (none)
+Summary:     FY26Q4 - Enterprise Asset and Work Management Training Activities
+Description:
+*_As a_*┬áTraining team member
+*_I want to_*┬ácontinuously refine, update, and integrate training documentation in the Internal SharePoint and End User MAS SharePoint each sprint
+*_So that_*┬átraining content remains accurate, current, accessible, and aligned to the needs of the community being supported.
+
+The goal is to empower users of the Maximo Application Suite - Manage through comprehensive Enterprise Asset and Work Management training activities by delivering engaging classes, creating accessible job aids and quick reference documents, and maintaining up-to-date intranet resources. This initiative aims to enhance user proficiency, streamline workflows, and maximize the value of the Maximo Application Suite across the organization.
+h2. Complexity Evaluation
+h3. Overall Complexity
+
+*Medium*
+h3. Volume of Steps
+
+*Medium to High*
+h3. Risk Level
+
+*Low to Medium*
+h3. Evaluation Rationale
+ * *Complexity:*┬áThe work is repetitive and process-driven rather than technically difficult, but it requires ongoing review, coordination, and content judgment.
+ * *Volume of Steps:*┬áEach sprint may involve reviewing existing documentation, identifying changes, editing content, validating accuracy, integrating materials, and preparing the work for review.
+ * *Risks:*
+ ** Risk of outdated or conflicting documentation remaining in place
+ ** Risk of inconsistency across Internal and End User SharePoint sites
+ ** Risk of missing community-specific context during refinement
+ ** Low technical risk, but moderate content-governance risk
+Comments:
+  [Macklin Mcbride] The Enterprise Asset and Work Management training effort is in progress across the planned workstreams, including user guide refinement, job aid updates, training video refinement, and ongoing documentation improvements through the associated child issues.
+From a project management perspective, the initiative is advancing its primary objective of keeping Maximo Application Suite training content accurate, current, accessible, and aligned to community needs in order to improve user proficiency and reduce reliance on external support.
+----------------------------------------
+Key:         EAWM-3261
+URL:         https://jira.devops.va.gov/browse/EAWM-3261
+Type:        Story
+Status:      Closed
+Assignee:    Adam Schaefer
+Sprint:      com.atlassian.greenhopper.service.sprint.Sprint@3aab652c[activatedDate=2022-09-28T11:11:48.465-04:00,autoStartStop=false,completeDate=2022-10-12T11:10:50.263-04:00,endDate=2022-10-12T11:00:00.000-04:00,goal=*R221010
+*FM User Guides
+*VA Sept reports,id=14565,incompleteIssuesDestinationId=<null>,name=EAWM Sprint 69,rapidViewId=1893,sequence=14565,startDate=2022-09-28T11:00:00.000-04:00,state=CLOSED,synced=false]
+Summary:     Disable exposed DOCLINKS paths on the EAWM Webserver 
+Description:
+With the installation of Maximo 7.6.1.2 IFIX14, the mxe.doclink.securedAttachment suffered a regression and stopped serving doclinks via the servlet. This behavior was corrected in IFIX19. As a post-IFIX19 cleanup effort, disable direct document links, reapply the changes from EWWM-1869 as follows:
+
+┬á
+
+edit /u02/IBM/HTTPServer/conf/httpd.conf┬á
+
+Modify the following stanzas, where applicable (PPD or PRD)/
+
+┬á
+
+in PPD change:
+
+#<Directory "/u02/web/MAXIMO/DOCLINKS/PPD">
+#Require all denied
+#</Directory>
+
+In PRD change:
+
+#<Directory "/u02/web/MAXIMO/DOCLINKS/PRD">
+#Require all denied
+#</Directory>
+
+┬á
+
+In PPD to:
+
+<Directory "/u02/web/MAXIMO/DOCLINKS/PPD">
+Require all denied
+</Directory>
+
+┬á
+
+In PRD to:
+
+<Directory "/u02/web/MAXIMO/DOCLINKS/PRD">
+Require all denied
+</Directory>
+
+┬á
+
+┬á
+
+Confirm no Syntax errrors
+
+┬á ┬á ┬ásudo ┬á/u02/IBM/HTTPServer/bin/apachectl configtest
+Syntax OK
+
+┬á
+
+If Syntax "OK" then reload the configuration of the IBM HTTPServer using:
+
+┬á ┬á sudo /u02/IBM/HTTPServer/bin/apachectl graceful
+
+┬á
+
+┬á
+
+┬á
+
+┬á
+
+Acceptance Criteria:
+
+Change can be evaluated in a non-PRD environment.┬á
+
+┬á
+
+Successful change will be indicated by a user being able to direct pull an attachment if they know the previous non-secure URL of the attachment.┬á┬á
+
+┬á
+Comments:
+  [Adam Schaefer] CCB reviewed on 6/23/2022. Proposed change to CCB is to turn off the sending of DOCLINKS via the IHS webserver. CCB approves this change.
+  [Adam Schaefer] This change is staged in the Production IHS server. A configtest shows that the configuration is syntactically okay. This will commit at the next restart (10/10/22) with or without the 'graceful' command applied (graceful will also commit the change).
+  [Adam Schaefer] Evaluate by attempting to pull a preivously accessible attachment:
+
+
+
+[403 Forbidden (va.gov)|https://maxprd1.soard.aac.va.gov:4443/PRD/Attachments/ExitSignIssue.docx]
+----------------------------------------
+Key:         EAWM-2929
+URL:         https://jira.devops.va.gov/browse/EAWM-2929
+Type:        Story
+Status:      Closed
+Assignee:    Adam Schaefer
+Sprint:      id=15561 name=EAWM Sprint 73 state=CLOSED
+Summary:     Confirm EAWM resources are logging properly to Splunk GovCloud installation
+Description:
+Reported to Durin Thornton on 3/2/2022.
+Comments:
+  [Adam Schaefer] Splunk is now accessible on the new VA-EC Datalake server. URL:
+
+┬á
+
+https://datalakesearch.edl.vaec.va.gov/en-US/app/MAXIMO
+----------------------------------------
+Key:         EAWM-2930
+URL:         https://jira.devops.va.gov/browse/EAWM-2930
+Type:        Story
+Status:      Closed
+Assignee:    Unassigned
+Sprint:      (none)
+Summary:     Support move of Splunk GovCloud to Splunk VA-EC (CSOC move)
+Description:
+Placeholder story for tasks / to-dos associated with this move. To-date a one hour meeting has taken place to discuss this move.┬á Additional tasks, incuding verification of logs/parsers/dashboards post-migration to follow in the parent epic.
+Comments:
+  [Adam Schaefer] Splunk is now accessible on the new VA-EC Datalake server. URL:
+
+┬á
+
+[https://datalakesearch.edl.vaec.va.gov/en-US/app/MAXIMO]
+----------------------------------------
+Key:         EAWM-8351
+URL:         https://jira.devops.va.gov/browse/EAWM-8351
+Type:        Story
+Status:      Closed
+Assignee:    Adam Schaefer
+Sprint:      id=47395 name=Sprint 159 state=CLOSED
+Summary:     Revise the PPD Suite CRD for MASPPD - Enable the maximo-clusterissuer clusterIssuer
+Description:
+Revise the PPD Suite CRD for MASPPD - Re-enable clusterissuer using the new maximo-clusterissuer clusterIssuer. This change does require a reboot/restart and will cause certificates to automatically renew.┬á┬á
+
+┬á
+
+To make the change, modify the Suite CRD -> MASPPD
+
+from:
+
+┬á
+
+spec:
+┬á┬ácertManagerNamespace:┬ácert-manager
+┬á┬ácertificateIssuer:
+┬á┬á┬á┬áduration:┬á2160h
+┬á┬á┬á┬áname:┬á*maximo-clusterissuerinvalid*
+┬á┬á┬á┬árenewBefore:┬á360h
+
+to:
+
+spec:
+┬á┬ácertManagerNamespace:┬ácert-manager
+┬á┬ácertificateIssuer:
+┬á┬á┬á┬áduration:┬á2160h
+┬á┬á┬á┬áname: *maximo-clusterissuer*
+┬á┬á┬á┬árenewBefore:┬á360h
+
+┬á
+
+This change will initiate certificate re-issuance from the newly defined cluster issuer.
+Comments:
+  [Adam Schaefer] !image-2026-03-11-17-40-56-626.png!
+
+Change was pushed Monday 3/9 evidenced by new certificates being issued automatically by Venafi. The certificates also now appear correctly in the Venafi console accessible to the application team.
+----------------------------------------
+Key:         EAWM-7998
+URL:         https://jira.devops.va.gov/browse/EAWM-7998
+Type:        Risk
+Status:      Closed
+Assignee:    Carol Hickman
+Sprint:      (none)
+Summary:     SMI/MBU Has a Single point of failure
+Description:
+There is a single VA Developer that maintains/ develops the SMI/MBU integrated tool for MAS. And currently maintains the code on his individual desktop.
+Comments:
+  [Carol Hickman] The SMI and MBU are two external application utility tools. The developer has finished the updates and the code will be move into GitHub by 12/31/2025.┬á
+  [Steven Douglass] 12/30/2025- We are migrating the SMI/MBU code bases into the GIT Repository ([https://github.ec.va.gov/EPMO/maximo-cloud|https://gcc02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fgithub.ec.va.gov%2FEPMO%2Fmaximo-cloud&data=05%7C02%7C%7Cb868cd43fef44295767c08de47e8b6e9%7Ce95f1b23abaf45ee821db7ab251ab3bf%7C0%7C0%7C639027261976283331%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=XGDfmUhAVfFd9GQ2pRtBauinGxwwpEFNtxMQh4tu%2BBQ%3D&reserved=0]) and are finalizing a backup resource.
+  [Steven Douglass] 1/8/2026- EAWM AFS PM has been assigned to assist FTE with moving code into GIT Hub.
+  [Steven Douglass] 1/15/2026- SMI/MBU code will be moved into Github by 01/31/2026. Currently resolving access issues with Github for new user process.
+  [Steven Douglass] 1/22/2026-SMI/MBU applications codes have been successfully migrated into Github on 1/20/2026. ┬áTo allow for versioning control and access by all developers. ┬áRecommending risk for closure.
+----------------------------------------
+Key:         EAWM-7734
+URL:         https://jira.devops.va.gov/browse/EAWM-7734
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     Defect 34/ DT450486/ MAS 9.1.2/invisible text/elements are read by assistive technology
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to fix the issue where JAWS announces the item description multiple times, making it difficult for assistive technology to understand,
+
+*so that:* users with disabilities can navigate the product easily and effectively.
+
+*Description:*
+
+The current implementation of the item description component is not accessible to users with disabilities, as JAWS announces the item description multiple times, making it difficult to understand. This issue needs to be fixed to ensure that the product is accessible to all users, including those with disabilities.
+
+*Complexity:* Medium
+
+*Volume:* Medium
+
+*Risk:* Low
+----------------------------------------
+Key:         EAWM-6889
+URL:         https://jira.devops.va.gov/browse/EAWM-6889
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     Defect 30 / TS018652989 | Fix JAWS Announcing Item Description Multiple Times
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to fix the issue where JAWS announces the item description multiple times, making it difficult for assistive technology to understand, 
+
+*so that:* users with disabilities can navigate the product easily and effectively.
+
+*Description:*
+
+The current implementation of the item description component is not accessible to users with disabilities, as JAWS announces the item description multiple times, making it difficult to understand. This issue needs to be fixed to ensure that the product is accessible to all users, including those with disabilities.
+
+*Complexity:* Medium
+
+*Volume:* Medium
+
+*Risk:* Low
+
+*Dependencies:*
+
+* Knowledge of accessibility guidelines and standards (WCAG 2.1)
+* Familiarity with JAWS and other assistive technologies
+* Access to the product's codebase and testing environment
+
+*Defect Reference:* TS018652989
+
+By fixing this defect, we can ensure that the product is more accessible and usable for users with disabilities, and that we are meeting our accessibility requirements.
+----------------------------------------
+Key:         EAWM-7735
+URL:         https://jira.devops.va.gov/browse/EAWM-7735
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     Defect 35/ TS020310416/ MAS 9.1.2/ Defect 35 Issues with Jaws and the Home Page
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to fix the issue where JAWS announces the item description multiple times, making it difficult for assistive technology to understand,
+
+*so that:* users with disabilities can navigate the product easily and effectively.
+
+*Description:*
+
+The current implementation of the item description component is not accessible to users with disabilities, as JAWS announces the item description multiple times, making it difficult to understand. This issue needs to be fixed to ensure that the product is accessible to all users, including those with disabilities.
+
+*Complexity:* Medium
+
+*Volume:* Medium
+
+*Risk:* Low
+----------------------------------------
+Key:         EAWM-7726
+URL:         https://jira.devops.va.gov/browse/EAWM-7726
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:      Defect 33/ TS020310416/ MAS 9.1.5 /Fix Jaws Decorative Graphics are Read by Assistive Technology 
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to fix the issue where JAWS announces the item description multiple times, making it difficult for assistive technology to understand,
+
+*so that:* users with disabilities can navigate the product easily and effectively.
+
+*Description:*
+
+The current implementation of the item description component is not accessible to users with disabilities, as JAWS announces the item description multiple times, making it difficult to understand. This issue needs to be fixed to ensure that the product is accessible to all users, including those with disabilities.
+
+*Complexity:* Medium
+
+*Volume:* Medium
+
+*Risk:* Low
+----------------------------------------
+Key:         EAWM-6878
+URL:         https://jira.devops.va.gov/browse/EAWM-6878
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      id=40179 name=Sprint 141 state=CLOSED
+Summary:     Defect 19 / TS018652389 | Fix Multiple Heading Level 1 Issue on Home Page
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to fix the issue with multiple heading level 1 on the Home Page, 
+
+*so that:* the structure of information can be understood by assistive technology and the page is accessible to users with disabilities.
+
+*Description:*
+
+The Home Page has multiple heading level 1, which is causing issues with assistive technology such as JAWS. This is resulting in the structure of information not being conveyed correctly, making it difficult for users with disabilities to navigate the page.
+
+*Defect Details:*
+
+* Defect ID: 19
+* Defect Description: Information, structure, and relationships conveyed through presentation can be programmatically determined or are available in text.
+* Defect Location: Home Page> Tab to My recent Application Expend>Click on Service item>Click on New service Item.
+* Defect Details: Throughout the product, the structure of information cannot be understood by assistive technology, page has multiple heading level 1. For example, ΓÇ£Common ActionΓÇ¥ ΓÇ£Main formΓÇ¥ ΓÇ£VendorsΓÇ¥ JAWS announcing all as heading level 1.
+
+*Complexity:* Low
+
+**Volume:** Low
+
+**Risk:** Low
+
+*Dependencies:*
+
+* None
+
+By fixing this issue, we can ensure that the Home Page is accessible to users with disabilities and meets the accessibility standards.
+----------------------------------------
+Key:         EAWM-5720
+URL:         https://jira.devops.va.gov/browse/EAWM-5720
+Type:        Bug
+Status:      Closed
+Assignee:    John Coleman
+Sprint:      id=27997 name=EAWM Sprint 111 state=CLOSED
+Summary:     Defect 5: Visuals (External) TS016239005
+Description:
+Audit Number: 40674
+
+IBM Case Number: TS016239005
+Case Link: 7.6.1.3 - 508 Compliance┬á
+Defect Criterion:
+Defect Severity: Medium
+Recommended Resolution: Need a visual label
+
+Notes:
+
+The ΓÇ£Start Center Button on mouse over, Go To Button on mouse overΓÇ¥ does not have a visual label. This information is provided to a non-sighted, JAWS screen reader user but not to a sighted-individual. Steps to reproduce: 0. Orient yourself from the topmost of the main homepage: Press CTRL+Home. 1. Tab or Arrow down to "Start Center Button on mouse over Go To Button on mouse over".
+
+Visually hidden content must be accessibility supported ΓÇô in other words, hidden from assistive technology if irrelevant and exposed to assistive technology if relevant. Steps to reproduce: 
+0. Orient yourself from the topmost of the main homepage by pressing CTRL+Home. 
+1. Press T for Table to read ΓÇ£table with 5 columns and 8 rows.ΓÇ¥ (Bulletin Board)
+2. There are missing row header, column header and there are spanned cells. 
+3. Use CTRL+ALT+Left, Right, Down, Up arrows to navigate within the table. 
+4. The format of the date is unknown. Post Date Missing mm/dd/yyyy, Expiration Date Missing mm/dd/yyyy 
+5. Check other table issues with similar defect. (New: 4/9/2024)
+
+JAWS screen reader is reading all links as ΓÇ£Link Skip to page content Link Accessibility Help on mouse over Link Bulletins: (1) Link Reports Link Profile Link Sign Out Link HelpΓÇ¥ as if they are all together in one sentence as a link. Steps to reproduce: 0. Orient yourself from the topmost of the main homepage by pressing CTRL+Home. 1. Tab or Arrow down to "Link Skip to page content Link Accessibility Help on mouse over Link Bulletins: (1) Link Reports Link Profile Link Sign Out Link HelpΓÇ¥
+
+Header: A banner landmark is present. Ensure the header surrounds and defines page header content. Element: A navigation landmark is present. Ensure the element defines page navigation. Multiple navigation elements on one page can be differentiated with ARIA labels. Search: An ARIA search landmark is present. Ensure the search landmark is implemented properly and surrounds the search area of the page. Main content: A main landmark is present. Ensure the element surrounds and defines page main content. Footer: A content info landmark is present. Ensure the element surrounds and defines page or page section footer content.
+Comments:
+  [John Coleman] Created IBM Support Ticket TS016239005
+  [Trestena Grant] As it pertains to JAWS reading all of the links together, it is recommended that the VA turn on screen reader in MAXIMO system properties so that the content isn't read as one.┬á
+  [John Coleman] Reviewed issue with IBM Support on 5/28/24 in multiple parts.
+
+Part 1: The ΓÇ£Start Center Button on mouse over, Go To Button on mouse overΓÇ¥ does not have a visual label. This information is provided to a non-sighted, JAWS screen reader user but not to a sighted-individual. Steps to reproduce: 0. Orient yourself from the topmost of the main homepage: Press CTRL+Home. 1. Tab or Arrow down to "Start Center Button on mouse over Go To Button on mouse over".
+
+Confirmed the issue on the call with the tivoli09 and iot18 skins in 7.6.1.3. Support suggested testing with the iot18 skin, which does NOT appear to resolve the issue. Support is forwarding the issue with the tivoli09 and iot18 skins to the IBM Product Team for further evaluation.
+
+Part 2: Visually hidden content must be accessibility supported ΓÇô in other words, hidden from assistive technology if irrelevant and exposed to assistive technology if relevant. Steps to reproduce: 
+0. Orient yourself from the topmost of the main homepage by pressing CTRL+Home. 
+1. Press T for Table to read ΓÇ£table with 5 columns and 8 rows.ΓÇ¥ (Bulletin Board)
+2. There are missing row header, column header and there are spanned cells. 
+3. Use CTRL+ALT+Left, Right, Down, Up arrows to navigate within the table. 
+4. The format of the date is unknown. Post Date Missing mm/dd/yyyy, Expiration Date Missing mm/dd/yyyy 
+5. Check other table issues with similar defect. (New: 4/9/2024)
+
+Confirmed the issue on the call with the tivoli09 and iot18 skins in 7.6.1.3 for the Date Format being unknown. Support suggested testing with the iot18 skin, which does NOT appear to resolve the issue. Support is forwarding the issue with the tivoli09 and iot18 skins to the IBM Product Team for further evaluation. However, it does appear that spanning the table correctly is fixed with the Screen Reader option turned on.
+
+Part 3: JAWS screen reader is reading all links as ΓÇ£Link Skip to page content Link Accessibility Help on mouse over Link Bulletins: (1) Link Reports Link Profile Link Sign Out Link HelpΓÇ¥ as if they are all together in one sentence as a link. Steps to reproduce: 0. Orient yourself from the topmost of the main homepage by pressing CTRL+Home. 1. Tab or Arrow down to "Link Skip to page content Link Accessibility Help on mouse over Link Bulletins: (1) Link Reports Link Profile Link Sign Out Link HelpΓÇ¥
+
+Confirmed the issue on the call with both tivoli09 and iot18 skins for 7.6.1.3. Support suggested testing with the iot18 skin, which does NOT appear to resolve the issue. Support is forwarding the issue with the tivoli09 and iot18 skins to the IBM Product Team for further evaluation.
+
+Part 4: Header: A banner landmark is present. Ensure the header surrounds and defines page header content. Element: A navigation landmark is present. Ensure the element defines page navigation. Multiple navigation elements on one page can be differentiated with ARIA labels. Search: An ARIA search landmark is present. Ensure the search landmark is implemented properly and surrounds the search area of the page. Main content: A main landmark is present. Ensure the element surrounds and defines page main content. Footer: A content info landmark is present. Ensure the element surrounds and defines page or page section footer content.
+
+Unable to replicate the issue on the call with IBM Support. Request is to acquire more information from 508 regarding how to replicate the issue.
+
+----------------------------------------
+Key:         EAWM-5112
+URL:         https://jira.devops.va.gov/browse/EAWM-5112
+Type:        Story
+Status:      Closed
+Assignee:    Adam Schaefer
+Sprint:      id=22894 name=EAWM Sprint 100 state=CLOSED
+Summary:     Investigate Nessus findings requiring the new PVP process
+Description:
+There appears to be a new compliance process in-place to address aging Nessus findings via a process that requires creation of a "PVP" POAM Vulnerability Portal record. Assist System Steward in identifying a remediation plan for Nessus findings that require a PVP.
+
+┬á
+
+┬á
+Comments:
+  [Adam Schaefer] ┬á
+
+┬á
+|VA OIT|EPMO - TRS|MAXIMO Enterprise Asset and Work Management|Continental/CN-TERRITORY2/VA Temple/Waco - Austin Information Technology Center|10.226.62.40|156898|Oracle Enterprise Manager Cloud Control (Jan 2022 CPU)|vaausdbsmax801|┬á|vaausdbsmax801.aac.va.gov|aac.dva.va.gov/AAC/Servers/Unix|┬á|Linux Kernel 3.10.0-1160.99.1.el7.s390x on Red Hat Enterprise Linux Server release 7.9 (Maipo)|High|Synopsis: The remote host is affected by a vulnerabilityDescription: The 13.4.0.0 and 13.5.0.0 versions of Enterprise Manager Base Platform installed on the remote host are affected by a vulnerability as referenced in the January 2022 CPU advisory.
+
+- Vulnerability in the Enterprise Manager Base Platform product of Oracle Enterprise Manager (component:
+Policy Framework). Supported versions that are affected are 13.4.0.0 and 13.5.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Enterprise Manager Base Platform. Successful attacks of this vulnerability can result in unauthorized access to critical data or complete access to all Enterprise Manager Base Platform accessible data as well as unauthorized update, insert or delete access to some of Enterprise Manager Base Platform accessible data. CVSS 3.1 Base Score 7.1 (Confidentiality and Integrity impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N).
+(CVE-2022-21392)
+
+Note that Nessus has not tested for this issue but has instead relied only on the application's self-reported version number.Solution: Apply the appropriate patch according to the January 2022 Oracle Critical Patch Update advisory.See Also: [https://www.oracle.com/a/tech/docs/cpujan2022cvrf.xml]
+[https://www.oracle.com/security-alerts/cpujan2022.htmlCVSS] Base Score: 8.8CVSS Vector: CVSS2#AV:L/AC:L/Au:N/C:C/I:C/A:CPlugin Output: 
+Product : Oracle Enterprise Manager Agent
+Version : 13.5.0.0.0
+Path : /u01/grid/agent135/agent_13.5.0.0.0
+Missing patch : 33565758
+CPE: cpe:/a:oracle:enterprise_managerCVE: NULL BID: NULLCrossref: NULLVulnerability Publication Date: 2022-01-18Patch Publication Date: 2022-01-18Plugin Modification Date: 2022-04-25Exploitability Ease: No known exploits are availablePlugin Type: localSource File:|Plugin Output: 
+Product : Oracle Enterprise Manager Agent
+Version : 13.5.0.0.0
+Path : /u01/grid/agent135/agent_13.5.0.0.0
+Missing patch : 33565758|Apply the appropriate patch according to the January 2022 Oracle Critical Patch Update advisory.|Repeat Vulnerability|tcp|0|Misc.|4/25/2022 12:00:00 AM|4/25/2022|1/20/2022|5/1/2022 6:21:28 AM|11/5/2023 8:11:51 AM|18|Nov 2023|
+
+┬á
+
+The path noted in the scan is not present.
+
+┬á
+
+┬á
+
+For #908
+|
+MAXIMO Enterprise Asset and Work Management|Continental/CN-TERRITORY2/VA Temple/Waco - Austin Information Technology Center|10.226.62.40|174511|Oracle Java SE Multiple Vulnerabilities (April 2023 CPU)|vaausdbsmax801|┬á|vaausdbsmax801.aac.va.gov|aac.dva.va.gov/AAC/Servers/Unix|┬á|Linux Kernel 3.10.0-1160.99.1.el7.s390x on Red Hat Enterprise Linux Server release 7.9 (Maipo)|High|Synopsis: The remote host is affected by multiple vulnerabilities.Description: The version of Oracle (formerly Sun) Java SE or Java for Business installed on the remote host is affected by multiple vulnerabilities as referenced in the April 2023 CPU advisory:
+
+- Vulnerability in the Oracle Java SE, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: JSSE). Supported versions that are affected are Oracle Java SE: 8u361, 8u361-perf, 11.0.18, 17.0.6, 20; Oracle GraalVM Enterprise Edition: 20.3.9, 21.3.5 and 22.3.1. Difficult to exploit vulnerability allows unauthenticated attacker with network access via TLS to compromise Oracle Java SE, Oracle GraalVM Enterprise Edition. Successful attacks of this vulnerability can result in unauthorized creation, deletion or modification access to critical data or all Oracle Java SE, Oracle GraalVM Enterprise Edition accessible data as well as unauthorized access to critical data or complete access to all Oracle Java SE, Oracle GraalVM Enterprise Edition accessible data. (CVE-2023-21930)
+
+- Vulnerability in the Oracle Java SE, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: Swing). Supported versions that are affected are Oracle Java SE: 8u361, 8u361-perf, 11.0.18, 17.0.6, 20; Oracle GraalVM Enterprise Edition: 20.3.9, 21.3.5 and 22.3.1. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Java SE, Oracle GraalVM Enterprise Edition. Successful attacks of this vulnerability can result in unauthorized update, insert or delete access to some of Oracle Java SE, Oracle GraalVM Enterprise Edition accessible data. (CVE-2023-21939)
+
+- Vulnerability in the Oracle Java SE, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: Hotspot). Supported versions that are affected are Oracle Java SE: 8u361, 8u361-perf, 11.0.18, 17.0.6; Oracle GraalVM Enterprise Edition: 20.3.9, 21.3.5 and 22.3.1. Difficult to exploit vulnerability allows unauthenticated attacker with network access via multiple protocols to compromise Oracle Java SE, Oracle GraalVM Enterprise Edition. Successful attacks of this vulnerability can result in unauthorized access to critical data or complete access to all Oracle Java SE, Oracle GraalVM Enterprise Edition accessible data. (CVE-2023-21954)
+
+Note that Nessus has not tested for this issue but has instead relied only on the application's self-reported version number.Solution: Apply the appropriate patch according to the April 2023 Oracle Critical Patch Update advisory.See Also: [https://www.oracle.com/docs/tech/security-alerts/cpuapr2023cvrf.xml]
+[https://www.oracle.com/security-alerts/cpuapr2023.html#AppendixJAVACVSS] Base Score: 7.8CVSS Vector: CVSS2#AV:N/AC:H/Au:N/C:C/I:C/A:NPlugin Output: 
+Path : /u01/oracle/190/OPatch_1/
+Installed version : 1.8.0.361.08 / build 8.0.361
+Fixed version : Upgrade to version 8.0.371 or greater
+CPE: cpe:/a:oracle:jre
+cpe:/a:oracle:jdkCVE: NULL BID: NULLCrossref: NULLVulnerability Publication Date: 2023-04-18Patch Publication Date: 2023-04-18Plugin Modification Date: 2023-04-21Exploitability Ease: No known exploits are availablePlugin Type: localSource File:|Plugin Output: 
+Path : /u01/oracle/190/OPatch_1/
+Installed version : 1.8.0.361.08 / build 8.0.361
+Fixed version : Upgrade to version 8.0.371 or greater|Apply the appropriate patch according to the April 2023 Oracle Critical Patch Update advisory.|Repeat Vulnerability|tcp|0|Misc.|4/21/2023 12:00:00 AM|4/21/2023|4/20/2023|5/7/2023 6:18:59 AM|11/5/2023 8:11:51 AM|6|Nov 2023|
+
+┬á
+
+Note again the path is no longer on the serve.r
+
+┬á
+----------------------------------------
+Key:         EAWM-2022
+URL:         https://jira.devops.va.gov/browse/EAWM-2022
+Type:        Bug
+Status:      Closed
+Assignee:    Unassigned
+Sprint:      (none)
+Summary:     Maximo 508 Compliance 7.6.1.2 - 7 - Content is not properly encoded and causes assistive technology to convey incorrect information
+Description:
+*IBM Support Case Number:*┬áTS005628773
+*IBM Support Case Link:*┬á[7.6.1.2 - 508 Compliance 7 - Content is not properly encoded and causes assistive technology to convey incorrect information - Cases - IBM Support|https://www.ibm.com/mysupport/s/case/5003p00002XcyDkAAJ/7612-508-compliance-7-content-is-not-properly-encoded-and-causes-assistive-technology-to-convey-incorrect-information?language=en_US]
+
+*Defect Criterion:*┬á 4.1.1 Parsing
+ *Defect Severity:*┬áHigh
+ *Recommended Resolution:*┬áMake sure that content is properly encoded and can convey correct information to assistive technology.
+
+*Notes:*
+ * The following occur in the Navigation bar:
+ ** The link graphics are not properly encoded and cause assistive technology to repeat the keyboard shortcuts to activate the elements. For example, when the Bulletins link graphic receives focus assistive technology reads, ΓÇ£Bulletins: (0) alt + B alt + B link graphic.ΓÇ¥ *(New: 05/05/2021)*.
+ * The following occur in Service Requests:
+ ** The toolbar containing the New Service Request button is not properly encoded. The name is repeated when read by assistive technology. Assistive technology reads, ΓÇ£Toolbar toolbar.ΓÇ¥ *(New: 05/05/2021)*.
+
+[~adam.schaefer2@va.gov] [~john.coleman7@va.gov] [~a500926] [~a096923]
+Comments:
+  [Jason Snyder(VA,Ctr)] Latest Update from IBM:
+
+
+
+The fix is currently in QA but I see an update that one of the tests for a certain browser failed so it will go back to the developer to investigate.
+  [Jason Snyder(VA,Ctr)] June 2, 2022 Update:
+
+Good morning. The fix is still with QA. I will reach out via my manager to see if there is an updated ETA.
+
+┬á
+
+Regards
+  [Jason Snyder(VA,Ctr)] Support Update: 09/29/22
+
+In response to my query from development regarding the 7614 release, I have been informed there is no 7614 release and that will be moved to an Manage (MAS) release . That would likely be third quarter 2023.  I have requested an update on the 7612 iFix and when we can expect this apar to be included.  I can also request a 7613 iFix if you plan on upgrading to 7613.
+  [Jason Snyder(VA,Ctr)] The APAR is scheduled to be included in 7613 iFix002. I am not certain but do not think ifix001 has been released so do not anticipate the 7612 ifix002 to be out until the end of December.   If you need a more specific date for this, let me know and I will ask around.
+  [Jason Snyder(VA,Ctr)] 11/16/22 Update:
+
+I have confirmed iFix001 was released at the end of October. iFix002 is scheduled for end of November and this APAR is supposed to be included in this release.
+
+Therefore, both the 7612 and 7613 iFixes should be released at the end of November and both should have your fix.
+
+Your patience has been greatly appreciated.  I won't check again until Dec. 1 unless you request an update.
+
+  [Macklin Mcbride] Through the installation and testing of the upgraded Maximo version (7.6.1.3 Ifix11), we have confirmed that the previous audit findings were addressed. Our evaluation, following the criteria outlined in the audit documentation, ensures that content is properly encoded. This guarantees the accurate conveyance of information to assistive technology, aligning with accessibility standards.
+----------------------------------------
+Key:         EAWM-2023
+URL:         https://jira.devops.va.gov/browse/EAWM-2023
+Type:        Bug
+Status:      Closed
+Assignee:    Unassigned
+Sprint:      id=5688 name=EAWM Sprint 34 state=CLOSED
+Summary:     Maximo 508 Compliance 7.6.1.2 - 8 - The name, role, state or value of user interface elements in the product cannot be understood (programmatically determined)
+Description:
+*IBM Support Case Number:*┬áTS005628819
+*IBM Support Case Link:*┬á[7.6.1.2 - 508 Compliance 8 - The name, role, state or value of user interface elements in the product cannot be understood (programmatically determined) - Cases - IBM Support|https://www.ibm.com/mysupport/s/case/5003p00002XcyMRAAZ/7612-508-compliance-8-the-name-role-state-or-value-of-user-interface-elements-in-the-product-cannot-be-understood-programmatically-determined?language=en_US]
+
+
+*Defect Criterion:*┬á4.1.2 Name, Role Value
+ *Defect Severity:*┬áCritical
+ *Recommended Resolution:*┬áMake sure that the name, role, state or value of user interface elements in the product can be understood (programmatically determined).
+
+*Notes:*
+ **
+ * The following occur on Start Center:
+ ** The role of the Close Filter and Minimize Portlet Window buttons cannot be understood by assistive technology. These elements are read as link graphics. *(New: 05/05/2021)*.
+ ** The state of the Close Filter button cannot be understood by assistive technology. When navigating with the virtual cursor (arrow keys), the Close Filter button is read as unavailable by assistive technology. However, the element is available and continues to receive focus with tab. *(New: 05/05/2021)*.
+ * The following occur in Administration, Resources, Labor:
+ ** The name of the Next Row and Previous Row buttons cannot be understood by assistive technology. The names of these elements are read as ΓÇ£Press CTRL + ALT + Up ArrowΓÇ¥. *(New: 05/05/2021)*.
+ ** The role and state of the Advanced Search and Save Query dropdowns cannot be understood by assistive technology. These elements are read as link graphics. This does not convey the dropdown functionality. No state is read. *(New: 05/05/2021)*.
+ * The following occur in Administration, Resources, Labor, Advanced Search:
+ ** The role of the Revise Menu dropdown button cannot be understood. This element is read as a button. *(New: 05/05/2021)*.
+
+[~adam.schaefer2@va.gov] [~john.coleman7@va.gov] [~a500926] [~a096923]
+
+┬á
+Comments:
+  [Jason Snyder(VA,Ctr)] Latest IBM Update:
+
+Development team is working on this case.
+  [Jason Snyder(VA,Ctr)] Latest Update:
+
+┬á
+
+Hope you're well.
+
+Just a follow-up memo.
+
+┬á
+
+Development team is working on this case.
+
+We still have no ETA.
+
+I┬┤ll keep you posted about updates.
+
+┬á
+
+┬á
+  [Jason Snyder(VA,Ctr)] July Update:
+
+Development team is working on the FIX for  this issue.
+Now, It is in TESTING Phase.
+If no worries during the tests, The fix should be available on the next releases of 7612, on late July. IFIX 23.
+  [Jason Snyder(VA,Ctr)] Resolution is included in IFIX 23.
+  [Macklin Mcbride] Through the installation and testing of the upgraded Maximo version (7.6.1.3 Ifix11), we have confirmed that the name, role, state, and value of user interface elements in the product are programmatically determined. Our evaluation followed the criteria outlined in the audit documentation, ensuring that these elements can be understood programmatically for enhanced accessibility and compliance.
+----------------------------------------
+Key:         EAWM-9168
+URL:         https://jira.devops.va.gov/browse/EAWM-9168
+Type:        Story
+Status:      Resolved
+Assignee:    Kyra Hull
+Sprint:      id=52478 name=EAWM FY26Q4-SP6 (9/9-9/22) state=CLOSED
+Summary:     Support VA 508 testing
+Description:
+*As a*┬áproduct owner ┬á
+*I want to* validate and support VA 508 testing for the application ┬á
+*So that* the product meets accessibility compliance requirements and can be used by all intended users.
+
+*Evaluation:*
+ - *Complexity:*┬áMedium ┬á
+┬á Accessibility validation and support may require coordination across testers, analysts, and developers, but the issue itself is fairly standard if the application is already mostly compliant.
+
+ - *Volume of Steps:*┬áMedium ┬á
+┬á Steps likely include preparing the build, supporting test execution, documenting defects, coordinating remediation, and confirming retest results.
+
+ - *Risks:*┬áMedium ┬á
+┬á Risks include uncovering multiple accessibility defects, delays in remediation, unclear compliance interpretation, or incomplete documentation that could prevent closure.
+Comments:
+  [Macklin Mcbride] 20 tickets entered friday
+----------------------------------------
+Key:         EAWM-8833
+URL:         https://jira.devops.va.gov/browse/EAWM-8833
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      id=52477 name=EAWM FY26Q4-SP5 (8/26-9/9/8) state=CLOSED
+Summary:     Validate and support VA 508 testing
+Description:
+*As a*┬áproduct owner ┬á
+*I want to* validate and support VA 508 testing for the application ┬á
+*So that* the product meets accessibility compliance requirements and can be used by all intended users.
+
+*Evaluation:*
+ - *Complexity:*┬áMedium ┬á
+┬á Accessibility validation and support may require coordination across testers, analysts, and developers, but the issue itself is fairly standard if the application is already mostly compliant.
+
+ - *Volume of Steps:*┬áMedium ┬á
+┬á Steps likely include preparing the build, supporting test execution, documenting defects, coordinating remediation, and confirming retest results.
+
+ - *Risks:*┬áMedium ┬á
+┬á Risks include uncovering multiple accessibility defects, delays in remediation, unclear compliance interpretation, or incomplete documentation that could prevent closure.
+----------------------------------------
+Key:         EAWM-6628
+URL:         https://jira.devops.va.gov/browse/EAWM-6628
+Type:        Story
+Status:      Closed
+Assignee:    Julian Stoudmire
+Sprint:      id=36445 name=EAWM Sprint 129 state=CLOSED
+Summary:     Create and configure MAS DMO 508 accounts
+Description:
+**As a:** System Administrator
+
+**I want:** to create and configure user accounts for 508 testing, so that we can test the accessibility of our application and ensure that it meets the requirements of Section 508 of the Rehabilitation Act.
+
+**Description:**
+
+To perform 508 testing, we need to create and configure user accounts that can be used to test the accessibility of our application. These accounts should have the necessary permissions and settings to allow us to test the application's accessibility features.
+
+**Complexity:** Low
+
+**Volume:** Low
+
+**Risk:** Low
+
+**Priority:** Medium
+
+**Dependencies:**
+
+* Access to the application and its configuration settings.
+* Knowledge of Section 508 requirements and accessibility testing.
+* Input and feedback from stakeholders on the requirements and expectations of the 508 testing.
+
+By creating and configuring user accounts for 508 testing, we can ensure that our application meets the accessibility requirements of Section 508 and provide a better experience for users with disabilities.
+Comments:
+  [Julian Stoudmire] Account configured and sent to auditors.┬á They approved they can log into demo and requesting live demonstration.┬á
+----------------------------------------
+Key:         EAWM-6886
+URL:         https://jira.devops.va.gov/browse/EAWM-6886
+Type:        Story
+Status:      Closed
+Assignee:    Richard Elder
+Sprint:      (none)
+Summary:     Defect 27 / TS018652912 | Fix Inconsistent Focus Indicator and Incorrect Role Announcement for Interactive Element
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to fix the inconsistent focus indicator and incorrect role announcement for the interactive element on the IBM Maximo Application Suite homepage, 
+
+*so that:* the element correctly communicates its role as a button and is accessible to users with disabilities.
+
+*Description:*
+
+The current implementation of the interactive element on the IBM Maximo Application Suite homepage does not provide a consistent focus indicator and incorrectly announces its role as a "visited link graphic" instead of a button. This can cause confusion for users with disabilities who rely on assistive technologies to navigate the webpage. To fix this issue, I need to update the element's role and ensure that it provides a consistent focus indicator.
+
+*Complexity:* Medium
+
+*Volume:* Low
+
+*Risk:* Low
+
+*Dependencies:*
+
+* Access to the IBM Maximo Application Suite homepage codebase.
+* Knowledge of accessibility guidelines and best practices.
+* Input and feedback from accessibility experts and users with disabilities.
+
+By fixing this defect, we can ensure that the IBM Maximo Application Suite homepage is more accessible to users with disabilities and provides a better user experience for all users.
+Comments:
+  [Julian Stoudmire] We received an update from the development team.
+
+Please see the explanation below.
+
+┬á
+
+The Manage element is actually a link, and is being read correctly by Jaws.
+
+A role is not explicitly added because it is assumed to be link based on the fact that it is an anchor tag. This is working as designed.
+  [Julian Stoudmire] Next step forward is to work with 508 Audit Team and provide response.┬á
+----------------------------------------
+Key:         EAWM-7397
+URL:         https://jira.devops.va.gov/browse/EAWM-7397
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     Defect 32 / TS019677075 | Implement Ignore Decorative Graphics for Assistive Technology
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to implement changes to ignore decorative graphics for assistive technology, 
+
+*so that:* the product is compliant with Section 508 standards and accessible to all users, including those using assistive technology.
+
+*Description:*
+
+Throughout the product, decorative graphics are currently being read by assistive technology, which can cause confusion and hinder the user experience for those relying on assistive technology. To address this issue, we need to implement changes to ensure that decorative graphics are ignored by assistive technology.
+
+*Complexity:* High
+
+*Volume:* High
+
+*Risk:* Medium (if not done correctly, it may cause issues with the visual layout or functionality of the product)
+
+*Estimation:* 20 story points
+
+*Dependencies:*
+
+* Access to the product codebase and development environment.
+* Collaboration with the development team to implement the changes.
+* Input and feedback from accessibility experts and users of assistive technology.
+
+By addressing this 508 defect, we can ensure that our product is accessible to all users, including those relying on assistive technology, and that we are compliant with Section 508 standards.
+----------------------------------------
+Key:         EAWM-7805
+URL:         https://jira.devops.va.gov/browse/EAWM-7805
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     Investigate and Resolve 30-Character Spacing Issue in MASDEMO
+Description:
+*As a:*┬áAccessibility Specialist
+
+*I want:* to fix the issue where there is an increase of 30 character spacing in MASDEMO┬á ASSET's making it difficult for assistive technology to understand,
+
+*so that:*┬áusers with disabilities can navigate the product easily and effectively.
+
+*Description:*
+
+Whenever The user has properties on and screen reader on in the ASSET field we see a 30 character spacing increase affecting the layout on the page. This issue is a UI problem is that is caused when the system property is turned on. The Case number is TS020472723.
+
+*Complexity:*┬áMedium
+
+*Volume:*┬áMedium
+
+*Risk:*┬áLow
+----------------------------------------

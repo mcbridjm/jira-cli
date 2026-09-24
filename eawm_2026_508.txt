@@ -1,0 +1,310 @@
+Key:         EAWM-8797
+URL:         https://jira.devops.va.gov/browse/EAWM-8797
+Type:        Story
+Status:      Resolved
+Assignee:    Kyra Hull
+Sprint:      id=52478 name=EAWM FY26Q4-SP6 (9/9-9/22) state=CLOSED
+Summary:     Review 2026 508 audit findings for MAS
+Description:
+*As a* member of the Configuration Team
+
+*I want to* review all 2026 508 audit findings for MAS
+
+*So that* the findings can be remediated.
+
+
+
+----------------------------------------
+Key:         EAWM-8559
+URL:         https://jira.devops.va.gov/browse/EAWM-8559
+Type:        Epic
+Status:      Resolved
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     2026 508 Audit and Remediation Initiation
+Description:
+h4. *As a:*
+
+Accessibility Compliance Officer
+h4. *I want:*
+
+To track and manage the audit and implementation of Section 508 compliance for digital assets.
+h4. *So that:*
+
+We can ensure that all systems, applications, and content are accessible to individuals with disabilities, meeting legal requirements and improving user experiences.
+----
+h3. *Value Statement*
+
+*For:*
+Primary users: Accessibility Compliance Officers, Product Owners, System Administrators
+Secondary users: End users, including individuals with disabilities
+
+*Who:*
+Need a centralized process to track, audit, and implement Section 508 compliance standards for digital assets.
+
+*The:*
+Tracking system/process allows for managing 508 audits, identifying non-compliance issues, assigning remediation tasks, and monitoring implementation progress.
+
+*That:*
+Ensures all digital assets are fully compliant with Section 508 standards, reducing accessibility barriers and legal risks while improving the experience for all users.
+
+*Unlike:*
+The current manual or fragmented processes, which are prone to oversight, inefficiencies, and gaps in ensuring compliance.
+
+*Our Process/Solution:*
+Provides a streamlined, centralized, and automated system for tracking 508 compliance audits, assigning remediation tasks, and ensuring implementation is completed effectively and on time.
+----
+h3. *In Scope*
+ * Establishing a centralized tracking system for Section 508 compliance audits.
+ * Identifying and documenting non-compliance issues during audits.
+ * Assigning and tracking remediation tasks to responsible teams.
+ * Monitoring progress on implementing 508 compliance fixes.
+ * Generating compliance reports for stakeholders.
+
+----
+h3. *Out of Scope*
+ * Making direct changes to the content or code of digital assets (responsibility of development teams).
+ * Training users on Section 508 standards (separate training initiatives).
+ * Auditing non-digital assets or systems not governed by Section 508 requirements.
+
+----
+h3. *Non-Functional Requirements*
+ * The tracking system must be scalable to handle audits across multiple applications and digital assets.
+ * The system must be secure, ensuring sensitive information related to compliance issues is protected.
+ * The system should provide real-time updates on the status of audits and remediation tasks.
+ * The system must integrate with existing project management and reporting tools (e.g., Jira, Power BI).
+Comments:
+  [Macklin Mcbride] SCTASK20610405 has been assigned to Shanayah for the MAXIMO 508 audit. She is currently awaiting access to the application so the audit process can begin. Once access is granted, she will forward the ticket to the thirdΓÇæparty auditing team, who will complete their review within 10 business days.
+  [Macklin Mcbride] EAWM team is entering the 508 finding into support tickets to IBM and will be logging each as bugs to resolve in jira
+----------------------------------------
+Key:         EAWM-9327
+URL:         https://jira.devops.va.gov/browse/EAWM-9327
+Type:        Epic
+Status:      Not Started
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     2026 508 Audit and Remediation Planning
+Description:
+h4. *As a:*
+
+Accessibility Compliance Officer
+h4. *I want:*
+
+To track and manage the audit and implementation of Section 508 compliance for digital assets.
+h4. *So that:*
+
+We can ensure that all systems, applications, and content are accessible to individuals with disabilities, meeting legal requirements and improving user experiences.
+----
+h3. *Value Statement*
+
+*For:*
+Primary users: Accessibility Compliance Officers, Product Owners, System Administrators
+Secondary users: End users, including individuals with disabilities
+
+*Who:*
+Need a centralized process to track, audit, and implement Section 508 compliance standards for digital assets.
+
+*The:*
+Tracking system/process allows for managing 508 audits, identifying non-compliance issues, assigning remediation tasks, and monitoring implementation progress.
+
+*That:*
+Ensures all digital assets are fully compliant with Section 508 standards, reducing accessibility barriers and legal risks while improving the experience for all users.
+
+*Unlike:*
+The current manual or fragmented processes, which are prone to oversight, inefficiencies, and gaps in ensuring compliance.
+
+*Our Process/Solution:*
+Provides a streamlined, centralized, and automated system for tracking 508 compliance audits, assigning remediation tasks, and ensuring implementation is completed effectively and on time.
+----
+h3. *In Scope*
+ * Establishing a centralized tracking system for Section 508 compliance audits.
+ * Identifying and documenting non-compliance issues during audits.
+ * Assigning and tracking remediation tasks to responsible teams.
+ * Monitoring progress on implementing 508 compliance fixes.
+ * Generating compliance reports for stakeholders.
+
+----
+h3. *Out of Scope*
+ * Making direct changes to the content or code of digital assets (responsibility of development teams).
+ * Training users on Section 508 standards (separate training initiatives).
+ * Auditing non-digital assets or systems not governed by Section 508 requirements.
+
+----
+h3. *Non-Functional Requirements*
+ * The tracking system must be scalable to handle audits across multiple applications and digital assets.
+ * The system must be secure, ensuring sensitive information related to compliance issues is protected.
+ * The system should provide real-time updates on the status of audits and remediation tasks.
+ * The system must integrate with existing project management and reporting tools (e.g., Jira, Power BI).
+----------------------------------------
+Key:         EAWM-9404
+URL:         https://jira.devops.va.gov/browse/EAWM-9404
+Type:        Initiative
+Status:      Funnel
+Assignee:    Unassigned
+Sprint:      (none)
+Summary:     2026 508 Audit Remediation Planning
+Description:
+(none)
+----------------------------------------
+Key:         EAWM-9010
+URL:         https://jira.devops.va.gov/browse/EAWM-9010
+Type:        Action Item
+Status:      In Work
+Assignee:    Angela Blackshaw
+Sprint:      (none)
+Summary:     SMART Goal (OKR) ΓÇô Maximo Application Suite (MAS) Sustainment
+Description:
+*Product:* Maximo Application Suite (MAS)
+
+*Action:* Reduce backlog of priority software bugs, ensure 508 compliance, and close out Maximo Outage MIM
+
+*Measurable Outcomes:*
+ * Backlog Reduction: Resolve 75% of priority software bugs from the existing backlog by September 30, 2026. Completing roughly 19% with each quarterly release. (FY26 Q4- In Progress)
+ * Close-out of Maximo outage Issue with approved and budgeted storage solution (Outage Close-out: FY26 Q1)
+ * 508 Compliance: Validate that 100% of issues identified in the 508 audit have been resolved by MAS patch 9.1.7 and request re-audit (Requesting Re-Audit FY26 Q4)
+ * Perform and document one MAS 9.1.7 security patch per month (FY26 Q4- In Prog)
+ * Remediate 508 findings associated with each MAS patch (critical/high/med/low) (FY26 Q4)
+Comments:
+  [Lisa Ward] Backlog Reduction: Resolve 75% of priority software bugs from the existing backlog by September 30, 2026. Completing roughly 19% with each quarterly release.
+  [Lisa Ward] Close-out of Maximo Outage Issue with approved and budgeted storage solution:┬á COMPLETED FY26Q1
+  [Lisa Ward] 508 Compliance: Validate that 100% of issues identified in the 508 audit have been resolved by MAS patch 9.1.2 and request re-audit:┬á COMPLETED FY26Q1
+  [Lisa Ward] * Support Maximo Cloud: VAPO production maintenance ΓÇô 12/4┬á
+
+ * Execute EAWM configuration team on monthly release R251208 ΓÇô 12/8┬á
+
+ * Continue working with on Account Provisioning functionality.┬á
+
+ * Upgrade preDev MAS environment to 9.1.5┬á
+  [Lisa Ward] * Identified node ΓÇ£not readyΓÇ¥ issue in openshift causing pods to be stuck terminating. Reported to VALIP.┬á
+
+ * MBU Bulk Receiving records hung in production.ΓÇ» Issue turned out to be a system node and associated job was hung which prevented the proper execution of the Crons that load the new Assets via MIF.ΓÇ» One user manually entered 150 Assets since they were stuck in the queue, but when the MBU issue was resolved, the Assets loaded again causing duplication.ΓÇ» _We will monitor those Assets to see that they are Decommissioned._ΓÇ»┬á
+
+ * Implement change to correct Work Type issue in DEV. The work type field wasn't getting updated, so was fixed in the configuration in PROD. Went live 12/8┬á
+
+ * Research recreating IT TECH Start Center as an Operational Dashboard in Sandbox. Start Centers in MAS are being phased out for Operational Dashboards, for reporting, team is working on the migration.┬á
+
+ * Sync Issue: Working to modify Create User process to hide email address until after User record is created, in an effort to prevent account syncing issues related to duplicate emails in Mongo. As people moved sites and got new ID's it created issues with creating new account because email address existed. With email address hidden new accounts can be created. Fix is going live 12/11.┬á
+
+ * Implement Person's Site field changes in PROD. SITE field is now a required field per customer ticket. Went live 12/8.┬á
+
+ * Modify VA_WELCOMEMSG Escalation in SANDBOX to prevent issue of users not receiving Welcome email when their account is initially created without an email address.┬á
+
+ * Test/validate Email Address and Escalation fixes in SANDBOX.┬á
+
+ * Set Person's Site field to 'required' in PERSON application in DEV.┬á
+
+ * Performed weekly CDW Extracts and Dormant User updates.ΓÇ»┬á
+
+ * Processed 4 account re-uses.┬á┬á
+
+ * Evaluating S3 DOCLINK storage directory structure configuration in DEV┬á
+
+ * Performed initial analysis of duplicate filenames┬á
+
+ * Met with team to discuss data conversion activities┬á
+
+ * Corrected 9.1.2 error which was causing a ConversionUtil.class error with the User Sync changes. Redeployed to DEV/TST/DAT environments.┬á
+
+ * Worked with VALIP team to ensure [https://dev.max.va.gov|https://gcc02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fdev.max.va.gov%2F&data=05%7C02%7C%7Cb63c6ac91ae844f044a708de38e124bf%7Ce95f1b23abaf45ee821db7ab251ab3bf%7C0%7C0%7C639010736800890673%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=YwJ0W46nsVbZIpt%2FeXBBxy5knWQwM7mW7xoy1Q6Lic4%3D&reserved=0] is properly redirecting to the /maximo context (e.g. [https://main-all.manage.masdev.apps.vapo-aws-valip-mxd.va.gov/maximo/|https://gcc02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fmain-all.manage.masdev.apps.vapo-aws-valip-mxd.va.gov%2Fmaximo%2F&data=05%7C02%7C%7Cb63c6ac91ae844f044a708de38e124bf%7Ce95f1b23abaf45ee821db7ab251ab3bf%7C0%7C0%7C639010736800915832%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=2scDQDjslxStnLzR2c19y3XhP3zozYp7w2UiUN6PuSg%3D&reserved=0]). This step is required for eventual promotion to PRD to ensure the national bookmark correctly answers traffic as part of the AITC shutoff event.┬á
+  [Lisa Ward] ┬á
+
+{*}Top Milestones/Activities Targeted/Planned ({*}{*}Next 7 Days{*}{*}):{*}┬á
+ * Support STG Cloud: STG OCP Cluster Patching ΓÇô 12/11┬á
+
+ * Implement and evaluate S3 DOCLINK storage in remaining DEV environments. Work with team to create test-cases in DEV to evaluate migration approach.┬á
+
+ * Test/Evaluate STG/PRD S3 buckets┬á
+
+ * Execute EAWM configuration team on monthly release R251208 ΓÇô 12/8┬á
+
+ * Continue working with on Account Provisioning functionality.┬á
+
+ * Upgrade preDev MAS environment to 9.1.5┬á
+  [Lisa Ward] Weekly updates via CDW Extracts and Dormant User updates submitted.
+  [Lisa Ward] Confirmed the final shutdown of last AITC server 
+
+Assisted in report troubleshooting including log collection and restart of the DAT environment (1/7) 
+
+Test / validate MASPPD automated certificate renewal was successful (1/8) 
+
+Assisted in BIRT report troubleshooting and log collection as a request from IBM Product Team on the long running BIRT issue.ΓÇ»ΓÇ»  
+
+Restarted the DAT environment (S3 Doclinks) 
+
+Test / validated the MASPPD automated certificate renewal is successful 
+
+Performed the usual weekly updates via CDW Extracts and Dormant User updates.ΓÇ» 
+  [Lisa Ward] S3 testing of entire attached documents load to STG bucketUTF8 Character set change and MASDEMO 9.1.7 update 
+
+Performed a refresh of MASHDSK environment from MAS production 
+
+Performed MASSBX2 Database restore / Refresh 
+
+Upgraded MASDEMO to 9.1.7 
+
+S3 rollout to DEV/TST environments (replacing storage based doclinks). Data transformation test implementation with Data team. 
+
+Completed decom of service accounts no-longer in-use (AITC) 
+
+Completed decommissioning of all on-prem servers (AITC) 
+
+Support patching of vac10mulmax800 and vacmulmax400 
+
+Performed the usual weekly updates via CDW Extracts andΓÇ» Dormant User updates 
+
+Concerning the CSN scrape from the CSN Gold website, we had to update our scripts to accommodate an anomaly in the data, which is expected when the overall CSN list changes from time to time.ΓÇ» 
+
+Two (2) account re-uses were processed by the team in this reporting period.ΓÇ» End date of completion 
+
+Research developing new notification when an EIL is successfully certified in MASSBX2 
+
+Performed changes necessary to correct UI difference between versions 9.1.5 and 9.1.2 in MASSBX2 
+
+Correct logo path location on Communication Templates in MASDEV 
+
+Performed changes to grant TIER2_HELP_DESK users access to Manage Sessions in the Users (Manage) app in MASDEV 
+  [Macklin Mcbride] This SMART goal remains in progress. The Maximo outage close-out with an approved and budgeted storage solution has been completed, and 508 audit remediation validation was completed with re-audit to be requested. Backlog reduction, monthly MAS security patching, and ongoing remediation of 508 findings tied to each MAS patch continue to advance through FY26Q4 work. Overall, the effort is tracking against the sustainment objective, with completed progress on outage resolution and compliance milestones, and remaining work focused on bug backlog reduction, recurring patch execution, and patch-related accessibility remediation.
+----------------------------------------
+Key:         EAWM-8834
+URL:         https://jira.devops.va.gov/browse/EAWM-8834
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      id=52477 name=EAWM FY26Q4-SP5 (8/26-9/9/8) state=CLOSED
+Summary:     Coordinate EAWM MASDEMO 508 Audit Access for Shanayah and Third-Party Auditors
+Description:
+*_As a_*┬áproduct/support team member
+*_I want to_*┬áconfirm ShanayahΓÇÖs access to the EAWM MASDEMO environment and coordinate the third-party 508 audit process
+*_So that_* the MAXIMO application can be audited on schedule and any accessibility defects can be identified for remediation
+
+┬á
+*Evaluation*
+ * *Complexity:*┬áLow to Medium
+Mostly coordination, access confirmation, and handoff activities rather than new development. Complexity increases if provisioning issues or audit findings require follow-up.
+┬á
+ * *Volume of Steps:*┬áMedium
+ # Review SCTASK20610405
+ # Confirm ShanayahΓÇÖs MASDEMO access
+ # Resolve access issues if needed
+ # Route ticket to Shanayah / third-party audit team
+ # Support third-party access requests
+ # Track 10-business-day audit window
+ # Receive and review audit results
+ # Send findings to project team for remediation
+ # Coordinate ongoing support through Kyra Hull
+
+┬á
+ * *Risks:*┬áMedium
+ * Shanayah may not actually be provisioned in MASDEMO
+ * Third-party auditor access may be delayed
+ * The 10-business-day audit window may slip due to provisioning or coordination delays
+ * Audit findings may uncover significant 508 defects requiring additional remediation effort
+ * Handoffs between teams may create delays or miscommunication
+┬á
+Comments:
+  [Macklin Mcbride] Thu, Aug 6 - Mon, Aug 31
+ * On August 28,┬á*Newman, Lavonnia B. (Cognosante Mvh, Llc)* requested creation of demo accounts for Keara Barber and Suman Kaur to perform 508 testing, with access matching Shanayah Braithwaite.┬á
+ * *Lawrence, William H. (Cognosante, MVH, LLC)* confirmed environment as Demo and asked about password type; generic password was approved.┬á
+ * Account creation was delayed due to blocked admin access and technical issues;┬á*Schaefer, Adam P. (Cognosante, MVH, LLC)*┬áand┬á*Coleman, John (Cognosante, MVH, LLC)* assisted in resolving access and ECRI errors.┬á
+ * By end of day, admin access and ECRI error were resolved, and maxadmin/usermanagement rights were restored for account creation.┬á
+----------------------------------------

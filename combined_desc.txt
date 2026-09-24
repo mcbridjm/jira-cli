@@ -1,0 +1,486 @@
+
+=== EAWM-9087 ===
+*_As a_* development team member
+*_I want to_* request GitHub repositories for SMI/MBU Python builds
+*_So that_* the team can store, manage, version, and support Python build artifacts and source code neede
+
+[... middle of output truncated ...]
+
+to FY27Q1 PI to have in Prod by December 2026.
+  [Steven Douglass] 9/2/2026- No new update.
+  [Adam Schaefer] Resolution: Delphi-to-Python Rebuild of SMI/MBU
+
+This risk (single-resource dependency on Delphi knowledge for SMI/MBU) has been resolved through the creation of two new Python-based rebuilds of the product stacks, replacing the legacy Delphi codebase:
+
+- eawm-mas-2065-smipy - Python rewrite of the Scanner-to-Maximo Interface (SMI) tool, replacing the legacy Delphi SMI application used to load barcode scan data into Maximo.
+- eawm-mas-2065-mbupy - Python rewrite of the Maximo Bulk Upload (MBU) tool, replacing the legacy Delphi MBU application used for bulk data loading into Maximo.
+
+Both are hosted at:
+- https://va.ghe.com/software/eawm-mas-2065-smipy
+- https://va.ghe.com/software/eawm-mas-2065-mbupy
+
+Why this resolves the risk: The original risk stemmed from SMI/MBU being written in Delphi, a language with only one available VA resource capable of maintaining it. By rebuilding both applications in Python (leveraging AI-assisted code conversion, as previously demonstrated to MAS PM/Owners), the team eliminates the single-resource dependency - Python is broadly supported across the EAWM team and the wider VA developer pool, removing the knowledge-silo risk that originally justified this item.
+  [Steven Douglass] 9/9/2026- This risk will be part of the PI planning in FY27Q1 for deployment.
+  [Steven Douglass] 9/16/2026- No new update.
+
+=== EAWM-8622 ===
+_As a_ Maximo user
+_I want to_ use a Python script built with pywinauto to mostly automate the MBU tool process for mass importing serial numbers
+_So that_ I can send large batches of serial numbers to Maximo efficiently and eliminate repetitive individual data entry.
+
+Create a script using the pywinauto python library that mostly automates the process of mass importing serial numbers using the MBU tool allowing a user to send large batches of serial numbers to Maximo, eliminating the need for individual data entry.
+
+*Evaluation:*
+
+ 
+ * *Complexity:* Medium-High
+ ** UI automation with pywinauto can be sensitive to screen state, timing, control identifiers, pop-ups, and application behavior in the MBU tool.
+ 
+ * *Volume of Steps:* Medium
+ ** Likely steps include:
+
+ # Analyze the current MBU upload workflow
+ # Identify required fields and user interactions
+ # Design input format for batch serial numbers
+ # Build pywinauto automation script
+ # Add validation and error handling
+ # Add logging and result reporting
+ # Test against valid and invalid batch scenarios
+ # Document execution steps and prerequisites
+
+ 
+ * *Risks:* Medium
+ ** MBU UI changes may break automation
+ ** Timing/synchronization issues may cause failed uploads
+ ** Unexpected dialogs or focus changes may interrupt execution
+ ** Invalid input data may produce partial or inconsistent results
+ ** Permissions or environment differences may affect script reliability
+
+=== EAWM-1299 ===
+We are seeing evidence of database connection leaks possibly attributed to the MBU. Ensure all opened database connections have a close / clean-up to return the thread back to the connection pool. 
+
+ 
+
+The Maximo SystemOut.log will show a result similar to the following when a connection is left open. These can exist for long periods of time, often only clearing by the database connection watchdog, a crash or JVM restart. The following message is similar to what might appear after invoking and leaving open a connection:
+
+ 
+{code:java}
+3/4/21 6:34:24:679 CST] 000000e1 SystemOut O 04 Mar 2021 06:34:24:679 [INFO] [MAXHELPDESK] [] Connection spid=:388 is cleaned up when conkey is released. Missing close connection call. Create stack trace: psdi.server.DbConnectionWatchDog$ConnectionData.<init>(DbConnectionWatchDog.java:60) psdi.server.DbConnectionWatchDog.addConnection(DbConnectionWatchDog.java:252) psdi.server.ConRef.notifyDBConnectionWatchDog(ConRef.java:243) psdi.server.DBManager.getConnectionDetail(DBManager.java:1693) psdi.server.DBManager.getConnection(DBManager.java:1460) psdi.server.AppService.getDBConnection(AppService.java:572) psdi.mbo.MboSet.getNextRecordData(MboSet.java:3282) psdi.mbo.MboSet.fetchMbosActual(MboSet.java:2941) psdi.mbo.MboSet.fetchMbos(MboSet.java:2898) psdi.mbo.MboSet.getMbo(MboSet.java:2114) sun.reflect.GeneratedMethodAccessor124.invoke(Unknown Source) sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:55) java.lang.reflect.Method.invoke(Method.java:508) org.python.core.PyReflectedFunction.__call__(PyReflectedFunction.java:186) org.python.core.PyReflectedFunction.__call__(PyReflectedFunction.java:204) org.python.core.PyObject.__call__(PyObject.java:478) org.python.core.PyObject.__call__(PyObject.java:482) org.python.core.PyMethod.__call__(PyMethod.java:141) org.python.pycode._pyx14.f$0(<script>:68) org.python.pycode._pyx14.call_function(<script>) org.python.core.PyTableCode.call(PyTableCode.java:167) org.python.core.PyCode.call(PyCode.java:18) org.python.core.Py.runCode(Py.java:1386) org.python.core.__builtin__.eval(__builtin__.java:497) org.python.core.__builtin__.eval(__builtin__.java:501) org.python.util.PythonInterpreter.eval(PythonInterpreter.java:259) org.python.jsr223.PyScriptEngine.eval(PyScriptEngine.java:40) org.python.jsr223.PyScriptEngine.access$300(PyScriptEngine.java:20) org.python.jsr223.PyScriptEngine$PyCompiledScript.eval(PyScriptEngine.java:231) com.ibm.tivoli.maximo.script.JSR223ScriptDriver.evalScript(JSR223ScriptDriver.java:274) com.ibm.tivoli.maximo.script.AbstractScriptDriver.runScript(AbstractScriptDriver.java:155) com.ibm.tivoli.maximo.script.ScriptAction.applyCustomAction(ScriptAction.java:106){code}
+ 
+
+A close of the connection might require something like the following line at the end of the call
+
+ 
+ mxServer.getDBManager().freeConnection(con);
+
+ 
+
+We see a possible impact in the following scripts:
+
+ 
+
+BR_CHECKDUPS
+ BR_CONFIRMLOAD
+ BR_CREATENEW
+----
+h3. Configuration
+
+Added the following at line 20:
+{code:java}
+conKey = mxserver.getSystemUserInfo().getConnectionKey();{code}
+Added the following at line 72:
+{code:java}
+finally:
+    mxserver.getDBManager().freeConnection(conKey){code}
+
+=== EAWM-2503 ===
+We are seeing evidence of database connection leaks possibly attributed to the MBU. Ensure all opened database connections have a close / clean-up to return the thread back to the connection pool. 
+
+ The Maximo SystemOut.log will show a result similar to the following when a connection is left open. These can exist for long periods of time, often only clearing by the database connection watchdog, a crash or JVM restart. The following message is similar to what might appear after invoking and leaving open a connection:
+
+ 
+{code:java}
+3/4/21 6:34:24:679 CST] 000000e1 SystemOut O 04 Mar 2021 06:34:24:679 [INFO] [MAXHELPDESK] [] Connection spid=:388 is cleaned up when conkey is released. Missing close connection call. Create stack trace: psdi.server.DbConnectionWatchDog$ConnectionData.<init>(DbConnectionWatchDog.java:60) psdi.server.DbConnectionWatchDog.addConnection(DbConnectionWatchDog.java:252) psdi.server.ConRef.notifyDBConnectionWatchDog(ConRef.java:243) psdi.server.DBManager.getConnectionDetail(DBManager.java:1693) psdi.server.DBManager.getConnection(DBManager.java:1460) psdi.server.AppService.getDBConnection(AppService.java:572) psdi.mbo.MboSet.getNextRecordData(MboSet.java:3282) psdi.mbo.MboSet.fetchMbosActual(MboSet.java:2941) psdi.mbo.MboSet.fetchMbos(MboSet.java:2898) psdi.mbo.MboSet.getMbo(MboSet.java:2114) sun.reflect.GeneratedMethodAccessor124.invoke(Unknown Source) sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:55) java.lang.reflect.Method.invoke(Method.java:508) org.python.core.PyReflectedFunction.__call__(PyReflectedFunction.java:186) org.python.core.PyReflectedFunction.__call__(PyReflectedFunction.java:204) org.python.core.PyObject.__call__(PyObject.java:478) org.python.core.PyObject.__call__(PyObject.java:482) org.python.core.PyMethod.__call__(PyMethod.java:141) org.python.pycode._pyx14.f$0(<script>:68) org.python.pycode._pyx14.call_function(<script>) org.python.core.PyTableCode.call(PyTableCode.java:167) org.python.core.PyCode.call(PyCode.java:18) org.python.core.Py.runCode(Py.java:1386) org.python.core.__builtin__.eval(__builtin__.java:497) org.python.core.__builtin__.eval(__builtin__.java:501) org.python.util.PythonInterpreter.eval(PythonInterpreter.java:259) org.python.jsr223.PyScriptEngine.eval(PyScriptEngine.java:40) org.python.jsr223.PyScriptEngine.access$300(PyScriptEngine.java:20) org.python.jsr223.PyScriptEngine$PyCompiledScript.eval(PyScriptEngine.java:231) com.ibm.tivoli.maximo.script.JSR223ScriptDriver.evalScript(JSR223ScriptDriver.java:274) com.ibm.tivoli.maximo.script.AbstractScriptDriver.runScript(AbstractScriptDriver.java:155) com.ibm.tivoli.maximo.script.ScriptAction.applyCustomAction(ScriptAction.java:106){code}
+ 
+
+A close of the connection might require something like the following line at the end of the call
+
+ mxServer.getDBManager().freeConnection(con);
+
+ 
+
+We see a possible impact in the following scripts:
+
+BR_CHECKDUPS
+ BR_CONFIRMLOAD
+ BR_CREATENEW
+----
+h3. Previous Configuration
+
+Added the following at line 20:
+{code:java}
+conKey = mxserver.getSystemUserInfo().getConnectionKey();{code}
+Added the following at line 72:
+{code:java}
+finally:
+    mxserver.getDBManager().freeConnection(conKey){code}
+ New Configuration of the BR% automation scripts (including comments).  Removed extra lines in the codes.  Left original commented commands in the code, though it could be removed.
+
+Below are changes / modifications made to the scripts
+
+Lines 1-3 for all three scripts
+{code:java}
+# Auto script BR_XXXXXXX 
+# Original creation, unknown 
+# Modified by KM Pittman, 10/1/2021, Issue EAWM-1299,2503, & 2117, Database Connection leaks, added couple lines relation to conkey
+{code}
+BR_CHECKUPS - Lines 20-27 
+{code:java}
+currentSet = mxserver.getMboSet("VA_RECEIPT",userInfo);
+currentMbo = currentSet.getMbo(0);
+# 10/1/2021, add conkey variable to retrieve connection key, and later disconnect
+conkey = userInfo.getConnectionKey();
+# 10/1/2021, commented out original code 
+#con = currentMbo.getMboServer().getDBConnection(userInfo.getConnectionKey());
+# 10/1/2021, reuse con variable with new connection key
+con = currentMbo.getMboServer().getDBConnection(conkey);
+{code}
+ BR_CONFIRMLOAD - Lines 17-24 
+{code:java}
+currentSet = mxserver.getMboSet("VA_RECEIPT",userInfo);
+currentMbo = currentSet.getMbo(0);
+# 10/2/2021, add conkey variable to retrieve connection key, and later disconnect
+conkey = userInfo.getConnectionKey();
+# 10/2/2021, commented out original code 
+#con = currentMbo.getMboServer().getDBConnection(userInfo.getConnectionKey());
+# 10/2/2021, reuse con variable with new connection key
+con = currentMbo.getMboServer().getDBConnection(conkey);
+{code}
+ BR_CREATENEW - Lines 22-29 
+{code:java}
+currentSet = mxserver.getMboSet("VA_RECEIPT",userInfo);
+currentMbo = currentSet.getMbo(0);
+# 10/2/2021, add conkey variable to retrieve connection key, and later disconnect
+conkey = userInfo.getConnectionKey();
+# 10/2/2021, commented out original code 
+#con = currentMbo.getMboServer().getDBConnection(userInfo.getConnectionKey());
+# 10/2/2021, reuse con variable with new connection key
+con = currentMbo.getMboServer().getDBConnection(conkey);
+{code}
+ To close the connection, the following commands were added at the bottom portion of all of the BR% automation scripts
+{code:java}
+# 10/01/21, database connection leaks, Added "finally: ... freeConnection"
+finally:
+    mxserver.getDBManager().freeConnection(conkey)
+{code}
+Comments:
+  [Keith Pittman] Work was done under EAWM-1299.  Updated this story to reflect changes made to the three automation scripts.  Performed initial test, which showed open/closed connections.  I believe more testing is needed, i.e., reload certain tables to reflect actual circumstances.  
+  [John Coleman] Deployed to Production as part of R211213 release.
+
+=== EAWM-2117 ===
+We are seeing evidence of database connection leaks possibly attributed to the MBU. Ensure all opened database connections have a close / clean-up to return the thread back to the connection pool. 
+
+ 
+
+The Maximo SystemOut.log will show a result similar to the following when a connection is left open. These can exist for long periods of time, often only clearing by the database connection watchdog, a crash or JVM restart. The following message is similar to what might appear after invoking and leaving open a connection:
+
+ 
+{code:java}
+3/4/21 6:34:24:679 CST] 000000e1 SystemOut O 04 Mar 2021 06:34:24:679 [INFO] [MAXHELPDESK] [] Connection spid=:388 is cleaned up when conkey is released. Missing close connection call. Create stack trace: psdi.server.DbConnectionWatchDog$ConnectionData.<init>(DbConnectionWatchDog.java:60) psdi.server.DbConnectionWatchDog.addConnection(DbConnectionWatchDog.java:252) psdi.server.ConRef.notifyDBConnectionWatchDog(ConRef.java:243) psdi.server.DBManager.getConnectionDetail(DBManager.java:1693) psdi.server.DBManager.getConnection(DBManager.java:1460) psdi.server.AppService.getDBConnection(AppService.java:572) psdi.mbo.MboSet.getNextRecordData(MboSet.java:3282) psdi.mbo.MboSet.fetchMbosActual(MboSet.java:2941) psdi.mbo.MboSet.fetchMbos(MboSet.java:2898) psdi.mbo.MboSet.getMbo(MboSet.java:2114) sun.reflect.GeneratedMethodAccessor124.invoke(Unknown Source) sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:55) java.lang.reflect.Method.invoke(Method.java:508) org.python.core.PyReflectedFunction.__call__(PyReflectedFunction.java:186) org.python.core.PyReflectedFunction.__call__(PyReflectedFunction.java:204) org.python.core.PyObject.__call__(PyObject.java:478) org.python.core.PyObject.__call__(PyObject.java:482) org.python.core.PyMethod.__call__(PyMethod.java:141) org.python.pycode._pyx14.f$0(<script>:68) org.python.pycode._pyx14.call_function(<script>) org.python.core.PyTableCode.call(PyTableCode.java:167) org.python.core.PyCode.call(PyCode.java:18) org.python.core.Py.runCode(Py.java:1386) org.python.core.__builtin__.eval(__builtin__.java:497) org.python.core.__builtin__.eval(__builtin__.java:501) org.python.util.PythonInterpreter.eval(PythonInterpreter.java:259) org.python.jsr223.PyScriptEngine.eval(PyScriptEngine.java:40) org.python.jsr223.PyScriptEngine.access$300(PyScriptEngine.java:20) org.python.jsr223.PyScriptEngine$PyCompiledScript.eval(PyScriptEngine.java:231) com.ibm.tivoli.maximo.script.JSR223ScriptDriver.evalScript(JSR223ScriptDriver.java:274) com.ibm.tivoli.maximo.script.AbstractScriptDriver.runScript(AbstractScriptDriver.java:155) com.ibm.tivoli.maximo.script.ScriptAction.applyCustomAction(ScriptAction.java:106){code}
+ 
+
+A close of the connection might require something like the following line at the end of the call
+
+ 
+ mxServer.getDBManager().freeConnection(con);
+
+ 
+
+We see a possible impact in the following scripts:
+
+ BR_CHECKDUPS
+ BR_CONFIRMLOAD
+ BR_CREATENEW
+----
+h3. Previous Configuration
+
+Added the following at line 20:
+{code:java}
+conKey = mxserver.getSystemUserInfo().getConnectionKey();{code}
+Added the following at line 72:
+{code:java}
+finally:
+    mxserver.getDBManager().freeConnection(conKey){code}
+ *New Configuration of the BR% automation scripts (including comments).* 
+
+Removed extra lines in the codes.  Left original commented commands in the code, though it could be removed.
+
+Below are changes / modifications made to the scripts
+
+Lines 1-3 for all three scripts
+{code:java}
+# Auto script BR_XXXXXXX 
+# Original creation, unknown 
+# Modified by KM Pittman, 10/1/2021, Issue EAWM-1299,2503, & 2117, Database Connection leaks, added couple lines relation to conkey
+{code}
+BR_CHECKUPS - Lines 20-27 
+{code:java}
+currentSet = mxserver.getMboSet("VA_RECEIPT",userInfo);
+currentMbo = currentSet.getMbo(0);
+# 10/1/2021, add conkey variable to retrieve connection key, and later disconnect
+conkey = userInfo.getConnectionKey();
+# 10/1/2021, commented out original code 
+#con = currentMbo.getMboServer().getDBConnection(userInfo.getConnectionKey());
+# 10/1/2021, reuse con variable with new connection key
+con = currentMbo.getMboServer().getDBConnection(conkey);
+{code}
+BR_CONFIRMLOAD - Lines 17-24 
+{code:java}
+currentSet = mxserver.getMboSet("VA_RECEIPT",userInfo);
+currentMbo = currentSet.getMbo(0);
+# 10/2/2021, add conkey variable to retrieve connection key, and later disconnect
+conkey = userInfo.getConnectionKey();
+# 10/2/2021, commented out original code 
+#con = currentMbo.getMboServer().getDBConnection(userInfo.getConnectionKey());
+# 10/2/2021, reuse con variable with new connection key
+con = currentMbo.getMboServer().getDBConnection(conkey);
+{code}
+BR_CREATENEW - Lines 22-29 
+{code:java}
+currentSet = mxserver.getMboSet("VA_RECEIPT",userInfo);
+currentMbo = currentSet.getMbo(0);
+# 10/2/2021, add conkey variable to retrieve connection key, and later disconnect
+conkey = userInfo.getConnectionKey();
+# 10/2/2021, commented out original code 
+#con = currentMbo.getMboServer().getDBConnection(userInfo.getConnectionKey());
+# 10/2/2021, reuse con variable with new connection key
+con = currentMbo.getMboServer().getDBConnection(conkey);
+{code}
+ To close the connection, the following commands were added at the bottom portion of all of the BR% automation scripts
+{code:java}
+# 10/01/21, database connection leaks, Added "finally: ... freeConnection"
+finally:
+    mxserver.getDBManager().freeConnection(conkey){code}
+ 
+Comments:
+  [Macklin Mcbride] Fix implemented as part of EAWM-1299 in PREDEV environment, testing pending
+  [Keith Pittman] Added to connect the stories
+  [Keith Pittman] Work was done under EAWM-1299.  Updated this story to reflect changes made to the three automation scripts.  Performed initial test, which showed open/closed connections.  I believe more testing is needed, i.e., reload certain tables to reflect actual circumstances.  
+  [Keith Pittman] Ticket closed
+
+=== EAWM-5690 ===
+_Issue:_ As a member of the EAWM team, I want to perform a release of the Scanner to Maximo (SMI) and Maximo Bulk Upload (MBU) tool to deliver new features, enhancements, and updates to end users.
+
+_Expected Outcome/Result:_
+ * Compile a manifest detailing all changes included in the release, such as new features, enhancements, bug fixes, and any other modifications to the SMI and MBU tool.
+ * Coordinate with the change control board to present the proposed release and obtain approval for deployment.
+ * Prepare the necessary deployment packages for the SMI and MBU tool, including all updated files, configurations, and documentation.
+ * Perform thorough testing of the release packages to ensure they function as expected and do not introduce any regressions or issues.
+ * Schedule a maintenance window for deployment of the release, taking into account any downtime or disruption to end users.
+ * Execute the deployment plan according to the scheduled maintenance window, following established procedures and best practices.
+ * Monitor the deployment process and promptly address any issues or errors encountered during deployment.
+ * Verify successful deployment of the release and perform post-deployment validation to ensure that all changes have been applied correctly and are functioning as intended.
+
+_Test:_
+ * Review the manifest of changes to ensure completeness and accuracy.
+ * Conduct testing of the deployment packages in a staging environment to validate functionality and identify any potential issues.
+ * Verify successful deployment and functionality of the SMI and MBU tool in the production environment.
+ * Gather feedback from end users to confirm that the changes meet their expectations and address any previously reported issues or concerns.
+
+_Complexity:_ Moderate to High
+
+_Volume:_ Varies based on the scope of changes included in the release.
+
+_Risk:_ Moderate
+Comments:
+  [Macklin Mcbride] Manifest detailing changes for SMI May release;
+ * Add additional scanner model support.
+ * Convert scanner selection to use a pull down list / remove the radio button selection.
+ * Remove vaacmaxbcprd credential.
+ * Fix copy/paste issue reported by certain sites.
+ * Create automatic copying from Windows clipboard into SMI.
+
+Ken demonstrated changes on Monday April 29th's Help Desk Weekly meeting
+  [Trestena Grant] Updating job aides with screenshots for the upgrades made to the SMI/MBU tool is apart of the documentation process. It's uncertain if job aides are to be updated before a release. 
+
+ccb_approved 5/2/24, for the updates made to SMI/MBU to be delivered in the May's release.
+
+=== EAWM-9268 ===
+Objective: Deploy the Maximo Bulk Upload Python build to MAS Production during the December 2026 production release window by completing deployment planning, release coordination, validation activities, and production change controls required for a successful production cutover. The objective will be complete when the MBU Python build artifact is successfully promoted to MAS Production and validated through established release and operational readiness processes.
+
+Business outcome:
+ - Ensure the MBU Python build is successfully deployed and operational in MAS Production, improving supportability and reliability of MBU serial number processing within the Maximo integration.
+
+Scope:
+ * Production deployment planning and execution for the MBU Python build
+ * Coordination with release management and production change controls for the December 2026 release
+ * Validation and readiness activities required for MBU production deployment
+ * Deployment support during the December 2026 production release window
+
+ 
+Complexity Assessment:
+Medium-High
+ 
+Complexity Factors:
+ * Coordination across release management, infrastructure, and operational support teams
+ * Production deployment dependencies and change control approvals
+ * Validation and rollback planning for production implementation
+ * Potential impacts to operational serial number processing workflows during deployment
+
+ 
+Volume of Effort:
+Moderate to High due to deployment planning, validation activities, release coordination, production implementation, and post-deployment verification.
+ 
+Risk Assessment:
+Moderate
+ 
+Key Risks:
+ * Production deployment failure or rollback requirements
+ * Integration validation issues after deployment
+ * Scheduling conflicts within the December 2026 release window
+ * Delays caused by dependency or change approval processes
+ * Operational disruption if production validation is incomplete or unsuccessful
+
+=== EAWM-5665 ===
+_Issue:_ As a Trainer, I want to update the Maximo Bulk Upload (MBU) tool Job Aid to provide comprehensive guidance on using the tool effectively.
+
+_Expected Outcome/Result:_
+ * Review existing MBU tool Job Aid to identify areas requiring updates or improvements.
+ * Update the Job Aid with clear and concise instructions for scanning large volumes of incoming Assets on the same Purchase Order (PO) and capturing their serial numbers.
+ * Ensure that the updated Job Aid reflects any changes or enhancements to the MBU tool functionality.
+ * Incorporate best practices and tips for efficient use of the MBU tool.
+ * Deliver the updated Job Aid to end users and provide training sessions to ensure they understand how to utilize the tool effectively.
+
+_Test:_
+ * Review the updated Job Aid to verify completeness and accuracy of information.
+ * Conduct training sessions with end users to demonstrate the updated MBU tool functionality and provide hands-on practice.
+ * Gather feedback from users to identify any areas of confusion or improvement needed in the Job Aid.
+ * Iterate on the Job Aid based on user feedback and testing results to ensure it meets the needs of end users effectively.
+
+_Complexity:_ Low to Moderate
+
+_Volume:_ Low
+
+_Risk:_ Low
+Comments:
+  [Julian Stoudmire] Done. Completed on 7/01/2024
+
+=== EAWM-1580 ===
+{noformat}RATIONAL Story: 1161421
+
+STATUS       : Resolved
+IMPACT       : Moderate
+SEVERITY     : Medium
+REPORTED BY  : Unassigned
+CREATED BY   : Adams, Christopher (IBM)
+CREATION DATE: 11/12/2019 10:05
+OWNED BY     : Adams, Christopher (IBM)
+MODIFIED BY  : Snyder, Jason (By Light)
+MODIFIED DATE: 06/04/2020 01:30
+PLANNED FOR  : EAWM Sprint 8
+APPROVALS    : None
+
+DESCRIPTION:
+
+When Logistics receives assets in bulk, they are forced to either scan serial number and copy them from scanner data file or enter data by hand.  In either case, the quality of initial data entry depends on the diligence of the person doing those entries.  When volumes increase, it's inevitable that mistakes are made.  This creates a climate of frustration and mistrust, and leads to rework when HTM and IT review asset data for potential problems.
+
+Several efforts will be needed to support this Story, and will be contained in separate Rational Tasks, linked to this one:
+        -Ken Nelson is developing the Delphi-based application that will allow users to upload bar code scans to Maximo -- it will prompt for a few pieces of information and then everything will be send to Maximo via a series of web service calls.
+        -Chris Adams is developing the database tables (VA_RECEIPT and VA_RECEIPT_DTL) and SQL queries to evaluate for duplicate serial numbers, in order provide a warning to users at the time they review bar code scans against the invoice or PO.  Another set of queries will update the Bulk Receipt detail records, to link the newly created Asset records to the original scans of serial numbers.
+        -John Coleman is developing the user interface in Maximo, with a new application for Bulk Receipt management and Asset creation.  This will provide a means for organizing work, reviewing bar code scans against the pallet-loads of materials being received, and recording all related events to ensure a complete audit trail of all activities related to asset creation.
+
+BUSINESS_IMPACT_DESCRIPTION:
+
+NX Techs get blamed for a lot.  Other communities spend time correcting entries and they don�t trust the system.  We�ve gathered feedback from users and each other, leading to a better understanding of simple, effective process for scanning serial numbers and generating new Assets when performing bulk receipts.
+
+RESOLUTION_DESCRIPTION:
+
+NX Techs can be more effective and data can be more accurate; the first time, every time.  This process provides the following benefits: assured delivery of data, improved accuracy, decision support, can pause/resume at any point, can remove conflicts, full traceability/accountability, direct linkage from receipt to asset.
+
+This solution proposes to integrate bar code scans with Maximo, while providing a new application that simplifies management of bulk receipts.  With the application, users will be able to compare the purchase order (or invoice) with the results of bar code scans.  By shifting from a posture of data entry to one of data validation, we hope to empower users to create correct asset entries, the first time, every time.  Within a short time, we expect other communities to see the positive results of this effort, leading to less double checking and wasted effort.
+
+RELEASE_NOTE:
+
+This user story outlines the effort needed to research, design, and prototype a way to use existing bar code scanners to receive assets in bulk.  In the first iteration, basic tools were created and reviewed with stakeholders, in order to assess need and validate design.  Additional functionality was added and defects were resolved to allow the first Production release at a single site.  Related tasks are defined to implement this new application and related functionality.
+
+WORK_AROUND_EXPLANATION:
+
+
+        -Goal � help NX Techs with bulk receipts processing (keep simple, minimize typing, use existing scanners)
+        -Assumptions � users want to get initial Asset entries 100% correct; users want to scan S/Ns from boxes; users want to preview new assets before creation; and users want an audit trail to instill confidence in data.
+        -Building blocks � Nelson�s app can read codes from scanners; Maximo can present the list of serial numbers prior to creating related Assets; still need to determine how to keep asset classes matched up to their S/Ns (for mixed-content pallets)Andy expressed interest in continuing with initial development of this app.  (Although Iowa City provided a lukewarm reception, they do not have large volumes of receipts to process.)
+Basic functionality to be supported, includes:
+        -scanning and partitioning scanner data with a barcode (*** NEXT ***) that separates different assets into batches
+        -uploading with SiteID, ScanBy, and PONum
+        -evaluating for duplicates and preventing their creation
+        -creating new assets by inserting validated records into the MXAsset iFace table and allowing the MIF to create new assets
+        -updating the original scan data with newly created Asset Numbers and status updates
+
+COMMENTS:
+
+1. Adams, Christopher (IBM) - Nov 13, 2019, 3:33 AM
+Added: attachment 174870 (Bulk Receipts.pptx)
+
+2. Adams, Christopher (IBM) - Jan 10, 2020, 8:40 AM
+Added: attachment 179690 (va_receipt_maxdat 20200108 mod descr.xml), attachment 179691 (Bulk Receipts 2020-01.pptx)
+
+3. Adams, Christopher (IBM) - Jan 14, 2020, 11:48 AM
+Added screen shots indicating other fields desired by PPM at ANN.  Other sites need to weigh in as well.  Just a starting point for understanding.  Also, we'd like to avoid adding every field from the Create Asset Template, since users want the screen to remain uncluttered.  At least that was the initial intent.
+
+4. Adams, Christopher (IBM) - Jan 14, 2020, 11:48 AM
+Added: attachment 180024 (Bulk Receipt - Asset fields add 1.png), attachment 180027 (Bulk Receipt - Asset fields add 2.png), attachment 180028 (Bulk Receipt - Asset fields add 3.png)
+
+5. Adams, Christopher (IBM) - Jan 14, 2020, 3:55 PM
+Added 16 new fields, relationships, and lookups to the Bulk Receipts app in DAT.
+
+6. Januzik, Robert (CFI) - Jan 31, 2020, 10:26 AM
+Added the VA_RECEIPTID field (sameas VA_RECEIPT.VA_RECEIPTID) to the ASSET table.  Also, per Rich Smith, EXCLUDED via the Object Structures Application the same field for 7 Object Structures:  RTLS_ASSETCLEANUP, VA_ASSETININV_INS, VA_ASSETINQRY_INS, VA_ASSETINREC_INS, VA_ASSETIN_CAT, VA_ASSETOUT_CAT, and VA_ASSETOUT_INS.  You can get this list by filtering for "ASSET" under Object Structure and "RTLS" under Description.  This is related to Defect 758641 " As new fields are added to the Asset and other Database Objects they are showing up in the RTLS Query"
+�
+
+ATTACHMENTS:
+
+Bulk Receipts.pptx
+Bulk Receipts 2020-01.pptx
+va_receipt_maxdat 20200108 mod descr.xml
+Bulk Receipt - Asset fields add 2.png
+Bulk Receipt - Asset fields add 1.png
+Bulk Receipt - Asset fields add 3.png
+
+{noformat}
+
+=== EAWM-5691 ===
+_Issue:_ As a member of the EAWM team, I observe that the current release process for the Scanner to Maximo (SMI) and Maximo Bulk Upload (MBU) tools is encountering challenges and inefficiencies, leading to delays and suboptimal outcomes.
+
+_Expected Outcome/Result:_
+ * Identify pain points and shortcomings in the current release process for the SMI and MBU tools, such as lack of clear communication, insufficient testing, inadequate documentation, or inefficient deployment procedures.
+ * Collaborate with stakeholders, including developers, testers, project managers, and end users, to gather feedback and insights on areas for improvement in the release process.
+ * Analyze root causes of issues encountered during previous releases, such as missed deadlines, deployment failures, or customer dissatisfaction, to understand underlying challenges.
+ * Develop an action plan to address identified issues and improve the overall release process for the SMI and MBU tools.
+ * Implement changes and improvements to the release process based on the action plan, such as establishing clearer communication channels, enhancing testing procedures, updating documentation, or streamlining deployment workflows.
+ * Monitor the effectiveness of implemented changes and gather feedback from stakeholders to assess the impact on release process efficiency and quality.
+ * Continuously iterate and refine the release process based on ongoing feedback, lessons learned, and evolving requirements to ensure continuous improvement and optimal outcomes.
+
+_Test:_
+ * Evaluate the effectiveness of implemented changes by tracking key performance metrics, such as release cycle time, deployment success rate, customer satisfaction scores, and post-release defect rates.
+ * Conduct retrospectives after each release to reflect on the process, identify areas for further improvement, and plan corrective actions for future releases.
+ * Solicit feedback from stakeholders at various stages of the release process to ensure that their needs and expectations are being met and to identify any remaining pain points or challenges.
+
+_Complexity:_ Moderate to High
+
+_Volume:_ Varies based on the number and complexity of issues identified in the current release process and the scope of changes required to address them.
+
+_Risk:_ Moderate
+Comments:
+  [Trestena Grant] 1. Documentation (Jira tickets for new scanners) + Process flow chart
+2. Document SMI updates in the change log and then ask CCB for approval 
+3. Realign the release process to fall within the monthly release cadence
+4. Any enhancements related to SMI/MBU should have CCBs approvals and possibly clone YourIT Tickets into JIRA
+
+
+
+  [Trestena Grant] Propose question to SPT in regard to enhancements made outside of Maximo. What is SPT expecting of the EAWM team? The team is concerned about time constraints. 
+The first step to the documentation process is to cerate the flow chart by the end of next week. 
+The next step might be to acknowledge whether or not CCB approves the changes.
+
+  [Trestena Grant] The parties involved has agreed to make the upcoming release the last release and make the previous versions inaccessible to users. SMI will be retired going forward.
+

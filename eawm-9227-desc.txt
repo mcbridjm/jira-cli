@@ -1,0 +1,33 @@
+*1. Objective or Goal*
+Streamline and optimize infrastructure installation activities for Maximo Asset Management by establishing standardized, automated, reliable, secure, and well-integrated installation processes for EAWM's MAS-Manage infrastructure, while also providing a consistent way to track and manage reactive/unplanned infrastructure sustainment work.
+
+*2. Background / Business Context*
+EAWM Infrastructure's planned installation work is tracked under Epic EAWM-9236 (FY27Q1 - Enterprise Asset and Work Management Infrastructure Activities). In parallel, Infrastructure also absorbs reactive, unplanned sustainment effort - deviations from patch maintenance, new application defects requiring investigation, and VA/OIT taskers - which is tracked separately under Epic EAWM-9276 as placeholder capacity each sprint, since this work is unknown in advance and occurs reactively. Standardizing installation practices while also reserving predictable capacity for reactive sustainment work ensures the infrastructure supporting Maximo Asset Management remains robust, scalable, secure, and properly resourced.
+
+*3. Scope*
+Included:
+ - Standardizing infrastructure installation procedures: developing and documenting consistent, repeatable practices across teams and environments.
+ - Enhancing installation automation to reduce manual intervention, improving speed and accuracy.
+ - Improving system reliability and performance through optimized configurations and regular performance assessments.
+ - Ensuring seamless integration of new infrastructure components with existing systems via integration guidelines and best practices.
+ - Strengthening security by integrating security best practices into installation procedures and conducting regular assessments.
+ - Increasing team collaboration and training on standardized installation processes.
+ - Tracking reactive infrastructure defect investigation and remediation (patch deviations, new defects, VA/OIT taskers) as reserved sprint capacity for consistent reporting.
+
+Not included:
+ - Compliance efforts, which are tracked in a separate epic.
+ - MAS 9.2.x upgrade readiness activities specifically, which are tracked under Initiative EAWM-9234.
+
+*4. Success Criteria / Outcomes*
+ - Standardized, documented installation procedures are in place and consistently followed across teams/environments.
+ - Automation tools/scripts are implemented, reducing manual intervention and installation errors.
+ - Infrastructure reliability and performance improvements are measured and delivered.
+ - Integration guidelines are developed and followed for new infrastructure components.
+ - Security best practices are integrated into installation procedures, with regular assessments performed.
+ - Training is delivered so infrastructure team members are proficient in standardized processes.
+ - Reactive infrastructure sustainment work (patch deviations, defects, taskers) is consistently captured and tracked each sprint for accurate capacity planning, without scope creep into compliance work.
+
+*5. Stakeholders*
+ - Adam Schaefer (Initiative and Epic owner)
+ - EAWM Infrastructure team
+ - EAWM Sustainment team

@@ -1,0 +1,9 @@
+[Output too large (42KB). Full output saved to: c:\Users\VHAALTMcbriM\AppData\Roaming\Code\copilot-terminal-output\copilot-terminal-output-88537ba2-9c38-48b5-928f-b6d6a93fded4.txt]
+[Use readFile or grep to examine the full output.]
+
+PS C:\Users\VHAALTMcbriM\Git\jira-copilot> 
+Status:      Closed
+Assignee:    Macklin Mcbride
+Sprint:      id=18506 name=EAWM Sprint 87 state=CLOSED
+Summary:     Refresh Helpdesk environment
+Description:

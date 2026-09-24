@@ -1,0 +1,32 @@
+*1. Objective or Goal*
+Investigate the feasibility and readiness of installing MAS Manage Version 9.2.x within the EAWM system infrastructure, establishing the technical understanding needed to support upgrade planning, identify infrastructure gaps and dependencies, and inform FY27Q1 execution and reporting.
+
+*2. Background / Business Context*
+As part of Team 5's broader FY27Q1 MAS 9.2.x Initial Evaluation (EAWM-9263), the EAWM Infrastructure component team is validating environment readiness through Epic EAWM-9248, which tracks installing MAS 9.2.x in the MASSBX2/MASDEMO target environment (after refreshing its database from PROD), sharing release notes with the team for review, and running early smoke tests (SMI/MBU, RTLS) to catch functional regressions before broader upgrade planning proceeds. This investigation gives the program a clear assessment of whether EAWM infrastructure is prepared to support MAS Manage 9.2.x, including prerequisites, constraints, and dependencies, so upgrade planning can proceed with reduced uncertainty and better cross-team coordination.
+
+*3. Scope*
+Included:
+ - Review of MAS Manage 9.2.x installation prerequisites and infrastructure requirements.
+ - Assessment of current EAWM infrastructure capabilities and constraints.
+ - Installing MAS 9.2.x in the MASSBX2/MASDEMO target environment, including a PROD database refresh beforehand and verification that core platform services are healthy.
+ - Sharing MAS 9.2.x release notes with the team and tracking review completion.
+ - Running basic SMI/MBU and RTLS smoke tests against MAS 9.2.x to identify early functional regressions.
+ - Identification of infrastructure, platform, access, networking, storage, or configuration gaps, and documentation of technical dependencies, assumptions, and risks.
+ - Coordination with relevant component teams to validate findings and dependencies.
+ - Development of readiness findings and recommendations to support FY27Q1 upgrade planning and reporting.
+
+Not included:
+ - Production installation or cutover to MAS 9.2.x - this Initiative covers investigation and readiness evaluation only.
+ - Readiness work owned by other component teams (Config, Data, Training, Helpdesk), which is tracked under their own epics nested in EAWM-9263.
+
+*4. Success Criteria / Outcomes*
+ - MAS 9.2.x successfully installed in the MASSBX2/MASDEMO target environment with core platform services verified healthy.
+ - Database refresh from PROD completed and integrity-checked prior to install.
+ - Release notes reviewed by team leads with impact/questions captured.
+ - Basic SMI/MBU and RTLS smoke tests executed, with results, defects, and initial go/no-go observations documented.
+ - Infrastructure gaps, dependencies, assumptions, and risks documented, with readiness recommendations delivered to support FY27Q1 upgrade planning.
+
+*5. Stakeholders*
+ - Adam Schaefer (Initiative owner)
+ - EAWM Infrastructure team
+ - Other Team 5 component teams (Config, Data, Training, Helpdesk) coordinating via EAWM-9263

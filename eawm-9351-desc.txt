@@ -1,0 +1,30 @@
+*1. Objective or Goal*
+Automate the weekly Collibra Category Stock Number (CSN) intake process to eliminate manual file retrieval and reliance on specialized operator knowledge, improving reliability and repeatability of the CSN data pipeline.
+
+*2. Background / Business Context*
+The former web-screen-scraping CSN process was replaced by a simpler workflow that pulls a CSV file from Collibra, but it still requires manual steps each week. This dependency on manual handling and specialized operator experience creates risk of service disruption and lacks repeatable operational evidence. Automating this process reduces operational risk, improves service reliability, and frees Data Team capacity for higher-value work.
+
+*3. Scope*
+Included:
+ - Documenting the current CSN intake process, Data Team responsibilities, manual handoffs, and validation steps.
+ - Evaluating Collibra-native automation, export, API, scheduling, authentication, and service-account capabilities.
+ - Building a minimal script-based prototype when approved non-interactive access is available (or documenting blockers/alternatives if not).
+ - Evaluating an OpenShift-hosted production approach: scheduling, secrets, network access, storage, monitoring, failure handling, auditability, and support ownership.
+ - Identifying cross-team follow-on work needed (Infrastructure, Data, Configuration, Security) for a production-ready solution.
+
+Not included:
+ - Production deployment of any automated solution - this Initiative covers research and prototyping only (PI-uncommitted).
+ - Changes to CSN data content, business rules, or downstream Maximo/CDW processing logic.
+
+*4. Success Criteria / Outcomes*
+ - Current manual CSN intake process and Data Team responsibilities are fully documented.
+ - Collibra automation/API/service-account capabilities, constraints, and security considerations are understood and documented.
+ - A working prototype is demonstrated, or blockers and viable alternatives are documented if automation is not feasible.
+ - An OpenShift-hosted production approach is assessed, covering architecture, security, monitoring, operational ownership, and cross-team dependencies.
+ - Recommended follow-on Stories are documented for future prioritization and implementation.
+
+*5. Stakeholders*
+ - EAWM Data Team
+ - EAWM Infrastructure team
+ - Configuration and Security teams
+ - Collibra platform owners

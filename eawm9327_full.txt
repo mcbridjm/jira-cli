@@ -1,0 +1,59 @@
+Key:         EAWM-9327
+URL:         https://jira.devops.va.gov/browse/EAWM-9327
+Type:        Epic
+Status:      Not Started
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     2026 508 Audit and Remediation Planning
+Description:
+h4. *As a:*
+
+Accessibility Compliance Officer
+h4. *I want:*
+
+To track and manage the audit and implementation of Section 508 compliance for digital assets.
+h4. *So that:*
+
+We can ensure that all systems, applications, and content are accessible to individuals with disabilities, meeting legal requirements and improving user experiences.
+----
+h3. *Value Statement*
+
+*For:*
+Primary users: Accessibility Compliance Officers, Product Owners, System Administrators
+Secondary users: End users, including individuals with disabilities
+
+*Who:*
+Need a centralized process to track, audit, and implement Section 508 compliance standards for digital assets.
+
+*The:*
+Tracking system/process allows for managing 508 audits, identifying non-compliance issues, assigning remediation tasks, and monitoring implementation progress.
+
+*That:*
+Ensures all digital assets are fully compliant with Section 508 standards, reducing accessibility barriers and legal risks while improving the experience for all users.
+
+*Unlike:*
+The current manual or fragmented processes, which are prone to oversight, inefficiencies, and gaps in ensuring compliance.
+
+*Our Process/Solution:*
+Provides a streamlined, centralized, and automated system for tracking 508 compliance audits, assigning remediation tasks, and ensuring implementation is completed effectively and on time.
+----
+h3. *In Scope*
+ * Establishing a centralized tracking system for Section 508 compliance audits.
+ * Identifying and documenting non-compliance issues during audits.
+ * Assigning and tracking remediation tasks to responsible teams.
+ * Monitoring progress on implementing 508 compliance fixes.
+ * Generating compliance reports for stakeholders.
+
+----
+h3. *Out of Scope*
+ * Making direct changes to the content or code of digital assets (responsibility of development teams).
+ * Training users on Section 508 standards (separate training initiatives).
+ * Auditing non-digital assets or systems not governed by Section 508 requirements.
+
+----
+h3. *Non-Functional Requirements*
+ * The tracking system must be scalable to handle audits across multiple applications and digital assets.
+ * The system must be secure, ensuring sensitive information related to compliance issues is protected.
+ * The system should provide real-time updates on the status of audits and remediation tasks.
+ * The system must integrate with existing project management and reporting tools (e.g., Jira, Power BI).
+----------------------------------------

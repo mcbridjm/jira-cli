@@ -1,0 +1,32 @@
+[Output too large (42KB). Full output saved to: c:\Users\VHAALTMcbriM\AppData\Roaming\Code\copilot-terminal-output\copilot-terminal-output-88537ba2-9c38-48b5-928f-b6d6a93fded4.txt]
+[Use readFile or grep to examine the full output.]
+
+PS C:\Users\VHAALTMcbriM\Git\jira-copilot> 
+Status:      Closed
+Assignee:    Macklin Mcbride
+Sprint:      id=18506 name=EAWM Sprint 87 state=CLOSED
+Summary:     Refresh Helpdesk environment
+Description:
+Infrastructure task to import the changes made in the release to approved DEV class environment to facilitate issue remediation of Production issues in the lower class environments.
+ **Update Master Server List refresh date
+
+For Automated refresh as part of a PRD release:
+
+[Master-DEV-Refresh [Je
+
+[... middle of output truncated ...]
+
+ class environments.
+ **Update Master Server List refresh date
+
+For Automated refresh as part of a PRD release:
+
+[Master-DEV-Refresh [Jenkins] (va.gov)|https://vaausutlmax200.aac.va.gov:9098/view/Master%20Tasks/job/Master-DEV-Refresh/]
+
+Or for a refresh of helpdesk without refreshing training:
+
+[MAXHDSK - DB - Pipeline Import PRD current Database [Jenkins] (va.gov)|https://vaausutlmax200.aac.va.gov:9098/view/Database%20Server%20tasks/job/MAXHDSK%20-%20DB%20-%20Pipeline%20Import%20PRD%20current%20Database/]
+Comments:
+  [Macklin Mcbride] h1. Master-DEV-Refresh - Build #45 (Dec 13, 2021 10:02:02 PM)
+----------------------------------------
+Key:         EAWM-2452

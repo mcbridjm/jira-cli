@@ -1,0 +1,485 @@
+Key:         EAWM-7675
+URL:         https://jira.devops.va.gov/browse/EAWM-7675
+Type:        Epic
+Status:      Closed
+Assignee:    John Coleman
+Sprint:      (none)
+Summary:     Tracking 508 Audit and Implementation
+Description:
+h4. *As a:*
+
+Accessibility Compliance Officer
+h4. *I want:*
+
+To track and manage the audit and implementation of Section 508 compliance for digital assets.
+h4. *So that:*
+
+We can ensure that all systems, applications, and content are accessible to individuals with disabilities, meeting legal requirements and improving user experiences.
+----
+h3. *Value Statement*
+
+*For:*
+Primary users: Accessibility Compliance Officers, Product Owners, System Administrators
+Secondary users: End users, including individuals with disabilities
+
+*Who:*
+Need a centralized process to track, audit, and implement Section 508 compliance standards for digital assets.
+
+*The:*
+Tracking system/process allows for managing 508 audits, identifying non-compliance issues, assigning remediation tasks, and monitoring implementation progress.
+
+*That:*
+Ensures all digital assets are fully compliant with Section 508 standards, reducing accessibility barriers and legal risks while improving the experience for all users.
+
+*Unlike:*
+The current manual or fragmented processes, which are prone to oversight, inefficiencies, and gaps in ensuring compliance.
+
+*Our Process/Solution:*
+Provides a streamlined, centralized, and automated system for tracking 508 compliance audits, assigning remediation tasks, and ensuring implementation is completed effectively and on time.
+----
+h3. *In Scope*
+ * Establishing a centralized tracking system for Section 508 compliance audits.
+ * Identifying and documenting non-compliance issues during audits.
+ * Assigning and tracking remediation tasks to responsible teams.
+ * Monitoring progress on implementing 508 compliance fixes.
+ * Generating compliance reports for stakeholders.
+
+----
+h3. *Out of Scope*
+ * Making direct changes to the content or code of digital assets (responsibility of development teams).
+ * Training users on Section 508 standards (separate training initiatives).
+ * Auditing non-digital assets or systems not governed by Section 508 requirements.
+
+----
+h3. *Non-Functional Requirements*
+ * The tracking system must be scalable to handle audits across multiple applications and digital assets.
+ * The system must be secure, ensuring sensitive information related to compliance issues is protected.
+ * The system should provide real-time updates on the status of audits and remediation tasks.
+ * The system must integrate with existing project management and reporting tools (e.g., Jira, Power BI).
+Comments:
+  [Macklin Mcbride] All defects resolved as of MAS 9.1.7
+----------------------------------------
+Key:         EAWM-8559
+URL:         https://jira.devops.va.gov/browse/EAWM-8559
+Type:        Epic
+Status:      Resolved
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     2026 508 Audit and Remediation Initiation
+Description:
+h4. *As a:*
+
+Accessibility Compliance Officer
+h4. *I want:*
+
+To track and manage the audit and implementation of Section 508 compliance for digital assets.
+h4. *So that:*
+
+We can ensure that all systems, applications, and content are accessible to individuals with disabilities, meeting legal requirements and improving user experiences.
+----
+h3. *Value Statement*
+
+*For:*
+Primary users: Accessibility Compliance Officers, Product Owners, System Administrators
+Secondary users: End users, including individuals with disabilities
+
+*Who:*
+Need a centralized process to track, audit, and implement Section 508 compliance standards for digital assets.
+
+*The:*
+Tracking system/process allows for managing 508 audits, identifying non-compliance issues, assigning remediation tasks, and monitoring implementation progress.
+
+*That:*
+Ensures all digital assets are fully compliant with Section 508 standards, reducing accessibility barriers and legal risks while improving the experience for all users.
+
+*Unlike:*
+The current manual or fragmented processes, which are prone to oversight, inefficiencies, and gaps in ensuring compliance.
+
+*Our Process/Solution:*
+Provides a streamlined, centralized, and automated system for tracking 508 compliance audits, assigning remediation tasks, and ensuring implementation is completed effectively and on time.
+----
+h3. *In Scope*
+ * Establishing a centralized tracking system for Section 508 compliance audits.
+ * Identifying and documenting non-compliance issues during audits.
+ * Assigning and tracking remediation tasks to responsible teams.
+ * Monitoring progress on implementing 508 compliance fixes.
+ * Generating compliance reports for stakeholders.
+
+----
+h3. *Out of Scope*
+ * Making direct changes to the content or code of digital assets (responsibility of development teams).
+ * Training users on Section 508 standards (separate training initiatives).
+ * Auditing non-digital assets or systems not governed by Section 508 requirements.
+
+----
+h3. *Non-Functional Requirements*
+ * The tracking system must be scalable to handle audits across multiple applications and digital assets.
+ * The system must be secure, ensuring sensitive information related to compliance issues is protected.
+ * The system should provide real-time updates on the status of audits and remediation tasks.
+ * The system must integrate with existing project management and reporting tools (e.g., Jira, Power BI).
+Comments:
+  [Macklin Mcbride] SCTASK20610405 has been assigned to Shanayah for the MAXIMO 508 audit. She is currently awaiting access to the application so the audit process can begin. Once access is granted, she will forward the ticket to the thirdΓÇæparty auditing team, who will complete their review within 10 business days.
+  [Macklin Mcbride] EAWM team is entering the 508 finding into support tickets to IBM and will be logging each as bugs to resolve in jira
+----------------------------------------
+Key:         EAWM-9327
+URL:         https://jira.devops.va.gov/browse/EAWM-9327
+Type:        Epic
+Status:      Not Started
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     2026 508 Audit and Remediation Planning
+Description:
+h4. *As a:*
+
+Accessibility Compliance Officer
+h4. *I want:*
+
+To track and manage the audit and implementation of Section 508 compliance for digital assets.
+h4. *So that:*
+
+We can ensure that all systems, applications, and content are accessible to individuals with disabilities, meeting legal requirements and improving user experiences.
+----
+h3. *Value Statement*
+
+*For:*
+Primary users: Accessibility Compliance Officers, Product Owners, System Administrators
+Secondary users: End users, including individuals with disabilities
+
+*Who:*
+Need a centralized process to track, audit, and implement Section 508 compliance standards for digital assets.
+
+*The:*
+Tracking system/process allows for managing 508 audits, identifying non-compliance issues, assigning remediation tasks, and monitoring implementation progress.
+
+*That:*
+Ensures all digital assets are fully compliant with Section 508 standards, reducing accessibility barriers and legal risks while improving the experience for all users.
+
+*Unlike:*
+The current manual or fragmented processes, which are prone to oversight, inefficiencies, and gaps in ensuring compliance.
+
+*Our Process/Solution:*
+Provides a streamlined, centralized, and automated system for tracking 508 compliance audits, assigning remediation tasks, and ensuring implementation is completed effectively and on time.
+----
+h3. *In Scope*
+ * Establishing a centralized tracking system for Section 508 compliance audits.
+ * Identifying and documenting non-compliance issues during audits.
+ * Assigning and tracking remediation tasks to responsible teams.
+ * Monitoring progress on implementing 508 compliance fixes.
+ * Generating compliance reports for stakeholders.
+
+----
+h3. *Out of Scope*
+ * Making direct changes to the content or code of digital assets (responsibility of development teams).
+ * Training users on Section 508 standards (separate training initiatives).
+ * Auditing non-digital assets or systems not governed by Section 508 requirements.
+
+----
+h3. *Non-Functional Requirements*
+ * The tracking system must be scalable to handle audits across multiple applications and digital assets.
+ * The system must be secure, ensuring sensitive information related to compliance issues is protected.
+ * The system should provide real-time updates on the status of audits and remediation tasks.
+ * The system must integrate with existing project management and reporting tools (e.g., Jira, Power BI).
+----------------------------------------
+Key:         EAWM-7397
+URL:         https://jira.devops.va.gov/browse/EAWM-7397
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     Defect 32 / TS019677075 | Implement Ignore Decorative Graphics for Assistive Technology
+Description:
+*As a:* Accessibility Specialist
+
+*I want:* to implement changes to ignore decorative graphics for assistive technology, 
+
+*so that:* the product is compliant with Section 508 standards and accessible to all users, including those using assistive technology.
+
+*Description:*
+
+Throughout the product, decorative graphics are currently being read by assistive technology, which can cause confusion and hinder the user experience for those relying on assistive technology. To address this issue, we need to implement changes to ensure that decorative graphics are ignored by assistive technology.
+
+*Complexity:* High
+
+*Volume:* High
+
+*Risk:* Medium (if not done correctly, it may cause issues with the visual layout or functionality of the product)
+
+*Estimation:* 20 story points
+
+*Dependencies:*
+
+* Access to the product codebase and development environment.
+* Collaboration with the development team to implement the changes.
+* Input and feedback from accessibility experts and users of assistive technology.
+
+By addressing this 508 defect, we can ensure that our product is accessible to all users, including those relying on assistive technology, and that we are compliant with Section 508 standards.
+----------------------------------------
+Key:         EAWM-8735
+URL:         https://jira.devops.va.gov/browse/EAWM-8735
+Type:        Theme
+Status:      Implementing
+Assignee:    Lavonnia Newman
+Sprint:      (none)
+Summary:     FY26Q4 - Enterprise Asset and Work Management Operational Continuity
+Description:
+*As an* EAWM operations team member,
+
+*I want to* maintain the systemΓÇÖs ongoing stability, compliance, and release cadence
+
+*so that* users can rely on continuous, compliant, and uninterrupted mission support.
+ # *Purpose/Objective*
+Ensure the EAWM platform remains fully stable, compliant, and operational by supporting continuous maintenance, accessibility compliance, recurring release cycles, and required oversight activities. This theme supports the business goal of sustaining uninterrupted mission operations and meeting regulatory obligations.
+ # *Scope*
+Includes operational maintenance, system compliance activities, and recurring release management. This theme covers activities such as accessibility remediation, oversight-driven reporting, production deployment cycles, and routine operational health tasks.
+ # *Example Initiatives/Epics*
+ΓÇó Section 508 Audit Remediation
+ΓÇó Monthly Production Release Operations
+ΓÇó OIG Annual Inventory Activities
+
+┬á
+*Evaluation:*
+ * *Complexity:*┬áMedium
+ * *Steps Volume:*┬áHigh
+ * *Risks:*┬áMedium
+ ** *Risk Notes:*┬áCoordination across compliance, release, and reporting activities may create scheduling risk; delays in one stream may affect PI completion.
+Comments:
+  [Adam Schaefer] Removed from PI. These PI labels should not have brought this into FY26Q4
+  [Macklin Mcbride] RE-added to PI. This theme is the parent of the initiatives to achieve operational continuity┬á
+----------------------------------------
+Key:         EAWM-5720
+URL:         https://jira.devops.va.gov/browse/EAWM-5720
+Type:        Bug
+Status:      Closed
+Assignee:    John Coleman
+Sprint:      id=27997 name=EAWM Sprint 111 state=CLOSED
+Summary:     Defect 5: Visuals (External) TS016239005
+Description:
+Audit Number: 40674
+
+IBM Case Number: TS016239005
+Case Link: 7.6.1.3 - 508 Compliance┬á
+Defect Criterion:
+Defect Severity: Medium
+Recommended Resolution: Need a visual label
+
+Notes:
+
+The ΓÇ£Start Center Button on mouse over, Go To Button on mouse overΓÇ¥ does not have a visual label. This information is provided to a non-sighted, JAWS screen reader user but not to a sighted-individual. Steps to reproduce: 0. Orient yourself from the topmost of the main homepage: Press CTRL+Home. 1. Tab or Arrow down to "Start Center Button on mouse over Go To Button on mouse over".
+
+Visually hidden content must be accessibility supported ΓÇô in other words, hidden from assistive technology if irrelevant and exposed to assistive technology if relevant. Steps to reproduce: 
+0. Orient yourself from the topmost of the main homepage by pressing CTRL+Home. 
+1. Press T for Table to read ΓÇ£table with 5 columns and 8 rows.ΓÇ¥ (Bulletin Board)
+2. There are missing row header, column header and there are spanned cells. 
+3. Use CTRL+ALT+Left, Right, Down, Up arrows to navigate within the table. 
+4. The format of the date is unknown. Post Date Missing mm/dd/yyyy, Expiration Date Missing mm/dd/yyyy 
+5. Check other table issues with similar defect. (New: 4/9/2024)
+
+JAWS screen reader is reading all links as ΓÇ£Link Skip to page content Link Accessibility Help on mouse over Link Bulletins: (1) Link Reports Link Profile Link Sign Out Link HelpΓÇ¥ as if they are all together in one sentence as a link. Steps to reproduce: 0. Orient yourself from the topmost of the main homepage by pressing CTRL+Home. 1. Tab or Arrow down to "Link Skip to page content Link Accessibility Help on mouse over Link Bulletins: (1) Link Reports Link Profile Link Sign Out Link HelpΓÇ¥
+
+Header: A banner landmark is present. Ensure the header surrounds and defines page header content. Element: A navigation landmark is present. Ensure the element defines page navigation. Multiple navigation elements on one page can be differentiated with ARIA labels. Search: An ARIA search landmark is present. Ensure the search landmark is implemented properly and surrounds the search area of the page. Main content: A main landmark is present. Ensure the element surrounds and defines page main content. Footer: A content info landmark is present. Ensure the element surrounds and defines page or page section footer content.
+Comments:
+  [John Coleman] Created IBM Support Ticket TS016239005
+  [Trestena Grant] As it pertains to JAWS reading all of the links together, it is recommended that the VA turn on screen reader in MAXIMO system properties so that the content isn't read as one.┬á
+  [John Coleman] Reviewed issue with IBM Support on 5/28/24 in multiple parts.
+
+Part 1: The ΓÇ£Start Center Button on mouse over, Go To Button on mouse overΓÇ¥ does not have a visual label. This information is provided to a non-sighted, JAWS screen reader user but not to a sighted-individual. Steps to reproduce: 0. Orient yourself from the topmost of the main homepage: Press CTRL+Home. 1. Tab or Arrow down to "Start Center Button on mouse over Go To Button on mouse over".
+
+Confirmed the issue on the call with the tivoli09 and iot18 skins in 7.6.1.3. Support suggested testing with the iot18 skin, which does NOT appear to resolve the issue. Support is forwarding the issue with the tivoli09 and iot18 skins to the IBM Product Team for further evaluation.
+
+Part 2: Visually hidden content must be accessibility supported ΓÇô in other words, hidden from assistive technology if irrelevant and exposed to assistive technology if relevant. Steps to reproduce: 
+0. Orient yourself from the topmost of the main homepage by pressing CTRL+Home. 
+1. Press T for Table to read ΓÇ£table with 5 columns and 8 rows.ΓÇ¥ (Bulletin Board)
+2. There are missing row header, column header and there are spanned cells. 
+3. Use CTRL+ALT+Left, Right, Down, Up arrows to navigate within the table. 
+4. The format of the date is unknown. Post Date Missing mm/dd/yyyy, Expiration Date Missing mm/dd/yyyy 
+5. Check other table issues with similar defect. (New: 4/9/2024)
+
+Confirmed the issue on the call with the tivoli09 and iot18 skins in 7.6.1.3 for the Date Format being unknown. Support suggested testing with the iot18 skin, which does NOT appear to resolve the issue. Support is forwarding the issue with the tivoli09 and iot18 skins to the IBM Product Team for further evaluation. However, it does appear that spanning the table correctly is fixed with the Screen Reader option turned on.
+
+Part 3: JAWS screen reader is reading all links as ΓÇ£Link Skip to page content Link Accessibility Help on mouse over Link Bulletins: (1) Link Reports Link Profile Link Sign Out Link HelpΓÇ¥ as if they are all together in one sentence as a link. Steps to reproduce: 0. Orient yourself from the topmost of the main homepage by pressing CTRL+Home. 1. Tab or Arrow down to "Link Skip to page content Link Accessibility Help on mouse over Link Bulletins: (1) Link Reports Link Profile Link Sign Out Link HelpΓÇ¥
+
+Confirmed the issue on the call with both tivoli09 and iot18 skins for 7.6.1.3. Support suggested testing with the iot18 skin, which does NOT appear to resolve the issue. Support is forwarding the issue with the tivoli09 and iot18 skins to the IBM Product Team for further evaluation.
+
+Part 4: Header: A banner landmark is present. Ensure the header surrounds and defines page header content. Element: A navigation landmark is present. Ensure the element defines page navigation. Multiple navigation elements on one page can be differentiated with ARIA labels. Search: An ARIA search landmark is present. Ensure the search landmark is implemented properly and surrounds the search area of the page. Main content: A main landmark is present. Ensure the element surrounds and defines page main content. Footer: A content info landmark is present. Ensure the element surrounds and defines page or page section footer content.
+
+Unable to replicate the issue on the call with IBM Support. Request is to acquire more information from 508 regarding how to replicate the issue.
+
+----------------------------------------
+Key:         EAWM-6628
+URL:         https://jira.devops.va.gov/browse/EAWM-6628
+Type:        Story
+Status:      Closed
+Assignee:    Julian Stoudmire
+Sprint:      id=36445 name=EAWM Sprint 129 state=CLOSED
+Summary:     Create and configure MAS DMO 508 accounts
+Description:
+**As a:** System Administrator
+
+**I want:** to create and configure user accounts for 508 testing, so that we can test the accessibility of our application and ensure that it meets the requirements of Section 508 of the Rehabilitation Act.
+
+**Description:**
+
+To perform 508 testing, we need to create and configure user accounts that can be used to test the accessibility of our application. These accounts should have the necessary permissions and settings to allow us to test the application's accessibility features.
+
+**Complexity:** Low
+
+**Volume:** Low
+
+**Risk:** Low
+
+**Priority:** Medium
+
+**Dependencies:**
+
+* Access to the application and its configuration settings.
+* Knowledge of Section 508 requirements and accessibility testing.
+* Input and feedback from stakeholders on the requirements and expectations of the 508 testing.
+
+By creating and configuring user accounts for 508 testing, we can ensure that our application meets the accessibility requirements of Section 508 and provide a better experience for users with disabilities.
+Comments:
+  [Julian Stoudmire] Account configured and sent to auditors.┬á They approved they can log into demo and requesting live demonstration.┬á
+----------------------------------------
+Key:         EAWM-6748
+URL:         https://jira.devops.va.gov/browse/EAWM-6748
+Type:        Epic
+Status:      Closed
+Assignee:    Richard Elder
+Sprint:      (none)
+Summary:     2025 | MAS 508 Audit
+Description:
+*As a* Product Owner,
+*I want* to ensure that the 2025 508 audit is completed successfully and that all necessary steps are taken to remediate any accessibility issues,
+*So that* the VA's digital products and services are accessible to all users, including those with disabilities, and that the VA is in compliance with Section 508 of the Rehabilitation Act.
+
+*Value Statement:*
+
+*For:* Veterans, their families, and VA employees who use VA digital products and services
+*Who:* Need accessible digital products and services to effectively interact with the VA and access important benefits and services
+*The:* 508 audit and remediation process
+*That:* Ensures that VA digital products and services are accessible to all users, including those with disabilities, and that the VA is in compliance with Section 508 of the Rehabilitation Act
+*Unlike:* The current situation, where some VA digital products and services may not be fully accessible to users with disabilities
+*Our Process/Solution:* Conducts a comprehensive audit of VA digital products and services to identify accessibility issues and implements remediation efforts to ensure compliance with Section 508
+
+*In Scope:*
+
+* Conduct a comprehensive audit of VA digital products and services to identify accessibility issues
+* Remediate any accessibility issues identified during the audit
+* Implement processes and procedures to ensure ongoing accessibility compliance
+* Provide training and support to VA employees on accessibility best practices
+
+*Out of Scope:*
+
+* Development of new digital products or services
+* Major redesign of existing digital products or services
+* Issues unrelated to accessibility
+
+*Non-Functional:*
+
+* The 508 audit and remediation process must be completed within the specified timeframe
+* The process must ensure that all VA digital products and services are accessible to users with disabilities
+* The process must ensure that the VA is in compliance with Section 508 of the Rehabilitation Act
+* The process must be transparent and provide regular updates to stakeholders
+----------------------------------------
+Key:         EAWM-1123
+URL:         https://jira.devops.va.gov/browse/EAWM-1123
+Type:        Story
+Status:      Closed
+Assignee:    Mike Carrick(VA)
+Sprint:      (none)
+Summary:     ENHANCEMENT - Non-Audit Related - Add and Modify national bookmark for EAWM Maximo
+Description:
+Propose the following:
+
+┬á
+
+Change existing bookmark name from:
+
+┬á ┬á ┬áSOARD-Maximo
+
+┬á ┬á ┬áMaximo - EAWM (Classic skin)
+
+┬á
+
+Removed the last section here, left for future reference. On review SPT discovered this may be a non-typical use of National bookmarks. This second part of the request is not necessary.
+
+-Create a new second bookmark-
+
+┬á ┬á ┬á-Maximo - EAWM (508 High Contrast)-┬á
+
+-Pointing to:-
+
+┬á ┬á ┬á--┬á ┬á ┬á[-https://maximo.va.gov/highcontrast-]
+Comments:
+  [Adam Schaefer] CCB reviewed on 2/11/21. Minor changes to naming discussed on call. Mike to own ticket in SNOW.
+  [Adam Schaefer] As the high contrast link is being removed, this is no longer a 508 relevant story.
+----------------------------------------
+Key:         EAWM-3954
+URL:         https://jira.devops.va.gov/browse/EAWM-3954
+Type:        Story
+Status:      Closed
+Assignee:    Unassigned
+Sprint:      (none)
+Summary:     Test that the color contrast ratio for text or images of text are at least 4.5:1.
+Description:
+*IBM Support Case Number:*┬áTS005627518
+*IBM Support Case Link:┬á[7.6.1.2 - 508 Compliance 2 - Text or images of text have a contrast ratio less than 4:5:1 - Cases - IBM Support|https://www.ibm.com/mysupport/s/case/5003p00002XcxUyAAJ/7612-508-compliance-2-text-or-images-of-text-have-a-contrast-ratio-less-than-451?language=en_US]*
+
+*Defect Criterion:*┬á1.4.3 Contrast (Minimum)┬á
+*Defect Severity:*┬áMedium
+*Recommended Resolution:* Test that the color contrast ratio for text or images of text is at least 4.5:1.
+
+*Notes:*
+ * The following occur on Start Center:
+ ** The text ΓÇ£main formΓÇ¥ has a color contrast ratio of 1.7:1 (#000000, #1D3649).┬á
+
+┬á
+Comments:
+  [Macklin Mcbride] [2:05 PM] Schaefer, Adam P. (IBM)
+
+[Section 508 Tools | Section508.gov|https://www.section508.gov/tools/]
+
+Section508.gov
+
+Information about the Section508.gov website, GSAΓÇÖs Government-wide IT Accessibility Team, and guidance to Federal agencies on accessible information and communication technology (ICT).
+
+┬á
+
+┬á
+
+[VA Technical Reference Model|https://trm.oit.va.gov/ToolPage.aspx?tid=14031^#]
+
+┬á
+
+┬á
+
+[https://github.com/ThePacielloGroup/CCA-Win/releases/tag/2.5.0]
+
+Release CCA 2.5.0 ┬╖ ThePacielloGroup/CCA-Win
+
+Colour Contrast Analyser for Windows. https://www.paciellogroup.com/resources/contrastanalyser/ Fixes/changes: "Sync" option for RGB sliders (#37) fix for colour picker dropdown remainin...
+  [Macklin Mcbride] If found none compliant refer to product support.
+----------------------------------------
+Key:         EAWM-7806
+URL:         https://jira.devops.va.gov/browse/EAWM-7806
+Type:        Story
+Status:      Closed
+Assignee:    Kyra Hull
+Sprint:      (none)
+Summary:     Resolve Screen Reader Spacing Issues for Improved Accessibility
+Description:
+*As a:*┬áAccessibility Specialist
+
+*I want:* to fix the issue where on ASSET page we see screen reader spacing issues that can result in issues with JAWS┬á
+
+*so that:*┬áusers with disabilities can navigate the product easily and effectively.
+
+*Description:*
+
+The current issue of the Asset page field┬á taking space out resulting into 1 field line when screen reader is on affecting JAWS. However, not visually issues occur either way if┬á properties are turned on/off making it difficult to for users and JAWS. This issue needs to be fixed to ensure that the product is accessible to all users, including those with disabilities. This issue is a UI problem is that is caused when the system property is turned on. The Case number is TS020474298
+
+*Complexity:*┬áMedium
+
+*Volume:*┬áMedium
+
+*Risk:*┬áLow
+----------------------------------------
