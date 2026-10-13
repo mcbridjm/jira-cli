@@ -1537,8 +1537,6 @@ if [[ "$ACTION" == "dates" ]]; then
   unset JIRA_PAT
   exit 0
 fi
-  exit 0
-fi
 
 case "$ACTION" in
   comment)
