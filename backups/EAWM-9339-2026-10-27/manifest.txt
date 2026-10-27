@@ -1,0 +1,60 @@
+EAWM-9084|Story|Closed|EAWM-9216|2026-10-21|Refresh MAS Pre-Production(PPD) aka Stage from MASPROD
+EAWM-9132|Initiative|Implementing|EAWM-9339|2026-12-14|Deploy SMI on Python builds to MAS Production in December 2026
+EAWM-9216|Epic|In Work|EAWM-9132|2026-12-14|FY27Q1 - SMI on Python Configuration Release
+EAWM-9264|Story|Closed|EAWM-9266|-|TEMPLATE - Training - Update XXXXXX User Guide – Multiple Communities
+EAWM-9265|Story|Closed|EAWM-9266|-|TEMPLATE - Refine [Material Type] for Version [Version] – [Community Name]
+EAWM-9266|Epic|In Work|EAWM-9132|2026-12-14|FY27Q1 - SMI on Python Training Materials
+EAWM-9268|Initiative|Implementing|EAWM-9339|2026-12-14|Deploy MBU on Python builds to MAS Production in December 2026
+EAWM-9270|Story|Closed|EAWM-9271|-|MBU on Python TEMPLATE - Refine [Material Type] for Version [Version] – [Community Name]
+EAWM-9271|Epic|In Work|EAWM-9268|2026-12-14|FY27Q1 - MBU on Python Training Materials
+EAWM-9273|Story|Closed|EAWM-9271|-|MBU on Python TEMPLATE - Training - Update XXXXXX User Guide – Multiple Communities
+EAWM-9274|Epic|In Work|EAWM-9268|2026-12-14|FY27Q1 - MBU on Python Configuration Release
+EAWM-9339|Theme|Implementing|EAWM-8887|2026-12-31|SMI/MBU on Python
+EAWM-9353|Story|To Do|EAWM-9216|2026-11-04|Create Automated Testing of SMI on Python
+EAWM-9354|Story|Not Started|EAWM-9216|2026-11-18|Pilot dry run in MASPPD
+EAWM-9355|Story|In Work|EAWM-9216|2026-11-04|Team Eval - tasks for team to check build
+EAWM-9356|Story|To Do|EAWM-9216|2026-11-04|SMI on Python - Create pilot user quick-start and troubleshooting guide
+EAWM-9357|Story|Not Started|EAWM-9216|2026-11-18|Bug Fixes SP3
+EAWM-9358|Story|Not Started|EAWM-9216|2026-12-14|SMI on Python - MAS overall Release (R261214)
+EAWM-9359|Story|Not Started|EAWM-9216|2026-12-02|SMI on Python - Bug Fixes and Retest (SP4)
+EAWM-9360|Story|Not Started|EAWM-9216|2026-12-14|SMI on Python - Update MAS SharePoint links to SMI tool
+EAWM-9361|Story|In Work|EAWM-9266|2026-11-04|Training - Update SMI Job Aid – Multiple Communities
+EAWM-9362|Story|Not Started|EAWM-9266|2026-12-14|Refine Training Video for SMI – All Communities
+EAWM-9363|Test Plan|New|EAWM-9216|-|Create Test Cases for end user testing of SMI on Python
+EAWM-9364|Story|Not Started|EAWM-9216|2026-12-14|SMI/MBU on Python - End User Comms - Email, newsletter, MAS SharePoint notice and FAQs
+EAWM-9368|Story|Not Started|EAWM-9216|2026-11-18|SMI on Python - UAT Testing in MAS PPD
+EAWM-9451|Story|To Do|EAWM-9274|2026-11-04|Create Automated Testing of MBU on Python
+EAWM-9452|Story|In Work|EAWM-9274|2026-11-04|Team Eval - tasks for team to check build (MBU)
+EAWM-9453|Story|To Do|EAWM-9274|2026-11-04|MBU on Python - Create pilot user quick-start and troubleshooting guide
+EAWM-9454|Story|Not Started|EAWM-9274|2026-11-18|MBU on Python - UAT Testing in MAS PPD
+EAWM-9455|Story|Not Started|EAWM-9274|2026-11-18|Bug Fixes SP3 (MBU)
+EAWM-9456|Story|Not Started|EAWM-9274|2026-12-02|MBU on Python - Bug Fixes and Retest (SP4)
+EAWM-9457|Story|Not Started|EAWM-9274|2026-11-18|Pilot dry run in MASPPD (MBU)
+EAWM-9458|Story|Not Started|EAWM-9274|2026-12-14|MBU on Python - MAS overall Release (R261214)
+EAWM-9459|Story|Not Started|EAWM-9274|2026-12-14|MBU on Python - Update MAS SharePoint links to MBU tool
+EAWM-9460|Story|In Work|EAWM-9271|2026-11-04|Training - Update MBU Job Aid – Multiple Communities
+EAWM-9461|Story|Not Started|EAWM-9271|2026-12-14|Refine Training Video for MBU – All Communities
+EAWM-9477|Sub-task|Closed|EAWM-9355|-|SMI Python build review - Infrastructure
+EAWM-9478|Sub-task|In Work|EAWM-9355|-|SMI Python build review - Helpdesk
+EAWM-9479|Sub-task|To Do|EAWM-9355|-|SMI Python build review - Configuration
+EAWM-9480|Sub-task|In Work|EAWM-9355|-|SMI Python build review - Data
+EAWM-9481|Sub-task|To Do|EAWM-9355|-|SMI Python build review - Training
+EAWM-9482|Sub-task|Closed|EAWM-9452|-|MBU Python build review - Infrastructure
+EAWM-9483|Sub-task|In Work|EAWM-9452|-|MBU Python build review - Helpdesk
+EAWM-9484|Sub-task|To Do|EAWM-9452|-|MBU Python build review - Configuration
+EAWM-9485|Sub-task|In Work|EAWM-9452|-|MBU Python build review - Data
+EAWM-9486|Sub-task|To Do|EAWM-9452|-|MBU Python build review - Training
+EAWM-9535|Epic|Not Started|EAWM-9132|-|SMI go-live technical debt and stabilization
+EAWM-9536|Story|Not Started|EAWM-9535|-|SMI: Define public distribution strategy
+EAWM-9537|Story|Not Started|EAWM-9535|-|SMI: Implement automatic update approach
+EAWM-9538|Story|Not Started|EAWM-9535|-|SMI: Establish steady-state support model
+EAWM-9539|Story|Not Started|EAWM-9535|-|SMI: Validate barcode scanning risks with targeted testers
+EAWM-9540|Story|Not Started|EAWM-9535|-|SMI: Plan and support pilot launch
+EAWM-9541|Story|Not Started|EAWM-9535|-|SMI: Enable internal distribution outside GitHub home
+EAWM-9542|Epic|Not Started|EAWM-9268|-|MBU go-live technical debt and stabilization
+EAWM-9543|Story|Not Started|EAWM-9542|-|MBU: Define public distribution strategy
+EAWM-9544|Story|Not Started|EAWM-9542|-|MBU: Implement automatic update approach
+EAWM-9545|Story|Not Started|EAWM-9542|-|MBU: Establish steady-state support model
+EAWM-9546|Story|Not Started|EAWM-9542|-|MBU: Validate barcode scanning risks with targeted testers
+EAWM-9547|Story|Not Started|EAWM-9542|-|MBU: Plan and support pilot launch
+EAWM-9548|Story|Not Started|EAWM-9542|-|MBU: Enable internal distribution outside GitHub home
