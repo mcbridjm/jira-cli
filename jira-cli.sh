@@ -904,14 +904,18 @@ if [[ "$ACTION" == "refine" ]]; then
       (($f.customfield_16455 | val) as $rt |
         if $rt == null then {s: "MISSING", n: "Request type", x: "set one of \($rts | join("/"))"}
         elif ($rts | index($rt)) then {s: "OK", n: "Request type", x: $rt}
-        else {s: "GAP", n: "Request type", x: "\($rt) is not one of \($rts | join("/"))"} end)
+        else {s: "GAP", n: "Request type", x: "\($rt) is not one of \($rts | join("/"))"} end),
+
+      (if $f.issuetype.name != "Story" then empty
+       elif $f.customfield_10001 == null then {s: "MISSING", n: "Epic", x: "every Story must have an Epic Link"}
+       else {s: "OK", n: "Epic", x: "\($f.customfield_10001) - \($epics[$f.customfield_10001] // "?")"} end)
     ] as $std |
 
     [
       (if $done and $prs == "0" then {s: "WARN", n: "Pull request", x: "issue is resolved but no pull request is linked"} else empty end),
       (if $done and ($f.customfield_13214 | blank | not) then {s: "WARN", n: "Resolution desc.", x: "\"\($f.customfield_13214)\" (Resolution: \($f.resolution.name // "none")) - confirm it supports closing"} else empty end),
       (if $done and (($f.customfield_11700 | val) == "Draft") then {s: "WARN", n: "Story state", x: "Draft on a resolved issue"} else empty end),
-      (if $f.customfield_10001 == null then {s: "WARN", n: "Epic", x: "no Epic Link"} else empty end),
+      (if $f.customfield_10001 == null and $f.issuetype.name != "Story" then {s: "WARN", n: "Epic", x: "no Epic Link"} else empty end),
       (if $f.customfield_10000 | blank then {s: "WARN", n: "Sprint", x: "not in a sprint"} else empty end),
       (if $f.assignee == null then {s: "WARN", n: "Assignee", x: "unassigned"} else empty end),
       (if $f.duedate == null then {s: "WARN", n: "Due date", x: "not set"} else empty end),
