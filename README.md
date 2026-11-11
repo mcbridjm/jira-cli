@@ -1,258 +1,163 @@
-# IBM jira-cli (IBM_Jira-cli)
+# jira-cli
 
-A single, function-agnostic bash script for automating common Jira actions
-against `https://jsw.ibm.com` (IBM Jira Server/Data Center)
-using a Personal Access Token (PAT) — without ever having to type the PAT
-interactively.
+A single bash script, `jira-cli.sh`, for reading and updating Jira issues
+through the REST API (v2) using a Personal Access Token (PAT). It targets
+Jira Server / Data Center (Bearer-token auth), is not tied to any one
+project, and never needs the PAT typed interactively.
 
+Everything specific to one Jira instance or project — base URL, custom field
+ids, status names, issue types, refinement standard, scorecard definitions —
+lives in a **profile** under [`profiles/`](profiles/), not in the script.
 
-## How authentication works
-
-The script sources a `.env` file (default: same directory as the script)
-containing:
-
-```
-PAT=<your Jira personal access token>
-JIRA_BASE_URL=https://jsw.ibm.com
-```
-
-To generate your PAT:
-1. Log in to [https://jsw.ibm.com](https://jsw.ibm.com)
-2. Go to **Profile** → **Personal Access Tokens** (`https://jsw.ibm.com/secure/ViewProfile.jspa`)
-3. Create a token and copy it into `.env`
-
-Copy `.env.example` to `.env` and fill in your own PAT. `.env` is
-git-ignored and must never be committed.
-
-- If `PAT` is already set in the environment, the `.env` file is skipped.
-- If neither is available, the script falls back to an interactive, silent
-  (`read -s`) prompt so the token is never echoed, logged, or written to
-  shell history.
-- The PAT is only ever sent as an `Authorization: Bearer <PAT>` HTTP header
-  (this instance is Jira Server/Data Center, not Jira Cloud, so Bearer auth
-  is used rather than OAuth/Basic auth or the v3 Cloud API).
-- The in-memory copies of the token (`PAT` and `JIRA_PAT`) are `unset` as
-  soon as they are no longer needed.
-- **The `.env` file should never be committed to version control.**
-
-## Actions
-
-| Action        | Purpose                                                              |
-|---------------|-----------------------------------------------------------------------|
-| `comment`     | Add a comment to an existing issue                                   |
-| `description` | Replace an existing issue's description                              |
-| `transition`  | Move an issue to a new status (single workflow hop)                  |
-| `create`      | Create a new issue in a project, optionally setting issue type, owner/assignee, Epic Link, and Sprint |
-| `assign`      | Assign an existing issue to a user                                   |
-| `mysprint`    | List issues assigned to you (the PAT owner) in any open sprint, including each issue's Sprint id/name |
-| `field`       | Look up custom field ids by (partial, case-insensitive) name match   |
-| `search`      | Look up issue(s) by issue key or free text and print their full content |
-| `setparent`   | Set an issue's Advanced Roadmaps "Parent Link" field to nest it (e.g. an Epic) under a parent issue |
-| `removelabel` | Remove a single label from an existing issue, leaving all other labels untouched |
-| `refine`      | Read-only scorecard of an issue against the EAWM refinement standard (OK / GAP / MISSING / WARN) |
-| `setcomponent` | Set an existing issue's components field to a single named component (replaces existing components) |
-| `summary`     | Replace an existing issue's summary/title |
-| `dates`       | Print status, resolution date, and per-comment author/timestamp for one or more issues |
-| `scorecard`   | Read-only monthly "EAWM Product Scorecard" (lead/cycle time, releases, defect severity, red zone risks, throughput); table + optional CSV |
-| `sprintreview` | Read-only end-of-sprint carryover review of one sprint's not-Done issues, flagging any without an assignee rollover comment; table + optional CSV |
-
-### Usage
+## Quick start
 
 ```bash
-./jira-cli.sh comment     <ISSUE-KEY> "<comment text>"                       [env-file]
-./jira-cli.sh description <ISSUE-KEY> "<description text>"                  [env-file]
-./jira-cli.sh transition  <ISSUE-KEY> "<target status name>"                [env-file]
-./jira-cli.sh create      <PROJECT-KEY> "<summary>" "<description>" [--type <issuetype>] [--assignee <username>] [--epic <EPIC-KEY>] [--sprint <sprint-id>] [--labels <label1,label2>] [--component <name>] [--epicname <name>] [--env <env-file>]
-./jira-cli.sh assign      <ISSUE-KEY> <assignee-username>                   [env-file]
-./jira-cli.sh mysprint    [PROJECT-KEY]                                     [env-file]
-./jira-cli.sh field       <search-term>                                     [env-file]
-./jira-cli.sh search      <ISSUE-KEY | "text to search">  [--project <PROJECT-KEY>] [--sprint] [--env <env-file>]
-./jira-cli.sh setparent   <ISSUE-KEY> <PARENT-ISSUE-KEY>                    [env-file]
-./jira-cli.sh removelabel <ISSUE-KEY> <label>                               [env-file]
-./jira-cli.sh refine      <ISSUE-KEY>                                       [env-file]
-./jira-cli.sh setcomponent <ISSUE-KEY> <component-name>                     [env-file]
-./jira-cli.sh summary     <ISSUE-KEY> "<new summary/title>"                 [env-file]
-./jira-cli.sh dates       <ISSUE-KEY> [ISSUE-KEY...]                        [--env <env-file>]
-./jira-cli.sh scorecard   [--month YYYY-MM] [--project <PROJECT-KEY>] [--csv <file>] [--env <env-file>]
-./jira-cli.sh sprintreview <SPRINT-ID> [--project <PROJECT-KEY>] [--since YYYY-MM-DD] [--csv <file>] [--env <env-file>]
+cp .env.example .env            # then put your PAT in .env (git-ignored)
+./jira-cli.sh -p MYPROFILE search PROJ-123
 ```
 
-Running the script with no arguments (or `-h`/`--help`) prints the full
-usage/help text and exits without making any Jira calls.
+Requirements: `bash`, `curl`, `jq`, and network access to your Jira host over
+HTTPS.
+
+## Authentication
+
+The PAT is read from, in order: the `PAT` environment variable, then the
+`.env` file next to the script (or the file given as the action's
+`--env`/`[env-file]` argument). If neither has it, the script prompts for it
+silently (`read -s`).
+
+- `.env` and profile files are parsed as `KEY=VALUE` **data**; nothing in them
+  is ever executed or expanded.
+- The PAT is sent only as an `Authorization: Bearer` header, over HTTPS only
+  (TLS 1.2+, certificate validation on, connect/total timeouts set). A
+  `JIRA_BASE_URL` that is not `https://` is rejected.
+- The in-memory copy is unset as soon as it is no longer needed.
+- Create a token in your Jira profile under *Personal Access Tokens*.
+  Never commit `.env`.
+
+## Profiles
+
+Select a profile with `-p <name>` / `--profile <name>`, or set
+`JIRA_PROFILE=<name>` in the environment or `.env`. A profile is the file
+`profiles/<name>.profile`:
+
+```
+KEY=VALUE
+# comments and blank lines are ignored
+```
+
+Included profiles:
+
+| Profile | Instance | Notes |
+|---------|----------|-------|
+| `UME`   | `https://jsw.ibm.com` | IBM Jira |
+| `EAWM`  | `https://jira.devops.va.gov` | Backup of the original VA configuration, including the EAWM refinement standard and scorecard definitions |
+
+To add a project, copy `profiles/UME.profile` to `profiles/<NAME>.profile`
+and edit it. Find custom field ids on your instance with
+`./jira-cli.sh -p <name> field <name-fragment>`.
+
+### Profile keys
+
+| Key | Used by | Meaning |
+|-----|---------|---------|
+| `JIRA_BASE_URL` | all | `https://host`, no path (required, here or in `.env`) |
+| `DEFAULT_PROJECT` | project-scoped actions | Used when `--project` is omitted |
+| `F_EPIC_LINK`, `F_EPIC_NAME`, `F_SPRINT`, `F_PARENT_LINK` | `create`, `setparent`, `mysprint`, `futureactivity`, `search`, `sprintreview` | Custom field ids |
+| `F_ACCEPTANCE`, `F_FEATURE_TYPE`, `F_REQUEST_TYPE`, `F_STORY_POINTS`, `F_TARGET_START`, `F_TARGET_END`, `F_STORY_STATE`, `F_RESOLUTION_DESC`, `F_DEV_INFO` | `search`, `refine` | Custom field ids; omitted fields are skipped |
+| `F_RISK_RESIDUAL`, `F_RISK_INHERENT`, `IT_RISK` | `scorecard` | Red-zone risk count; reported as `N/A` when unset |
+| `ST_DONE`, `ST_ACTIVE` | `scorecard` | Comma-separated "done" and "in progress" status names |
+| `IT_STORY`, `IT_BUG` | `scorecard` | Issue type names |
+| `SEV1_PRIORITIES` … `SEV4_PRIORITIES` | `scorecard` | Bug priorities counted as each severity |
+| `SC_TITLE` | `scorecard` | Heading text |
+| `LANE_TODO_REGEX`, `LANE_PLANNED_REGEX`, `LANE_ACTIVE_REGEX`, `ROLLOVER_REGEX` | `sprintreview` | Swimlane and rollover-comment matching |
+| `REFINE_PRIORITIES`, `REFINE_FEATURE_TYPES`, `REFINE_REQUEST_TYPES`, `REFINE_USER_STORY`, `REFINE_EVALUATIONS`, `REFINE_DRAFT_STATE`, `REFINE_DOC` | `refine` | The refinement standard; an empty list skips that check |
+
+If an action needs a key the profile does not define, it stops with a message
+naming the key (for example `ERROR: setparent needs F_PARENT_LINK`).
+
+## Usage
+
+```
+./jira-cli.sh [-p <profile>] <action> [arguments]
+./jira-cli.sh -h
+```
+
+`-h` / `--help` prints the full usage and makes no Jira calls.
+
+### Write actions
+
+| Action | Arguments |
+|--------|-----------|
+| `comment` | `<ISSUE-KEY> "<text>"` |
+| `description` | `<ISSUE-KEY> "<text>"` |
+| `summary` | `<ISSUE-KEY> "<text>"` |
+| `transition` | `<ISSUE-KEY> "<status or transition name>"` (single hop) |
+| `assign` | `<ISSUE-KEY> <username>` |
+| `link` | `<ISSUE-KEY> <TARGET-KEY> [--type <link-type>]` (default `Relates`) |
+| `removelabel` | `<ISSUE-KEY> <label>` |
+| `setcomponent` | `<ISSUE-KEY> <component-name>` (replaces existing components) |
+| `setparent` | `<ISSUE-KEY> <PARENT-KEY>` (needs `F_PARENT_LINK`) |
+| `create` | `<PROJECT> "<summary>" "<description>" [--type] [--assignee] [--epic] [--sprint] [--labels a,b] [--component] [--epicname]` |
+
+### Read-only actions
+
+| Action | Arguments |
+|--------|-----------|
+| `field` | `<search-term>` — find custom field ids |
+| `mysprint` | `[PROJECT]` — your issues in open sprints, with sprint ids |
+| `search` | `<ISSUE-KEY \| "text"> [--project] [--sprint]` — full issue content |
+| `dates` | `<ISSUE-KEY>...` — status, resolution date, comment timestamps |
+| `recentactivity` | `[--days n] [--project] [--user]` — status changes you made |
+| `futureactivity` | `[--project] [--user]` — unfinished work in open sprints |
+| `duesoon` | `<LABEL> [--project] [--days n]` — labelled issues due soon |
+| `refine` | `<ISSUE-KEY>` — scorecard against the profile's refinement standard |
+| `scorecard` | `[--month YYYY-MM] [--project] [--csv file]` — monthly metrics |
+| `sprintreview` | `<SPRINT-ID> [--project] [--since YYYY-MM-DD] [--csv file]` — end-of-sprint carryover |
+
+Every action also accepts `--env <file>` (or a trailing `[env-file]` where
+shown in `-h`) to use a different `.env`.
 
 ### Examples
 
 ```bash
-./jira-cli.sh search UME-26
-./jira-cli.sh comment UME-26 "MAS upgrade status update."
-./jira-cli.sh description UME-26 "$(cat new-description.txt)"
-./jira-cli.sh transition UME-26 "In Progress"
-./jira-cli.sh create UME "MAS Upgrade to 9.2" "$(cat followup-desc.txt)" --type Story --assignee mcbridjm@us.ibm.com
-./jira-cli.sh create UME "Research true-up" "$(cat desc.txt)" --epic UME-2 --sprint 260583 --assignee mcbridjm@us.ibm.com
-./jira-cli.sh assign UME-26 mcbridjm@us.ibm.com
-./jira-cli.sh mysprint UME
-./jira-cli.sh field sprint
-./jira-cli.sh search "MAS Upgrade" --project UME --sprint
-./jira-cli.sh setparent UME-26 UME-2
-./jira-cli.sh removelabel UME-26 Temporary
+./jira-cli.sh -p MYPROFILE search PROJ-123
+./jira-cli.sh -p MYPROFILE search "login timeout" --project PROJ --sprint
+./jira-cli.sh -p MYPROFILE comment PROJ-123 "Applied the fix."
+./jira-cli.sh -p MYPROFILE transition PROJ-123 "In Progress"
+./jira-cli.sh -p MYPROFILE create PROJ "Add retry" "$(cat desc.txt)" --type Story --assignee user@example.com
+./jira-cli.sh -p MYPROFILE mysprint PROJ
+./jira-cli.sh -p MYPROFILE refine PROJ-123
+./jira-cli.sh -p MYPROFILE scorecard --month 2026-09 --csv scorecard.csv
+./jira-cli.sh -p MYPROFILE sprintreview 12345 --project PROJ --csv review.csv
 ```
 
-## How each action works
+## Behaviour notes
 
-- **`comment`** — `POST /rest/api/2/issue/<key>/comment` with `{"body": "<text>"}`.
-- **`description`** — `PUT /rest/api/2/issue/<key>` with `{"fields": {"description": "<text>"}}`.
-- **`transition`** — Fetches `GET /rest/api/2/issue/<key>/transitions`, then
-  matches the target text (case-insensitive) against either the
-  transition's own name (e.g. "Start Work") or its destination status name
-  (e.g. "In Work"). If found, it fires
-  `POST /rest/api/2/issue/<key>/transitions` with the matched transition
-  `id`. If no match exists, it prints the transitions that ARE available
-  from the issue's current status and exits non-zero, rather than guessing.
-  **This is deliberately single-hop only** — Jira workflows commonly
-  require multiple hops (e.g. To Do → In Work → Resolved), and
-  auto-chaining hops could push an issue through unintended intermediate
-  statuses (each of which may fire its own notifications/side effects in
-  the org's workflow). Run the command again after each hop to discover
-  and execute the next one.
-- **`create`** — `POST /rest/api/2/issue` with `fields.project.key`,
-  `fields.issuetype.name` (default `Story`), `fields.summary`,
-  `fields.description`, and optionally `fields.assignee.name` (`--assignee`),
-  `customfield_10001` (`--epic`, the Epic Link field — takes the epic's
-  issue key, e.g. `EAWM-8837`), `customfield_10000` (`--sprint`, the
-  Sprint field — takes the sprint's **numeric id**, e.g. `52476`, not its
-  display name), `--component` (the standard `components` field — takes
-  an existing project component's **name**, e.g. `FY27Q1`; must exactly
-  match a component already defined on the project, see
-  `GET /rest/api/2/project/<KEY>/components`), and `customfield_10003`
-  (`--epicname`, the **Epic Name**
-  field — required by Jira when `--type Epic` is used; ignored for other
-  issue types). Jira validates the whole payload atomically, so a failed
-  create (e.g. missing a required custom field) does not leave a
-  partial/broken issue behind. Use `mysprint` to find the active sprint's
-  id, and `field` to re-discover the Epic Link/Sprint custom field ids if
-  they ever differ (e.g. on a different Jira project/instance).
-- **`assign`** — `PUT /rest/api/2/issue/<key>/assignee` with
-  `{"name": "<username>"}`. On this Server/Data Center instance the
-  assignee value is the account's Jira **username** (here, the user's VA
-  email address, e.g. `adam.schaefer2@va.gov`) — **not** a Jira Cloud
-  `accountId`. Look up a username with:
-  ```bash
-  curl -s -H "Authorization: Bearer $PAT" \
-    "https://jira.devops.va.gov/rest/api/2/user/search?username=<email>"
-  ```
-- **`mysprint`** — Runs a JQL search,
-  `assignee = currentUser() AND sprint in openSprints()` (optionally
-  prefixed with `project = <KEY> AND` when a project key is given), via
-  `GET /rest/api/2/search`. `currentUser()` resolves server-side from the
-  PAT's identity, so this always reports issues assigned to whoever owns
-  the token — no separate username lookup is needed. For each result it
-  prints the key, browse URL, issue type, status, Sprint (id/name/state,
-  parsed from the raw `customfield_10000` greenhopper object string), and
-  a description snippet (truncated to 300 characters).
-- **`field`** — `GET /rest/api/2/field`, filtered client-side (via `jq`'s
-  `test($term; "i")`) to fields whose name matches the given search term
-  case-insensitively, printed as `<id>\t<name>` sorted by name. This was
-  the ad hoc lookup originally used to discover the Epic Link
-  (`customfield_10001`) and Sprint (`customfield_10000`) field ids for
-  `create --epic`/`--sprint` — it's now a first-class action so that
-  lookup is repeatable instead of a one-off throwaway script.
-- **`search`** — Looks up issue(s) and prints their **full** content
-  (unlike `mysprint`'s 300-character description snippet). If the query
-  looks like an issue key (e.g. `EAWM-8812`), it's fetched directly via
-  `GET /rest/api/2/issue/<key>`. Otherwise the query is treated as free
-  text and run as a JQL `text ~ "<query>"` search via
-  `GET /rest/api/2/search` (Jira's full-text search across
-  summary/description/comments/etc.), optionally narrowed with
-  `--project <PROJECT-KEY>` and/or `--sprint` (adds
-  `AND sprint in openSprints()`, matching `mysprint`'s open-sprint
-  scoping). Each result prints key, browse URL, issue type, Feature Type
-  (`customfield_23300`), Change Request Type (`customfield_14601`),
-  status, resolution, Story State (`customfield_11700`), priority,
-  assignee, Sprint (id/name/state), Epic (key + Epic Name, via one extra
-  lookup per epic), labels, components, fix version, Story Points
-  (`customfield_10100`), due date, target start/end, full
-  summary/description, Acceptance Criteria (`customfield_10500`),
-  Resolution Description (`customfield_13214`, when set), issue links,
-  and any comments.
-- **`setparent`** — `PUT /rest/api/2/issue/<key>` with
-  `{"fields": {"customfield_11703": "<PARENT-ISSUE-KEY>"}}`.
-  `customfield_11703` is this instance's Advanced Roadmaps "Parent Link"
-  field (`com.atlassian.jpo:jpo-custom-field-parent`), which is distinct
-  from Epic Link (`customfield_10001`, used to link a Story down to its
-  owning Epic) — Parent Link links an issue (e.g. an Epic) *upward* to a
-  parent issue, which is how multiple Epics get nested/grouped under one
-  umbrella Epic in Advanced Roadmaps-style hierarchies on this instance.
-- **`removelabel`** — Fetches the issue's current `labels` field via
-  `GET /rest/api/2/issue/<key>?fields=labels`, removes the given label
-  (case-sensitive exact match) from the list if present, and PUTs the
-  resulting list back with `{"fields": {"labels": [...]}}`. All other
-  labels on the issue are preserved. If the label is not present, the
-  issue's labels are left unchanged and a friendly message is printed
-  instead of an error, since the desired end state (label absent)
-  already holds.
-- **`refine`** — Read-only. Fetches one issue and scores it against the
-  EAWM refinement standard in
-  [.github/prompts/refine-eawm.prompt.md](.github/prompts/refine-eawm.prompt.md):
-  Title, Priority (Blocker/Critical/High/Medium/Low), As a / I want to /
-  So that, Complexity/Volume/Risk evaluation rated Low/Medium/High after
-  the user story, Acceptance Criteria (GIVEN/WHEN/THEN preferred,
-- **`setcomponent`** — Resolves the component name to its id via `GET /rest/api/2/project/<project-key>/components` (project key taken from the issue key prefix), then `PUT /rest/api/2/issue/<key>` with `{"fields": {"components": [{"id": "<id>"}]}}`. This replaces any existing components on the issue. Fails with a clear error if no component with that exact name exists in the project.
-- **`summary`** — Replace an existing issue's summary/title.
-- **`dates`** — Print status, resolution date, and per-comment author/timestamp for one or more issues.
-- **`scorecard`** — Read-only. Builds the "EAWM Product Scorecard" for one calendar month (`--month`, default = last full month; `--project`, default `EAWM`). `--csv <file>` appends a row (writing the header first if the file is new). The JQL behind each count is printed for checking in Jira's issue navigator. Definitions:
-
-  | Metric | Definition |
-  |---|---|
-  | Lead Time | `created` → first Resolved/Closed (earliest of first status change to Resolved/Closed and `resolutiondate`), for Stories/Bugs whose end date is in the month and still Done. Overall pools Stories + Bugs. |
-  | Cycle Time | First move to In Work / In Progress / Peer Review / In Test → same end date. Issues that skipped those statuses are excluded (count shown). |
-  | Releases | Fix Versions with `released=true` and `releaseDate` in the month (all versions, monthly `R*` and ad hoc). |
-  | Release Cadence | Average days between each in-month release and the previous released version. |
-  | Failed Releases | Not tracked in Jira — always `N/A`; enter manually. |
-  | Sev 1–4 Defects | Bugs created in the month, by Priority: Blocker/Critical=1, High=2, Medium=3, Low=4 (Prod + Non-Prod). The `Severity` field (`customfield_13220`) is too sparsely populated to use. |
-  | Red Zone Risks | Open (not Done) Risks whose Residual risk (`customfield_16486`, else Inherent risk `customfield_16485`) is High, as of the run date. |
-  | Stories Added to Backlog | Stories created in the month. |
-  | Stories / Defect Fixes Released | Done Stories / Bugs whose Fix Version is one of the month's releases. |
-
-- **`sprintreview`** — Read-only. Runs `project = P AND sprint = <ID> AND statusCategory != Done AND issuetype not in subTaskIssueTypes()` with the changelog, groups issues by swimlane (Planned / Not Started, Sprint TO-DO, In Progress = In Work/In Progress/Peer Review/In Test, else Other) and prints days in current status, other sprints, components, open "is blocked by" links, last comment, and a **Rollover note** = YES only if the *assignee* commented on/after `--since` (default: sprint start date) mentioning rollover / carry over / next sprint / FY27Q1 / SP1 / moved to. Issues in the first three lanes without one are listed under NEEDS COMMENT. `--csv <file>` writes (overwrites) one row per issue.
-
-## Why it works this way
-
-- **One script, multiple actions** (rather than one script per action) —
-  keeps a single place for PAT loading, error handling, and HTTP
-  boilerplate, and matches the "function agnostic" naming/design intent.
-- **`.env`-based PAT loading** — avoids interactive prompts so the script
-  can be called unattended/programmatically, while still never persisting
-  the token anywhere in cleartext logs, files it creates, or shell
-  history.
-- **REST API v2** — this Jira instance is Server/Data Center, which uses
-  `Authorization: Bearer <PAT>` and the `/rest/api/2/...` endpoints; Jira
-  Cloud's v3 API and OAuth flows do not apply here.
-- **No `createmeta` dependency** — `/rest/api/2/issue/createmeta` is
-  blocked/disabled on this instance (returns `404 Issue Does Not Exist`
-  regardless of parameters), so `create` relies on the well-known standard
-  fields (`project`, `issuetype`, `summary`, `description`, `assignee`)
-  plus custom field ids discovered via the `field` action (Epic Link,
-  Sprint), instead of querying create metadata dynamically.
-- **Single-hop transitions only** — protects against accidentally
-  automating an issue through multiple unintended statuses in one call.
-- **`field` as a first-class action, not a throwaway script** — every
-  helper query used while building the `create --epic`/`--sprint` support
-  (epic lookup, sprint field discovery, custom field id discovery) was
-  folded into this one script as reusable actions/options rather than left
-  as one-off files, keeping with the "one script, multiple actions"
-  design intent.
-
-## Requirements
-
-- `bash`, `curl`, `jq`
-- A `.env` file (or pre-set `PAT` environment variable) with a valid Jira
-  Personal Access Token
-- Network access to `https://jira.devops.va.gov`
-
-## Related scripts
-
-- `apply-manage-topology.sh` — applies `nodeAffinity` +
-  `topologySpreadConstraints` to all `manageserverbundle` custom resources
-  across an OpenShift cluster, to ensure MAS Manage pods spread evenly
-  across availability zones/nodes. The Jira automation in this script was
-  built to document and track that work (see EAWM-7384 and EAWM-9125).
+- **Input validation.** One helper, `validate()`, checks every value that
+  reaches JQL or a URL path (project keys, issue keys, numbers, usernames,
+  labels, dates, free text) against an allowlist and aborts before any
+  request is made. Profile-supplied lists are validated the same way.
+- **`transition` is single-hop.** Workflows often need several hops; the
+  script performs only a hop that is directly available and otherwise prints
+  the available transitions and exits non-zero, rather than chaining.
+- **`create`** posts the standard fields plus any profile-mapped custom
+  fields. Jira validates the payload atomically, so a rejected create leaves
+  nothing behind. It does not use `createmeta`.
+- **`assign` / `--assignee` / `--user`** take the Jira *username* (`name`),
+  not a Cloud `accountId`. Look one up with
+  `GET /rest/api/2/user/search?username=<text>`.
+- **`scorecard`** definitions: lead time = created → first done status;
+  cycle time = first active status → same end date (issues that skipped
+  active statuses are excluded and counted); releases = project versions
+  released in the month; release cadence = average days between consecutive
+  releases; severity = Bug priority mapped by `SEV*_PRIORITIES`; stories/bugs
+  released = Done issues whose fix version is one of the month's releases.
+  Failed releases are not tracked in Jira and are always `N/A`. The JQL
+  behind each count is printed so it can be checked in Jira.
+- **`sprintreview`** lists every not-Done issue in the sprint, grouped by
+  swimlane, with days in status, other sprints, open blockers, last comment,
+  and a rollover note (`YES` only if the assignee commented on or after
+  `--since`, default the sprint start, matching `ROLLOVER_REGEX`).
+- **`refine`** heuristics read the description text; review the output rather
+  than treating it as final.

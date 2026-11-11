@@ -1,114 +1,89 @@
-# IBM Jira + Copilot CLI Automation
+# Working pattern: driving Jira from an assistant with `jira-cli.sh`
 
-This folder documents and hosts the pattern established for driving IBM Jira (`https://jsw.ibm.com`) directly from GitHub Copilot / CLI, using a Personal Access Token (PAT) instead of interactive OAuth/login, so an assistant can read/write Jira issues non-interactively on your behalf.
+This describes the pattern for letting an assistant (or a teammate) read and
+write Jira issues non-interactively with a Personal Access Token (PAT).
+Setup, profiles and the full action list are in [README.md](README.md).
 
 ## Contents
 
-- `jira-cli.sh` — the automation script (copied from
-  `~/jira-cli.sh` in WSL). See `SCRIPT-README.md` (copied
-  alongside it) for full action-by-action documentation.
-- `.env` — contains your Jira PAT (`PAT=<token>`). **Never commit this file
-  to source control.** Treat it like a password.
+- `jira-cli.sh` — the automation script.
+- `profiles/<name>.profile` — per-instance / per-project configuration.
+- `.env` — holds your PAT (`PAT=<token>`) and optionally `JIRA_PROFILE`.
+  **Never commit this file.** Treat it like a password.
 
-## The working pattern (how this session actually operates)
+## The pattern
 
-1. **You hold the PAT, not the assistant.** The token lives only in
-   `.env` on disk. The assistant never asks you to paste it into chat and
-   never echoes it back — every script call sources it silently
-   (`source .env` inside the script, with `set -a`/`set +a` to scope the
-   export) and `unset`s the in-memory copy as soon as the HTTP call
-   completes.
+1. **You hold the PAT, not the assistant.** The token lives only in `.env`.
+   The assistant never asks you to paste it into chat and never echoes it.
+   The script reads it as data, sends it only as a Bearer header over HTTPS,
+   and unsets the in-memory copy when done.
 
 2. **One script, multiple actions**, invoked like a CLI subcommand:
    ```bash
-   ./jira-cli.sh <comment|description|transition|create|assign|mysprint> ...
+   ./jira-cli.sh -p <profile> <action> ...
    ```
-   This avoids sprawling one-off scripts per Jira operation — every new
-   capability (transition, create, assign, sprint reporting) was added as
-   a new `case` branch in the same file rather than a new file, per your
-   "function agnostic" naming request.
+   New capabilities are added as new actions in the same script, not as
+   one-off scripts. Anything that differs between Jira instances or projects
+   goes in the profile.
 
-3. **Assistant proposes, you approve, then it executes.** For anything
-   that changes visible Jira content (story descriptions, new stories,
-   status transitions), the assistant drafts the exact text/command and
-   asks for explicit approval (via a yes/no or multiple-choice question)
-   before running it. Read-only actions (like `mysprint`) don't require
-   approval since they can't modify anything.
+3. **Assistant proposes, you approve, then it executes.** For anything that
+   changes visible Jira content (descriptions, new issues, status
+   transitions, comments), the assistant drafts the exact text and command
+   and asks for explicit approval first. Read-only actions (`search`,
+   `mysprint`, `refine`, `scorecard`, ...) need no approval because they
+   cannot modify anything.
 
-4. **Real script files, not inline shell snippets.** Every Jira call is
-   made by writing/editing a real `.sh` file and running it
-   (`wsl bash /path/to/script.sh args...`), never via inline
-   `bash -c '...$VAR...'` commands. This avoids a confirmed PowerShell/WSL
-   quoting bug where variable expansions (`$PAT`, `$VAR`) get silently
-   mangled or emptied when passed through nested `-c '...'` layers — this
-   caused a false "401 Unauthorized" scare earlier in the session even
-   though the PAT and auth were fine the whole time.
+4. **Run real script files, not nested inline shell.** Passing `$VAR`
+   expansions through several layers of quoting (for example PowerShell →
+   `bash -c '...'`) can silently empty them and produce a false
+   "401 Unauthorized". Invoke `./jira-cli.sh` directly from a bash shell.
 
-5. **CRLF hygiene.** Any file created via the Windows-side file-editing
-   tools gets CRLF line endings, which breaks bash (`$'{\r'` syntax
-   errors, `.env\r` "No such file" errors). Every script is run through
-   `sed -i 's/\r$//' script.sh` immediately after creation/edit and before
-   execution.
+5. **Keep LF line endings.** Files with CRLF endings break bash (stray `\r`
+   in commands and file names). The repository's `.gitattributes` forces LF
+   for `*.sh`, `*.profile` and `*.md`; if you edit on Windows, check your
+   editor preserves it.
 
-6. **Single-hop transitions, explicit multi-hop chaining.** Jira
-   workflows often require multiple transitions to reach a target status
-   (e.g. To Do → In Work → Resolved/Done). The `transition` action deliberately
-   performs only one hop per invocation and prints the available next
-   hops if the target isn't directly reachable — the assistant confirms
-   each hop with you rather than auto-chaining, since intermediate
-   statuses can trigger their own notifications/side effects.
+6. **Single-hop transitions, explicit chaining.** Workflows often need
+   several hops (for example To Do → In Progress → Done). `transition`
+   performs one hop per call and prints the available next hops if the target
+   is not directly reachable. The assistant confirms each hop with you,
+   because intermediate statuses can trigger notifications or other side
+   effects.
 
-7. **Mandatory Resolution Description on Story Closure.** Whenever closing
-   a story (transitioning to `Done` / `Resolved`):
-   - A comprehensive **Resolution Description** must be generated synthesizing
-     the original user story, verification of acceptance criteria, and all
-     outcomes/deliverables/links recorded in the story's comments.
-   - The Resolution Description is posted as a closing comment on the story
-     before or alongside the status transition.
+7. **Closing an issue: write a resolution summary first.** If your team
+   requires it, post a closing comment that synthesises the original goal,
+   confirmation that each acceptance criterion was met, and the outcomes and
+   links recorded in the issue, then transition. The assistant recommends
+   the comment and the transition, and waits for approval before running
+   either.
 
-8. **Non-destructive create.** Jira validates issue creation atomically,
-   so a `create` call that's missing a required field fails cleanly
-   without leaving a partial issue behind — this let us skip Jira's
-   `createmeta` endpoint entirely (it's blocked/disabled on this VA
-   instance, returning a misleading 404) and just POST the standard
-   fields (`project`, `issuetype`, `summary`, `description`, optional
-   `assignee`).
+8. **Non-destructive create.** Jira validates issue creation atomically, so
+   a `create` that is missing a required field fails cleanly and leaves no
+   partial issue. The script posts the standard fields plus the custom
+   fields mapped in the profile, and does not rely on `createmeta`.
 
-## Quick reference: actions
+## Quick reference
 
-| Action        | Example |
-|---------------|---------|
-| `comment`     | `./jira-cli.sh comment EAWM-7384 "Applied the fix."` |
-| `description` | `./jira-cli.sh description EAWM-7384 "$(cat new-description.txt)"` |
-| `transition`  | `./jira-cli.sh transition EAWM-7384 "Resolved"` |
-| `create`      | `./jira-cli.sh create EAWM "Summary" "Description" --type Story --assignee adam.schaefer2@va.gov` |
-| `create` (with epic/sprint) | `./jira-cli.sh create EAWM "Summary" "Description" --epic EAWM-8837 --sprint 52476 --assignee adam.schaefer2@va.gov` |
-| `assign`      | `./jira-cli.sh assign EAWM-7385 adam.schaefer2@va.gov` |
-| `mysprint`    | `./jira-cli.sh mysprint EAWM` (also shows each issue's Sprint id/name — use this to find a `--sprint` value) |
-| `field`       | `./jira-cli.sh field sprint` (looks up custom field ids by name, e.g. Epic Link/Sprint) |
+| Action | Example |
+|--------|---------|
+| `search` | `./jira-cli.sh -p MYPROFILE search PROJ-123` |
+| `comment` | `./jira-cli.sh -p MYPROFILE comment PROJ-123 "Applied the fix."` |
+| `description` | `./jira-cli.sh -p MYPROFILE description PROJ-123 "$(cat new-description.txt)"` |
+| `transition` | `./jira-cli.sh -p MYPROFILE transition PROJ-123 "In Progress"` |
+| `create` | `./jira-cli.sh -p MYPROFILE create PROJ "Summary" "Description" --type Story --assignee user@example.com` |
+| `create` (epic + sprint) | `./jira-cli.sh -p MYPROFILE create PROJ "Summary" "Description" --epic PROJ-10 --sprint 12345` |
+| `mysprint` | `./jira-cli.sh -p MYPROFILE mysprint PROJ` (shows sprint ids for `--sprint`) |
+| `field` | `./jira-cli.sh -p MYPROFILE field sprint` (find custom field ids) |
 
-Run the script with no arguments (or `-h`) for the full built-in help text,
-which is always kept in sync with the script itself (it's generated by
-printing the script's own header comment block).
+`./jira-cli.sh -h` prints the built-in help, which is generated from the
+script's own header and so always matches the script.
 
-## Why this pattern (rationale)
+## Why this pattern
 
-- **Auditable:** every Jira write this session made is a single,
-  reviewable `curl` call inside a version-controllable script — not an ad
-  hoc API call buried in chat history.
-- **Safe by default:** destructive/ambiguous actions (multi-hop
-  transitions, bulk creates) require explicit flags or fail loudly with
-  guidance rather than guessing.
-- **Reusable across sessions:** because the pattern is "script + .env",
-  any future Copilot CLI session (or teammate) can pick up the same
-  script and .env convention without re-deriving the API quirks
-  (Bearer-not-Basic auth, `/rest/api/2` not v3, blocked `createmeta`,
-  username-not-accountId for assignee) documented here and in
-  `SCRIPT-README.md`.
-
-## Source of truth
-
-The authoritative copy of the script and its detailed action-by-action
-documentation live in WSL at `~/jira-cli.sh` and `~/README.md`.
-This folder is a convenience copy for Windows-side access; if you update
-the script in WSL, re-copy it here (or vice versa) to keep them in sync.
+- **Auditable:** every Jira write is a single reviewable `curl` call inside a
+  version-controlled script, not an ad hoc API call buried in chat history.
+- **Safe by default:** ambiguous or destructive operations (multi-hop
+  transitions, unvalidated input) fail loudly rather than guessing.
+- **Reusable:** because the pattern is "script + profile + `.env`", a new
+  session or teammate can pick it up without re-deriving the API quirks
+  (Bearer auth, `/rest/api/2`, username-not-accountId for assignees).

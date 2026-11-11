@@ -1,317 +1,161 @@
 #!/usr/bin/env bash
 #
-# jira-cli.sh
+# jira-cli.sh - project-agnostic Jira Server/Data Center command line helper.
 #
-# Updates or creates Jira issues via the REST API using a Personal Access
-# Token (PAT). The token is loaded from a local .env file (variable PAT)
-# rather than typed interactively, so this can be run non-interactively.
-# If PAT is not already set in the environment and no .env is found, it
-# falls back to an interactive silent prompt.
-#
-# Actions:
-#   comment     - add a comment to an existing issue
-#   description - replace an existing issue's description
-#   summary     - replace an existing issue's summary/title
-#   transition  - move an existing issue to a new status (single workflow
-#                 hop only - see notes below for multi-step workflows)
-#   create      - create a new issue in a project, optionally setting its
-#                 issue type, owner/assignee, Epic Link, Sprint, labels,
-#                 and component
-#   assign      - assign an existing issue to a user (by Jira username)
-#   link        - link two existing issues together (default link type
-#                 "Relates"), e.g. to connect a new story to prior related
-#                 stories
-#   mysprint    - list issues assigned to the PAT owner in any open sprint
-#                 (optionally scoped to one project), printing key, URL,
-#                 status, issue type, description, and Sprint (id/name) for
-#                 each - use this to find the numeric sprint id for
-#                 create's --sprint option
-#   field       - look up custom field ids by (partial, case-insensitive)
-#                 name match, e.g. to (re)discover the Epic Link / Sprint
-#                 field ids on this Jira instance
-#   search      - look up issue(s) by issue key OR free-text search, and
-#                 print the FULL content (summary, type, feature/request
-#                 type, status, resolution, story state, priority,
-#                 assignee, sprint, epic, labels, components, fix version,
-#                 story points, due/target dates, full description,
-#                 acceptance criteria, links, comments) of each match -
-#                 optionally scoped to a project and/or the open sprint
-#   recentactivity - list issues owned by (assigned to) a given user
-#                 (default: the PAT owner, or a specific Jira username via
-#                 --user) where that same user changed the status within
-#                 the last N days (default 7), optionally scoped to one
-#                 project - prints key, URL, full description, and the
-#                 most recent status transition (from/to + date) made by
-#                 that user, for building status-report summaries
-#   futureactivity - the forward-looking counterpart to recentactivity:
-#                 list issues owned by (assigned to) a given user (default:
-#                 the PAT owner, or a specific Jira username via --user)
-#                 that are in an open sprint and not yet in a "Done"-type
-#                 status - i.e. remaining/upcoming work for that user in
-#                 the current sprint - optionally scoped to one project
-#   duesoon     - list issues with a given label whose due date falls
-#                 within the next N days (default 30), optionally scoped
-#                 to one project - a planning report independent of
-#                 assignee/sprint, e.g. for label-based (team/category)
-#                 lookahead rather than per-person status reporting
-#   setparent   - set an issue's Advanced Roadmaps "Parent Link" field
-#                 (customfield_11703) to another issue's key - used to
-#                 nest one Epic under a higher-level parent Epic/Initiative
-#                 (this is separate from Epic Link, which links a Story to
-#                 its owning Epic; Parent Link links an Epic upward to a
-#                 parent issue in the Advanced Roadmaps hierarchy)
-#   removelabel - remove a single label from an existing issue's labels
-#                 field, leaving all other labels on the issue untouched
-#   refine      - read-only scorecard of one issue against the EAWM
-#                 refinement standard (.github/prompts/refine-eawm.prompt.md),
-#                 flagging each item OK / GAP / MISSING plus consistency
-#                 WARNings (e.g. "Feature type: MISSING")
-#   scorecard   - read-only monthly "EAWM Product Scorecard" (lead/cycle
-#                 time, releases, defect severity counts, red zone risks,
-#                 backlog/release throughput), printed as a table and
-#                 optionally appended to a CSV file
-#   sprintreview - read-only end-of-sprint carryover review: every
-#                 not-Done issue in one sprint, grouped by swimlane, with
-#                 days in status, other sprints, blockers, last comment,
-#                 and whether the assignee left a rollover comment
-#   setcomponent - set an existing issue's components field to a single
-#                 named component (replacing any existing components),
-#                 resolving the component name to its id via the
-#                 project's components endpoint first
-#   dates       - print status, resolution date, and per-comment author
-#                 + timestamp for one or more issues (useful for citing
-#                 when an issue was evaluated/completed, since 'search'
-#                 does not surface comment/resolution timestamps)
+# Reads and updates Jira issues through the REST API (v2) using a Personal
+# Access Token (PAT). Everything specific to one Jira instance or project
+# (base URL, custom field ids, status names, refinement standard, scorecard
+# definitions, ...) lives in a profile file under ./profiles/, never in this
+# script. See README.md for how to write a profile.
 #
 # Usage:
-#   ./jira-cli.sh comment     <ISSUE-KEY> "<comment text>"          [env-file]
-#   ./jira-cli.sh description <ISSUE-KEY> "<description text>"     [env-file]
-#   ./jira-cli.sh summary     <ISSUE-KEY> "<new summary/title>"     [env-file]
-#   ./jira-cli.sh transition  <ISSUE-KEY> "<target status name>"   [env-file]
-#   ./jira-cli.sh create      <PROJECT-KEY> "<summary>" "<description>" [--type <issuetype>] [--assignee <username>] [--epic <EPIC-KEY>] [--sprint <sprint-id>] [--labels <label1,label2>] [--component <name>] [--epicname <name>] [--env <env-file>]
-#   ./jira-cli.sh assign      <ISSUE-KEY> <assignee-username>       [env-file]
-#   ./jira-cli.sh link        <ISSUE-KEY> <TARGET-ISSUE-KEY> [--type <link-type>] [--env <env-file>]
-#   ./jira-cli.sh mysprint    [PROJECT-KEY] [env-file]
-#   ./jira-cli.sh field       <search-term> [env-file]
-#   ./jira-cli.sh search      <ISSUE-KEY | "text to search">  [--project <PROJECT-KEY>] [--sprint] [--env <env-file>]
-#   ./jira-cli.sh recentactivity [--days <n>] [--project <PROJECT-KEY>] [--user <jira-username>] [--env <env-file>]
-#   ./jira-cli.sh futureactivity [--project <PROJECT-KEY>] [--user <jira-username>] [--env <env-file>]
-#   ./jira-cli.sh duesoon      <LABEL> [--project <PROJECT-KEY>] [--days <n>] [--env <env-file>]
-#   ./jira-cli.sh setparent   <ISSUE-KEY> <PARENT-ISSUE-KEY>        [env-file]
-#   ./jira-cli.sh removelabel <ISSUE-KEY> <label>                   [env-file]
-#   ./jira-cli.sh refine      <ISSUE-KEY>                           [env-file]
-#   ./jira-cli.sh scorecard   [--month YYYY-MM] [--project <PROJECT-KEY>] [--csv <file>] [--env <env-file>]
-#   ./jira-cli.sh sprintreview <SPRINT-ID> [--project <PROJECT-KEY>] [--since YYYY-MM-DD] [--csv <file>] [--env <env-file>]
-#   ./jira-cli.sh setcomponent <ISSUE-KEY> <component-name>         [env-file]
-#   ./jira-cli.sh dates       <ISSUE-KEY> [ISSUE-KEY...]            [--env <env-file>]
+#   ./jira-cli.sh [-p|--profile <name>] <action> [arguments]
+#   ./jira-cli.sh -h | --help
+#
+# Global options:
+#   -p, --profile <name>   Load profiles/<name>.profile. Default: $JIRA_PROFILE
+#                          from the environment or the .env file.
+#   -h, --help             Print this help and exit (no Jira calls are made).
+#
+# Credentials (.env next to this script, or --env <file>, or the environment):
+#   PAT=<your Jira personal access token>
+#   JIRA_PROFILE=<profile name>        (optional)
+#   JIRA_BASE_URL=<https://jira.example.com>   (optional; profile supplies it)
+#   If PAT is not set anywhere, the script prompts for it silently.
+#
+# Write actions:
+#   comment      <ISSUE-KEY> "<text>"                              [env-file]
+#   description  <ISSUE-KEY> "<text>"                              [env-file]
+#   summary      <ISSUE-KEY> "<text>"                              [env-file]
+#   transition   <ISSUE-KEY> "<status or transition name>"         [env-file]
+#   assign       <ISSUE-KEY> <assignee-username>                   [env-file]
+#   link         <ISSUE-KEY> <TARGET-ISSUE-KEY> [--type <link-type>] [--env <env-file>]
+#   removelabel  <ISSUE-KEY> <label>                               [env-file]
+#   setcomponent <ISSUE-KEY> <component-name>                      [env-file]
+#   setparent    <ISSUE-KEY> <PARENT-ISSUE-KEY>                    [env-file]
+#   create       <PROJECT-KEY> "<summary>" "<description>" [--type <issuetype>]
+#                [--assignee <username>] [--epic <EPIC-KEY>] [--sprint <sprint-id>]
+#                [--labels <a,b>] [--component <name>] [--epicname <name>] [--env <env-file>]
+#
+# Read-only actions:
+#   field        <search-term>                                     [env-file]
+#   mysprint     [PROJECT-KEY]                                     [env-file]
+#   search       <ISSUE-KEY | "text"> [--project <KEY>] [--sprint] [--env <env-file>]
+#   dates        <ISSUE-KEY> [ISSUE-KEY...] [--env <env-file>]
+#   recentactivity [--days <n>] [--project <KEY>] [--user <name>] [--env <env-file>]
+#   futureactivity [--project <KEY>] [--user <name>] [--env <env-file>]
+#   duesoon      <LABEL> [--project <KEY>] [--days <n>] [--env <env-file>]
+#   refine       <ISSUE-KEY>                                       [env-file]
+#   scorecard    [--month YYYY-MM] [--project <KEY>] [--csv <file>] [--env <env-file>]
+#   sprintreview <SPRINT-ID> [--project <KEY>] [--since YYYY-MM-DD] [--csv <file>] [--env <env-file>]
+#
+# Actions that depend on instance-specific configuration need a profile:
+#   create --epic/--sprint/--epicname, setparent, mysprint, futureactivity,
+#   sprintreview (custom field ids) and refine, scorecard, sprintreview
+#   (standards, status names, issue types). Other actions work with any
+#   profile or with none, as long as JIRA_BASE_URL is set.
 #
 # Examples:
-#   ./jira-cli.sh comment EAWM-7384 "Applied topology spread constraints."
-#   ./jira-cli.sh description EAWM-7384 "$(cat new-description.txt)"
-#   ./jira-cli.sh transition EAWM-7384 "Resolved"
-#   ./jira-cli.sh create EAWM "Promote topology spread constraints to Production" "$(cat followup-desc.txt)" --type Story --assignee adam.schaefer2@va.gov
-#   ./jira-cli.sh create EAWM "Research OCR true-up" "$(cat desc.txt)" --epic EAWM-8837 --sprint 52476 --assignee adam.schaefer2@va.gov
-#   ./jira-cli.sh create EAWM "WASA support" "$(cat desc.txt)" --labels Infrastructure,WASA --assignee adam.schaefer2@va.gov
-#   ./jira-cli.sh assign EAWM-7385 adam.schaefer2@va.gov
-#   ./jira-cli.sh link EAWM-9200 EAWM-5833 --type Relates
-#   ./jira-cli.sh mysprint EAWM
-#   ./jira-cli.sh field sprint
-#   ./jira-cli.sh search EAWM-8812
-#   ./jira-cli.sh search "Account Re-use" --project EAWM --sprint
-#   ./jira-cli.sh recentactivity
-#   ./jira-cli.sh recentactivity --days 14 --project EAWM
-#   ./jira-cli.sh recentactivity --user macklin.mcbride@va.gov --days 7
-#   ./jira-cli.sh futureactivity
-#   ./jira-cli.sh futureactivity --user macklin.mcbride@va.gov --project EAWM
-#   ./jira-cli.sh duesoon Infrastructure --project EAWM --days 30
-#   ./jira-cli.sh refine EAWM-9295
-#   ./jira-cli.sh scorecard --month 2026-09 --csv eawm-scorecard.csv
-#   ./jira-cli.sh sprintreview 52479 --project EAWM --csv sp7-review.csv
+#   ./jira-cli.sh -p MYPROFILE search PROJ-123
+#   ./jira-cli.sh -p MYPROFILE comment PROJ-123 "Applied the fix."
+#   ./jira-cli.sh -p MYPROFILE create PROJ "Summary" "$(cat desc.txt)" --type Story --assignee user@example.com
+#   ./jira-cli.sh -p MYPROFILE mysprint PROJ
+#   ./jira-cli.sh -p MYPROFILE refine PROJ-123
+#   ./jira-cli.sh -p MYPROFILE scorecard --month 2026-09 --csv scorecard.csv
+#   ./jira-cli.sh -p MYPROFILE sprintreview 12345 --project PROJ
 #
-# Notes on 'assign' / create's --assignee (the issue "owner"):
-#   The assignee value must be the Jira account's "name" (username), which
-#   on this Server/Data Center instance is the user's login (often their
-#   email address, e.g. mcbridjm@us.ibm.com) - NOT a Cloud accountId.
-#   You can look it up with:
-#     curl -s -H "Authorization: Bearer $PAT" \
-#       "${JIRA_BASE_URL}/rest/api/2/user/search?username=<email>"
-#
-# Notes on create's --epic / --sprint:
-#   These map to custom fields on IBM Jira (https://jsw.ibm.com):
-#   Epic Link = customfield_10100 (or customfield_10001), Sprint = customfield_10104 (or customfield_10000).
-#   Run `./jira-cli.sh mysprint <PROJECT-KEY>` to see the active sprint's id/name.
-#
-# Notes on 'search':
-#   If the query looks like an issue key (e.g. EAWM-8812 - letters, a dash,
-#   digits), it is fetched directly via GET /rest/api/2/issue/<key> and its
-#   full content is printed. Otherwise the query is treated as free text
-#   and run as a JQL `text ~ "<query>"` search (Jira's full-text search
-#   across summary/description/comments/etc.), optionally narrowed with
-#   `--project <PROJECT-KEY>` and/or `--sprint` (adds
-#   `AND sprint in openSprints()`, matching the same open-sprint scoping
-#   used by 'mysprint'). Unlike 'mysprint', which truncates descriptions to
-#   300 characters for a quick scan, 'search' prints each match's FULL
-#   description (and top-level comments) since the point is to retrieve
-#   complete issue content, not a summary list.
-#
-# Notes on 'refine':
-#   Fetches one issue and checks: Title; Priority in Blocker/Critical/
-#   High/Medium/Low; description contains As a / I want to / So that;
-#   description has Complexity, Volume and Risk evaluations each rated
-#   Low/Medium/High and placed after the user story; Acceptance Criteria
-#   (customfield_10500) present (GIVEN/WHEN/THEN preferred, checklist
-#   allowed); Feature Type (customfield_23300) in Feature/Enabler/Spike/
-#   None; Request Type (customfield_16455) in Development/Enhancement/
-#   Modernization/Research/Sustainment/Technical Debt/Other. (This project
-#   does not use the similarly-named customfield_14601 "Change Request
-#   Type" or customfield_17610 "Request Type" fields.)
-#   Consistency WARNings: resolved with no linked PR (from the Development
-#   field customfield_10006), Resolution Description set on a resolved
-#   issue, Story State (customfield_11700) "Draft" on a resolved issue,
-#   and missing Epic Link / Sprint / Assignee / Due Date / Fix Version.
-#   Text checks are heuristics - review the output, don't treat it as final.
-#
-# Notes on 'transition':
-#   Jira workflows often require multiple hops (e.g. To Do -> In Work ->
-#   Resolved) - a single call can only perform whatever transition is
-#   directly available from the issue's CURRENT status. This action looks
-#   for a transition whose name OR destination status matches the target
-#   (case-insensitive). If no direct hop exists, it prints the available
-#   transitions from the current status so you know what to run next, and
-#   exits non-zero without changing anything.
-#
-# Notes on 'recentactivity':
-#   Runs the JQL `assignee = <user> AND status changed by <user> after
-#   -<N>d` (default N=7, optionally narrowed with `--project
-#   <PROJECT-KEY>`) with
-#   `expand=changelog` to fetch each matching issue's full changelog. By
-#   default <user> is `currentUser()` (the PAT owner, identified via GET
-#   /rest/api/2/myself); pass `--user <jira-username>` to report on any
-#   other Jira user's status changes instead (their Jira "name"/login,
-#   e.g. an email address on this instance - see the assign/--assignee
-#   notes above for how to look that up). For each issue, the changelog is
-#   scanned for 'status' field history entries authored by that user whose
-#   timestamp falls within the last N days; the most recent such entry's
-#   from/to status and date are printed alongside the key, URL, and full
-#   description - the from/to + date are what changed, the description is
-#   the raw material for writing a synopsis.
-#
-# Notes on 'futureactivity':
-#   Runs the JQL `assignee = <user> AND sprint in openSprints() AND
-#   statusCategory != Done` (optionally narrowed with `--project
-#   <PROJECT-KEY>`), where <user> defaults to `currentUser()` (the PAT
-#   owner) or a specific Jira username via `--user`. This is the mirror
-#   image of 'recentactivity': instead of looking backward at status
-#   changes already made, it looks forward at everything that user still
-#   owns and hasn't finished in the currently open sprint(s), regardless
-#   of who last changed its status - useful for previewing what's still
-#   ahead before it shows up in a future recentactivity report. No
-#   changelog is needed since past status changes aren't relevant here.
-#
-# Notes on 'duesoon':
-#   Runs the JQL `labels = <LABEL> AND duedate >= 0d AND duedate <=
-#   <N>d` (default N=30, optionally narrowed with `--project
-#   <PROJECT-KEY>`), ordered by due date ascending. Unlike
-#   recentactivity/futureactivity, this is not scoped to any particular
-#   assignee - it's a label-based planning report (e.g. "everything
-#   labeled Infrastructure due in the next 30 days") that prints key,
-#   URL, due date, assignee, and full description for each match. Jira's
-#   `duedate` field must actually be set on an issue for it to appear
-#   here; on this instance, EAWM-8762 is an example of an issue with both
-#   a duedate and the Infrastructure label set.
-#
-# Notes on 'setparent':
-#   Sets customfield_11703 ("Parent Link", the Advanced Roadmaps field
-#   com.atlassian.jpo:jpo-custom-field-parent on this instance) on an
-#   existing issue to point at another issue's key, e.g. to nest an Epic
-#   under a higher-level parent Epic/Initiative. This is distinct from
-#   Epic Link (customfield_10001), which links a Story down to its owning
-#   Epic - Parent Link links an Epic upward to its parent in the
-#   Advanced Roadmaps hierarchy. The field accepts a plain issue key
-#   string as its value.
-#
-# Notes on 'removelabel':
-#   Fetches the issue's current `labels` field via GET
-#   /rest/api/2/issue/<key>, removes the given label (case-sensitive
-#   exact match) from the list if present, and PUTs the resulting list
-#   back with `{"fields": {"labels": [...]}}`. All other labels on the
-#   issue are preserved. If the label is not present, the issue's labels
-#   are left unchanged (a no-op PUT) and a message is printed rather than
-#   erroring, since the desired end state (label absent) already holds.
-#
-# The .env file (default: ./.env, next to this script) must define:
-#   PAT=<your jira personal access token>
-#
-# Notes on create's --labels:
-#   Comma-separated list of labels to set on the new issue (e.g.
-#   "Infrastructure,WASA"). Labels must not contain spaces (Jira label
-#   convention); this is passed through as-is to the `labels` field.
-#
-# Notes on create's --component:
-#   Sets the standard `components` field to a single existing project
-#   component by name (e.g. "FY27Q1"). The name must exactly match a
-#   component already defined on the target project
-#   (GET /rest/api/2/project/<KEY>/components lists them) - Jira rejects
-#   unknown component names.
-#
-# Notes on 'link':
-#   Creates a Jira issue link between two existing issues via POST
-#   /rest/api/2/issueLink. Defaults to link type "Relates" if --type is
-#   not given; the type name must match an existing Jira link type on
-#   this instance exactly (case-sensitive), e.g. "Relates", "Blocks",
-#   "Duplicate".
-#
-# Notes on 'scorecard':
-#   Period is one calendar month (--month, default = last full month).
-#   Defects = issuetype Bug. Stories = issuetype Story.
-#   Lead Time  = created -> first Resolved/Closed (earliest of the first
-#                status change to Resolved/Closed and resolutiondate), for
-#                Stories/Bugs whose end date falls in the month and that
-#                are still Done. Overall = all Stories+Bugs pooled.
-#   Cycle Time = first move to In Work/In Progress/Peer Review/In Test ->
-#                same end date; issues that skipped those are excluded.
-#   Releases   = project Fix Versions with released=true and releaseDate
-#                in the month (all versions, monthly R* and ad hoc).
-#   Release Cadence = avg days between each in-month release and the
-#                released version before it.
-#   Failed Releases = not tracked in Jira; always N/A (enter manually).
-#   Sev 1-4    = Bugs created in the month by Priority: Blocker/Critical=1,
-#                High=2, Medium=3, Low=4 (Prod and Non-Prod combined).
-#   Red Zone Risks = open (not Done) Risks whose Residual risk
-#                (customfield_16486, else Inherent risk customfield_16485)
-#                is High, as of the run date.
-#   Stories Added to Backlog = Stories created in the month.
-#   Stories/Defect Fixes Released = Done Stories/Bugs whose Fix Version
-#                is one of the month's releases.
-#   The JQL behind each count is printed so it can be checked in Jira.
-#
-# Notes on 'sprintreview':
-#   JQL: project = P AND sprint = <ID> AND statusCategory != Done AND
-#   issuetype not in subTaskIssueTypes(). Swimlane is derived from the
-#   status name: Planned / Not Started, Sprint TO-DO, In Progress (In
-#   Work/In Progress/Peer Review/In Test), else Other (not Done).
-#   "Rollover note" = YES only if a comment by the ASSIGNEE, dated on/after
-#   --since (default: the sprint's start date), mentions rollover/carry
-#   over/next sprint/FY27Q1/SP1/moved to. Issues in the first three lanes
-#   without one are listed under NEEDS COMMENT. Nothing is written to Jira.
-#
+# Notes:
+#   transition is single-hop only: if the target is not directly reachable
+#   from the current status, the available transitions are printed and
+#   nothing is changed.
+#   Every value that reaches a JQL query or URL path is checked by the one
+#   validate() helper below; invalid values abort before any request.
+# ---END-HELP---
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ACTIONS="comment|description|summary|transition|create|assign|link|mysprint|field|search|recentactivity|futureactivity|duesoon|setparent|removelabel|setcomponent|dates|refine|scorecard|sprintreview"
+
+print_help() {
+  sed -n '2,/^# ---END-HELP---/p' "${BASH_SOURCE[0]}" | sed '$d' | sed -e 's/^# \{0,1\}//'
+}
+
+# validate <kind> <value> <label>
+# The single gate for every value that is interpolated into JQL or a URL
+# path. Allowlist patterns only; anything else aborts before a request is made.
+validate() {
+  local kind="$1" value="$2" label="$3" re
+  case "$kind" in
+    project)  re='^[A-Z][A-Z0-9_]+$' ;;
+    issuekey) re='^[A-Za-z][A-Za-z0-9_]*-[0-9]+$' ;;
+    int)      re='^[0-9]{1,6}$' ;;
+    idlist)   re='^[0-9]+(,[0-9]+)*$' ;;
+    month)    re='^[0-9]{4}-(0[1-9]|1[0-2])$' ;;
+    date)     re='^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$' ;;
+    user)     re='^[A-Za-z0-9._@+-]{1,128}$' ;;
+    label)    re='^[A-Za-z0-9_.:-]{1,255}$' ;;
+    jqlwords) re='^[A-Za-z0-9 ,._-]{1,200}$' ;;
+    text)     re='^[^"\\[:cntrl:]]{1,200}$' ;;
+    *) echo "internal error: unknown validation kind '$kind'" >&2; exit 2 ;;
+  esac
+  if [[ ! "$value" =~ $re ]]; then
+    printf 'ERROR: invalid %s %q (expected %s)\n' "$label" "$value" "$kind" >&2
+    exit 1
+  fi
+}
+
+# load_kv <file> <allowed-key-regex>
+# Reads KEY=VALUE lines without executing anything (no source/eval). Values
+# may be wrapped in single or double quotes; no expansion is performed.
+# PAT, JIRA_PROFILE and JIRA_BASE_URL already set in the environment win.
+load_kv() {
+  local file="$1" allowed="$2" line key val
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%$'\r'}"
+    [[ -z "${line//[[:space:]]/}" || "$line" =~ ^[[:space:]]*# ]] && continue
+    if [[ "$line" =~ ^[[:space:]]*(export[[:space:]]+)?([A-Z][A-Z0-9_]*)=(.*)$ ]]; then
+      key="${BASH_REMATCH[2]}"; val="${BASH_REMATCH[3]}"
+    else
+      echo "WARNING: ignoring unparsable line in $file" >&2; continue
+    fi
+    if [[ ! "$key" =~ $allowed ]]; then
+      echo "WARNING: ignoring unknown key '$key' in $file" >&2; continue
+    fi
+    case "$key" in PAT|JIRA_PROFILE|JIRA_BASE_URL) [[ -n "${!key:-}" ]] && continue ;; esac
+    val="${val%"${val##*[![:space:]]}"}"
+    if [[ "$val" =~ ^\"(.*)\"$ || "$val" =~ ^\'(.*)\'$ ]]; then val="${BASH_REMATCH[1]}"; fi
+    printf -v "$key" '%s' "$val"
+  done < "$file"
+}
+
+# need_cfg <VARNAME> <what-it-is>: fail clearly when a profile lacks a setting.
+need_cfg() {
+  if [[ -z "${!1:-}" ]]; then
+    echo "ERROR: ${ACTION} needs ${1} (${2}) - set it in the profile${PROFILE_NAME:+ '$PROFILE_NAME'} (see README.md)." >&2
+    exit 1
+  fi
+}
+
+PROFILE_ARG=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -h|--help) print_help; exit 0 ;;
+    -p|--profile)
+      [[ $# -ge 2 ]] || { echo "ERROR: $1 needs a profile name" >&2; exit 1; }
+      PROFILE_ARG="$2"; shift 2 ;;
+    --) shift; break ;;
+    *) break ;;
+  esac
+done
 
 if [[ $# -lt 1 ]]; then
-  echo "Usage: $0 <comment|description|summary|transition|create|assign|link|mysprint|field|search|recentactivity|futureactivity|duesoon|setparent|removelabel|setcomponent|dates|refine|scorecard|sprintreview> ..." >&2
+  echo "Usage: $0 [-p <profile>] <${ACTIONS}> ..." >&2
   echo "Run with -h for full usage." >&2
   exit 1
 fi
 
-if [[ "$1" == "-h" || "$1" == "--help" ]]; then
-  sed -n '2,/^set -euo pipefail/p' "$0" | sed '$d' | sed -e 's/^# \{0,1\}//'
-  exit 0
-fi
-
 ACTION="$1"
 shift
-JIRA_BASE_URL="${JIRA_BASE_URL:-https://jsw.ibm.com}"
-# Fields shown by 'search' and checked by 'refine'.
-DETAIL_FIELDS="summary,status,issuetype,priority,assignee,description,comment,customfield_10104,customfield_10000,customfield_10200,customfield_10500,customfield_32301,customfield_23300,customfield_18400,customfield_16455,labels,components,fixVersions,customfield_10106,customfield_10100,duedate,customfield_11602,customfield_11704,customfield_11603,customfield_11705,customfield_10102,customfield_10003,customfield_10001,issuelinks,resolution,customfield_13214,customfield_11700"
+
 
 case "$ACTION" in
   comment|description|transition|summary)
@@ -321,7 +165,7 @@ case "$ACTION" in
     fi
     ISSUE_KEY="$1"
     TEXT="$2"
-    ENV_FILE="${3:-$(dirname "$0")/.env}"
+    ENV_FILE="${3:-${SCRIPT_DIR}/.env}"
     ;;
   create)
     if [[ $# -lt 3 ]]; then
@@ -339,7 +183,7 @@ case "$ACTION" in
     LABELS=""
     COMPONENT=""
     EPIC_NAME=""
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --type)      ISSUETYPE="$2"; shift 2 ;;
@@ -365,7 +209,7 @@ case "$ACTION" in
     fi
     ISSUE_KEY="$1"
     ASSIGNEE="$2"
-    ENV_FILE="${3:-$(dirname "$0")/.env}"
+    ENV_FILE="${3:-${SCRIPT_DIR}/.env}"
     ;;
   link)
     if [[ $# -lt 2 ]]; then
@@ -376,7 +220,7 @@ case "$ACTION" in
     TARGET_KEY="$2"
     shift 2
     LINK_TYPE="Relates"
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --type) LINK_TYPE="$2"; shift 2 ;;
@@ -393,7 +237,7 @@ case "$ACTION" in
     # Both args are optional: a bare project key (no '/', no '.env' suffix)
     # is treated as PROJECT_KEY, otherwise as ENV_FILE.
     MYSPRINT_PROJECT=""
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     for arg in "$@"; do
       if [[ "$arg" == *.env || "$arg" == */* ]]; then
         ENV_FILE="$arg"
@@ -408,7 +252,7 @@ case "$ACTION" in
       exit 1
     fi
     FIELD_SEARCH="$1"
-    ENV_FILE="${2:-$(dirname "$0")/.env}"
+    ENV_FILE="${2:-${SCRIPT_DIR}/.env}"
     ;;
   search)
     if [[ $# -lt 1 ]]; then
@@ -419,7 +263,7 @@ case "$ACTION" in
     shift
     SEARCH_PROJECT=""
     SEARCH_SPRINT_ONLY=0
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --project) SEARCH_PROJECT="$2"; shift 2 ;;
@@ -437,7 +281,7 @@ case "$ACTION" in
     RECENT_DAYS=7
     RECENT_PROJECT=""
     RECENT_USER=""
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --days)    RECENT_DAYS="$2"; shift 2 ;;
@@ -455,7 +299,7 @@ case "$ACTION" in
   futureactivity)
     FUTURE_PROJECT=""
     FUTURE_USER=""
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --project) FUTURE_PROJECT="$2"; shift 2 ;;
@@ -478,7 +322,7 @@ case "$ACTION" in
     shift
     DUESOON_PROJECT=""
     DUESOON_DAYS=30
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --project) DUESOON_PROJECT="$2"; shift 2 ;;
@@ -499,7 +343,7 @@ case "$ACTION" in
     fi
     ISSUE_KEY="$1"
     PARENT_KEY="$2"
-    ENV_FILE="${3:-$(dirname "$0")/.env}"
+    ENV_FILE="${3:-${SCRIPT_DIR}/.env}"
     ;;
   removelabel)
     if [[ $# -lt 2 ]]; then
@@ -508,7 +352,7 @@ case "$ACTION" in
     fi
     ISSUE_KEY="$1"
     REMOVE_LABEL="$2"
-    ENV_FILE="${3:-$(dirname "$0")/.env}"
+    ENV_FILE="${3:-${SCRIPT_DIR}/.env}"
     ;;
   refine)
     if [[ $# -lt 1 ]]; then
@@ -516,13 +360,13 @@ case "$ACTION" in
       exit 1
     fi
     ISSUE_KEY="$1"
-    ENV_FILE="${2:-$(dirname "$0")/.env}"
+    ENV_FILE="${2:-${SCRIPT_DIR}/.env}"
     ;;
   scorecard)
     SC_MONTH="$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m)"
-    SC_PROJECT="EAWM"
+    SC_PROJECT=""
     SC_CSV=""
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --month)   SC_MONTH="$2"; shift 2 ;;
@@ -536,15 +380,6 @@ case "$ACTION" in
           ;;
       esac
     done
-    # Both values are interpolated into JQL, so restrict them strictly.
-    if [[ ! "$SC_MONTH" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]]; then
-      echo "ERROR: --month must be YYYY-MM (got '$SC_MONTH')" >&2
-      exit 1
-    fi
-    if [[ ! "$SC_PROJECT" =~ ^[A-Z][A-Z0-9_]+$ ]]; then
-      echo "ERROR: --project must be a Jira project key (got '$SC_PROJECT')" >&2
-      exit 1
-    fi
     ;;
   sprintreview)
     SR_USAGE="Usage: $0 sprintreview <SPRINT-ID> [--project <PROJECT-KEY>] [--since YYYY-MM-DD] [--csv <file>] [--env <env-file>]"
@@ -554,10 +389,10 @@ case "$ACTION" in
     fi
     SR_SPRINT="$1"
     shift
-    SR_PROJECT="EAWM"
+    SR_PROJECT=""
     SR_SINCE=""
     SR_CSV=""
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --project) SR_PROJECT="$2"; shift 2 ;;
@@ -571,19 +406,6 @@ case "$ACTION" in
           ;;
       esac
     done
-    # Sprint id and project are interpolated into JQL, so restrict them strictly.
-    if [[ ! "$SR_SPRINT" =~ ^[0-9]+$ ]]; then
-      echo "ERROR: <SPRINT-ID> must be a numeric sprint id (got '$SR_SPRINT')" >&2
-      exit 1
-    fi
-    if [[ ! "$SR_PROJECT" =~ ^[A-Z][A-Z0-9_]+$ ]]; then
-      echo "ERROR: --project must be a Jira project key (got '$SR_PROJECT')" >&2
-      exit 1
-    fi
-    if [[ -n "$SR_SINCE" && ! "$SR_SINCE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-      echo "ERROR: --since must be YYYY-MM-DD (got '$SR_SINCE')" >&2
-      exit 1
-    fi
     ;;
   setcomponent)
     if [[ $# -lt 2 ]]; then
@@ -592,7 +414,7 @@ case "$ACTION" in
     fi
     ISSUE_KEY="$1"
     SET_COMPONENT="$2"
-    ENV_FILE="${3:-$(dirname "$0")/.env}"
+    ENV_FILE="${3:-${SCRIPT_DIR}/.env}"
     ;;
   dates)
     if [[ $# -lt 1 ]]; then
@@ -600,7 +422,7 @@ case "$ACTION" in
       exit 1
     fi
     DATES_KEYS=()
-    ENV_FILE="$(dirname "$0")/.env"
+    ENV_FILE="${SCRIPT_DIR}/.env"
     while [[ $# -gt 0 ]]; do
       case "$1" in
         --env) ENV_FILE="$2"; shift 2 ;;
@@ -609,7 +431,7 @@ case "$ACTION" in
     done
     ;;
   *)
-    echo "ERROR: action must be one of comment, description, summary, transition, create, assign, link, mysprint, field, search, recentactivity, futureactivity, duesoon, setparent, removelabel, setcomponent, dates, refine, scorecard, sprintreview (got '$ACTION')" >&2
+    echo "ERROR: action must be one of ${ACTIONS//|/, } (got '$ACTION')" >&2
     exit 1
     ;;
 esac
@@ -617,17 +439,136 @@ esac
 command -v curl >/dev/null 2>&1 || { echo "ERROR: curl not found" >&2; exit 1; }
 command -v jq >/dev/null 2>&1 || { echo "ERROR: jq not found" >&2; exit 1; }
 
-# Load PAT from .env if not already present in the environment. set -a
-# auto-exports sourced assignments; only the single PAT variable is kept.
-if [[ -z "${PAT:-}" && -f "$ENV_FILE" ]]; then
-  set -a
-  # shellcheck disable=SC1090
-  source "$ENV_FILE"
-  set +a
+# Every HTTP call in this script goes through this wrapper: HTTPS only,
+# TLS 1.2 or newer, certificate validation left on, bounded timeouts.
+curl() { command curl --proto '=https' --tlsv1.2 --connect-timeout 10 --max-time 120 "$@"; }
+
+# Credentials: PAT, and optionally JIRA_PROFILE / JIRA_BASE_URL, from the
+# environment or the env file. The file is parsed as data, never sourced.
+if [[ -f "$ENV_FILE" ]]; then
+  load_kv "$ENV_FILE" '^(PAT|JIRA_PROFILE|JIRA_BASE_URL)$'
 fi
 
-JIRA_BASE_URL="${JIRA_BASE_URL:-https://jsw.ibm.com}"
+# Profile: all instance/project specific configuration.
+PROFILE_NAME="${PROFILE_ARG:-${JIRA_PROFILE:-}}"
+if [[ -n "$PROFILE_NAME" ]]; then
+  if [[ ! "$PROFILE_NAME" =~ ^[A-Za-z0-9_-]+$ ]]; then
+    echo "ERROR: invalid profile name '$PROFILE_NAME' (letters, digits, - and _ only)" >&2
+    exit 1
+  fi
+  PROFILE_FILE="$SCRIPT_DIR/profiles/${PROFILE_NAME}.profile"
+  if [[ ! -f "$PROFILE_FILE" ]]; then
+    echo "ERROR: profile file not found: $PROFILE_FILE" >&2
+    echo "Available profiles: $(cd "$SCRIPT_DIR/profiles" 2>/dev/null && ls ./*.profile 2>/dev/null | sed 's#^\./##; s#\.profile$##' | tr '\n' ' ')" >&2
+    exit 1
+  fi
+  load_kv "$PROFILE_FILE" '^(JIRA_BASE_URL|DEFAULT_PROJECT|F_[A-Z0-9_]+|ST_[A-Z0-9_]+|IT_[A-Z0-9_]+|LIST_[A-Z0-9_]+|SEV[1-4]_PRIORITIES|LANE_[A-Z0-9_]+|ROLLOVER_REGEX|REFINE_[A-Z0-9_]+|SC_TITLE)$'
+fi
+
+need_cfg JIRA_BASE_URL "Jira base URL, e.g. https://jira.example.com"
 JIRA_BASE_URL="${JIRA_BASE_URL%/}"
+if [[ ! "$JIRA_BASE_URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?$ ]]; then
+  echo "ERROR: JIRA_BASE_URL must be an https:// URL with no path (got '$JIRA_BASE_URL')" >&2
+  exit 1
+fi
+
+# Per-action project default from the profile (explicit --project wins).
+DEFAULT_PROJECT="${DEFAULT_PROJECT:-}"
+[[ -z "$DEFAULT_PROJECT" ]] || validate project "$DEFAULT_PROJECT" "DEFAULT_PROJECT"
+
+# "a, b,c" -> JQL list body: "a","b","c"   (profile values are validated too)
+jql_list() {
+  validate jqlwords "$1" "profile list"
+  jq -rn --arg s "$1" '$s | split(",") | map(sub("^\\s+";"") | sub("\\s+$";"")) | map("\"" + . + "\"") | join(",")'
+}
+# "a, b,c" -> JSON array ["a","b","c"]
+json_list() {
+  jq -cn --arg s "$1" '$s | split(",") | map(sub("^\\s+";"") | sub("\\s+$";"")) | map(select(length > 0))'
+}
+
+# Fields fetched by 'search' (and 'refine'); only profile-configured custom
+# fields are requested.
+DETAIL_FIELDS="summary,status,issuetype,priority,assignee,description,comment,labels,components,fixVersions,duedate,issuelinks,resolution"
+for _v in F_SPRINT F_EPIC_LINK F_EPIC_NAME F_ACCEPTANCE F_FEATURE_TYPE F_REQUEST_TYPE F_STORY_POINTS \
+          F_TARGET_START F_TARGET_END F_STORY_STATE F_RESOLUTION_DESC; do
+  [[ -n "${!_v:-}" ]] && DETAIL_FIELDS+=",${!_v}"
+done
+unset _v
+
+# Profile-supplied custom field ids, handed to jq as $fSprint, $fEpic, ...
+# An unset field is "" and reads back as null, so output degrades gracefully.
+JQF=(
+  --arg fSprint "${F_SPRINT:-}" --arg fEpic "${F_EPIC_LINK:-}" --arg fEpicName "${F_EPIC_NAME:-}"
+  --arg fAccept "${F_ACCEPTANCE:-}" --arg fFeature "${F_FEATURE_TYPE:-}" --arg fRequest "${F_REQUEST_TYPE:-}"
+  --arg fPoints "${F_STORY_POINTS:-}" --arg fStart "${F_TARGET_START:-}" --arg fEnd "${F_TARGET_END:-}"
+  --arg fState "${F_STORY_STATE:-}" --arg fResDesc "${F_RESOLUTION_DESC:-}" --arg fDev "${F_DEV_INFO:-}"
+)
+# Status names / issue types used by scorecard and sprintreview (profile).
+ST_DONE_LIST="${ST_DONE:-Resolved,Closed,Done}"
+ST_ACTIVE_LIST="${ST_ACTIVE:-In Progress}"
+IT_STORY="${IT_STORY:-Story}"; IT_BUG="${IT_BUG:-Bug}"; IT_RISK="${IT_RISK:-}"
+
+# ---- Input validation: every value that reaches JQL or a URL path ----------
+# Optional --project falls back to the profile's DEFAULT_PROJECT.
+case "$ACTION" in
+  mysprint)       MYSPRINT_PROJECT="${MYSPRINT_PROJECT:-$DEFAULT_PROJECT}" ;;
+  search)         SEARCH_PROJECT="${SEARCH_PROJECT:-$DEFAULT_PROJECT}" ;;
+  recentactivity) RECENT_PROJECT="${RECENT_PROJECT:-$DEFAULT_PROJECT}" ;;
+  futureactivity) FUTURE_PROJECT="${FUTURE_PROJECT:-$DEFAULT_PROJECT}" ;;
+  duesoon)        DUESOON_PROJECT="${DUESOON_PROJECT:-$DEFAULT_PROJECT}" ;;
+  scorecard)      SC_PROJECT="${SC_PROJECT:-$DEFAULT_PROJECT}" ;;
+  sprintreview)   SR_PROJECT="${SR_PROJECT:-$DEFAULT_PROJECT}" ;;
+esac
+
+case "$ACTION" in
+  comment|description|summary|transition|removelabel|setcomponent|refine)
+    validate issuekey "$ISSUE_KEY" "issue key" ;;
+  assign)
+    validate issuekey "$ISSUE_KEY" "issue key"
+    validate user "$ASSIGNEE" "assignee" ;;
+  setparent)
+    validate issuekey "$ISSUE_KEY" "issue key"
+    validate issuekey "$PARENT_KEY" "parent issue key" ;;
+  link)
+    validate issuekey "$ISSUE_KEY" "issue key"
+    validate issuekey "$TARGET_KEY" "target issue key"
+    validate text "$LINK_TYPE" "link type" ;;
+  dates)
+    for _k in "${DATES_KEYS[@]}"; do validate issuekey "$_k" "issue key"; done ;;
+  create)
+    validate project "$PROJECT_KEY" "project key"
+    [[ -z "$ASSIGNEE"  ]] || validate user "$ASSIGNEE" "--assignee"
+    [[ -z "$EPIC_LINK" ]] || validate issuekey "$EPIC_LINK" "--epic"
+    [[ -z "$SPRINT_ID" ]] || validate int "$SPRINT_ID" "--sprint"
+    validate text "$ISSUETYPE" "--type" ;;
+  mysprint)
+    [[ -z "$MYSPRINT_PROJECT" ]] || validate project "$MYSPRINT_PROJECT" "project key" ;;
+  search)
+    if [[ ! "$SEARCH_QUERY" =~ ^[A-Za-z][A-Za-z0-9_]*-[0-9]+$ ]]; then
+      validate text "$SEARCH_QUERY" "search text"
+    fi
+    [[ -z "$SEARCH_PROJECT" ]] || validate project "$SEARCH_PROJECT" "--project" ;;
+  recentactivity)
+    validate int "$RECENT_DAYS" "--days"
+    [[ -z "$RECENT_USER"    ]] || validate user "$RECENT_USER" "--user"
+    [[ -z "$RECENT_PROJECT" ]] || validate project "$RECENT_PROJECT" "--project" ;;
+  futureactivity)
+    [[ -z "$FUTURE_USER"    ]] || validate user "$FUTURE_USER" "--user"
+    [[ -z "$FUTURE_PROJECT" ]] || validate project "$FUTURE_PROJECT" "--project" ;;
+  duesoon)
+    validate label "$DUESOON_LABEL" "label"
+    validate int "$DUESOON_DAYS" "--days"
+    [[ -z "$DUESOON_PROJECT" ]] || validate project "$DUESOON_PROJECT" "--project" ;;
+  scorecard)
+    validate month "$SC_MONTH" "--month"
+    [[ -n "$SC_PROJECT" ]] || { echo "ERROR: scorecard needs --project (or DEFAULT_PROJECT in the profile)" >&2; exit 1; }
+    validate project "$SC_PROJECT" "--project" ;;
+  sprintreview)
+    validate int "$SR_SPRINT" "<SPRINT-ID>"
+    [[ -n "$SR_PROJECT" ]] || { echo "ERROR: sprintreview needs --project (or DEFAULT_PROJECT in the profile)" >&2; exit 1; }
+    validate project "$SR_PROJECT" "--project"
+    [[ -z "$SR_SINCE" ]] || validate date "$SR_SINCE" "--since" ;;
+esac
 
 if [[ -n "${PAT:-}" ]]; then
   JIRA_PAT="$PAT"
@@ -638,9 +579,9 @@ else
   echo
 fi
 
-# Clear PAT (the .env-sourced copy) from memory once JIRA_PAT is set; it is
-# no longer needed after this point.
+# Clear PAT (the env-file copy) from memory once JIRA_PAT is set.
 unset PAT
+
 
 # 'mysprint' and 'field' are read-only reports with their own
 # request/output shapes, so they are handled separately from the generic
@@ -655,7 +596,7 @@ if [[ "$ACTION" == "mysprint" ]]; then
 
   RESPONSE=$(curl -s -w '\n%{http_code}' \
     -H "Authorization: Bearer ${JIRA_PAT}" \
-    "${JIRA_BASE_URL}/rest/api/2/search?jql=${ENCODED_JQL}&fields=summary,status,issuetype,description,customfield_10104,customfield_10000")
+    "${JIRA_BASE_URL}/rest/api/2/search?jql=${ENCODED_JQL}&fields=summary,status,issuetype,description${F_SPRINT:+,$F_SPRINT}")
 
   HTTP_CODE=$(tail -n1 <<<"$RESPONSE")
   RESPONSE_BODY=$(sed '$d' <<<"$RESPONSE")
@@ -673,21 +614,22 @@ if [[ "$ACTION" == "mysprint" ]]; then
     exit 0
   fi
 
-  # customfield_10000 (Sprint) values come back as greenhopper Sprint
-  # object toString()s, e.g. "...,id=52476,...,name=EAWM FY26Q4-SP4
-  # (8/12-8/25),...,state=ACTIVE,...]" - pull out id/name/state with a
-  # small regex rather than parsing it as JSON.
-  jq -r --arg base "$JIRA_BASE_URL" '
+  # The Sprint field (profile F_SPRINT) values come back as greenhopper Sprint
+  # object toString()s, e.g. "...,id=123,...,name=Team Sprint 4,...,
+  # state=ACTIVE,...]" - pull out id/name/state with a small regex rather
+  # than parsing it as JSON.
+  jq -r --arg base "$JIRA_BASE_URL" "${JQF[@]}" '
     .issues[] |
     "Key:         \(.key)\n" +
     "URL:         \($base)/browse/\(.key)\n" +
     "Type:        \(.fields.issuetype.name)\n" +
     "Status:      \(.fields.status.name)\n" +
-    "Sprint:      \((.fields.customfield_10104 // .fields.customfield_10000 // ["(none)"])[-1])\n" +
+    "Sprint:      \((.fields[$fSprint] // ["(none)"])[-1])\n" +
     "Summary:     \(.fields.summary)\n" +
     "Description: \((.fields.description // "(none)") | if length > 300 then .[0:300] + "..." else . end)\n" +
     "----------------------------------------"
-  ' <<<"$RESPONSE_BODY" | sed -E 's/^Sprint:.*id=([0-9]+),.*name=([^,]+),.*state=([A-Z]+).*$/Sprint:      id=\1 name=\2 state=\3/'
+  ' <<<"$RESPONSE_BODY" | sed -E -e 's/^Sprint:.*id=([0-9]+),.*name=([^,]+),.*state=([A-Z]+).*$/Sprint:      id=\1 name=\2 state=\3/' \
+    -e 's/^Sprint:.*id=([0-9]+),.*state=([A-Z]+),.*name=([^,]+),.*$/Sprint:      id=\1 name=\3 state=\2/'
   exit 0
 fi
 
@@ -718,22 +660,25 @@ if [[ "$ACTION" == "field" ]]; then
   exit 0
 fi
 
-# Prints a JSON map {"EPIC-KEY": "Epic Name"} for the Epic Links in the given issues array.
+# Prints a JSON map {"EPIC-KEY": "Epic Name"} for the Epic Links in the given
+# issues array. Needs F_EPIC_LINK (and optionally F_EPIC_NAME); otherwise {}.
 fetch_epic_names() {
   local map='{}' k name
-  for k in $(jq -r '[.[].fields | (.customfield_10100 // .customfield_10001 // empty)] | unique | .[]' <<<"$1"); do
+  [[ -n "${F_EPIC_LINK:-}" ]] || { echo "$map"; return 0; }
+  for k in $(jq -r --arg f "$F_EPIC_LINK" '[.[].fields[$f] | select(. != null)] | unique | .[]' <<<"$1"); do
+    [[ "$k" =~ ^[A-Za-z][A-Za-z0-9_]*-[0-9]+$ ]] || continue
     name=$(curl -s -H "Authorization: Bearer $JIRA_PAT" \
-      "${JIRA_BASE_URL}/rest/api/2/issue/${k}?fields=customfield_10102,customfield_10003,summary" \
-      | jq -r '.fields.customfield_10102 // .fields.customfield_10003 // .fields.summary // "?"' 2>/dev/null)
+      "${JIRA_BASE_URL}/rest/api/2/issue/${k}?fields=summary${F_EPIC_NAME:+,$F_EPIC_NAME}" \
+      | jq -r --arg f "${F_EPIC_NAME:-}" '.fields[$f] // .fields.summary // "?"' 2>/dev/null)
     map=$(jq -c --arg k "$k" --arg n "${name:-?}" '. + {($k): $n}' <<<"$map")
   done
   echo "$map"
 }
 
 if [[ "$ACTION" == "search" ]]; then
-  # A bare issue key (e.g. EAWM-8812) is fetched directly; anything else is
+  # A bare issue key (e.g. PROJ-123) is fetched directly; anything else is
   # treated as free text for a JQL full-text search.
-  if [[ "$SEARCH_QUERY" =~ ^[A-Za-z][A-Za-z0-9]*-[0-9]+$ ]]; then
+  if [[ "$SEARCH_QUERY" =~ ^[A-Za-z][A-Za-z0-9_]*-[0-9]+$ ]]; then
     RESPONSE=$(curl -s -w '\n%{http_code}' \
       -H "Authorization: Bearer $JIRA_PAT" \
       "${JIRA_BASE_URL}/rest/api/2/issue/${SEARCH_QUERY}?fields=${DETAIL_FIELDS}")
@@ -784,10 +729,10 @@ if [[ "$ACTION" == "search" ]]; then
   EPICS_JSON=$(fetch_epic_names "$ISSUES_JSON")
   unset JIRA_PAT
 
-  # customfield_10000 (Sprint) comes back as a greenhopper Sprint object
-  # toString(), same as 'mysprint' - pull id/name/state out with a regex
-  # rather than parsing it as JSON.
-  jq -r --arg base "$JIRA_BASE_URL" --argjson epics "$EPICS_JSON" '
+  # The Sprint field (profile F_SPRINT) comes back as a greenhopper Sprint
+  # object toString(), same as 'mysprint' - pull id/name/state out with a
+  # regex rather than parsing it as JSON.
+  jq -r --arg base "$JIRA_BASE_URL" --argjson epics "$EPICS_JSON" "${JQF[@]}" '
     def v: if . == null or . == [] or . == "" then "(none)"
       elif type == "array" then map(if type == "object" then (.value // .name) else tostring end) | join(", ")
       elif type == "object" then (.value // .name // tostring)
@@ -798,39 +743,40 @@ if [[ "$ACTION" == "search" ]]; then
     "Key:           \(.key)\n" +
     "URL:           \($base)/browse/\(.key)\n" +
     "Type:          \($f.issuetype.name)\n" +
-    "Feature Type:  \(($f.customfield_32301 // $f.customfield_23300) | v)\n" +
-    "Request Type:  \(($f.customfield_18400 // $f.customfield_16455) | v)\n" +
+    "Feature Type:  \($f[$fFeature] | v)\n" +
+    "Request Type:  \($f[$fRequest] | v)\n" +
     "Status:        \($f.status.name)\n" +
     "Resolution:    \($f.resolution.name // "Unresolved")\n" +
-    "Story State:   \($f.customfield_11700 | v)\n" +
+    "Story State:   \($f[$fState] | v)\n" +
     "Priority:      \($f.priority.name // "(none)")\n" +
     "Assignee:      \($f.assignee.displayName // "Unassigned")\n" +
-    "Sprint:        \(($f.customfield_10104 // $f.customfield_10000 // ["(none)"])[-1])\n" +
-    "Epic:          \(if ($f.customfield_10100 // $f.customfield_10001) then "\($f.customfield_10100 // $f.customfield_10001) - \($epics[$f.customfield_10100 // $f.customfield_10001] // "?")" else "(none)" end)\n" +
+    "Sprint:        \(($f[$fSprint] // ["(none)"])[-1])\n" +
+    "Epic:          \(if $f[$fEpic] then "\($f[$fEpic]) - \($epics[$f[$fEpic]] // "?")" else "(none)" end)\n" +
     "Labels:        \($f.labels | v)\n" +
     "Components:    \($f.components | v)\n" +
     "Fix Version:   \($f.fixVersions | v)\n" +
-    "Story Points:  \(($f.customfield_10106 // $f.customfield_10100) | v)\n" +
+    "Story Points:  \($f[$fPoints] | v)\n" +
     "Due Date:      \($f.duedate | v)\n" +
-    "Target Start:  \(($f.customfield_11602 // $f.customfield_11704) | v)\n" +
-    "Target End:    \(($f.customfield_11603 // $f.customfield_11705) | v)\n" +
+    "Target Start:  \($f[$fStart] | v)\n" +
+    "Target End:    \($f[$fEnd] | v)\n" +
     "Summary:       \($f.summary)\n" +
     "Description:\n\($f.description // "(none)")\n" +
-    "Acceptance Criteria:\n\(($f.customfield_10200 // $f.customfield_10500) // "(none)")\n" +
-    (if ($f.customfield_13214 | v) != "(none)" then "Resolution Description: \($f.customfield_13214)\n" else "" end) +
+    "Acceptance Criteria:\n\($f[$fAccept] // "(none)")\n" +
+    (if ($f[$fResDesc] | v) != "(none)" then "Resolution Description: \($f[$fResDesc])\n" else "" end) +
     "Links:\n" + (if ($f.issuelinks | length) > 0 then ($f.issuelinks | map(link) | join("\n")) else "  (none)" end) + "\n" +
     (if ($f.comment.comments | length) > 0 then
       "Comments:\n" + ($f.comment.comments | map("  [\(.author.displayName // .author.name)] \(.body)") | join("\n")) + "\n"
     else "" end) +
     "----------------------------------------"
-  ' <<<"$ISSUES_JSON" | sed -E 's/^Sprint:.*id=([0-9]+),.*name=([^,]+),.*state=([A-Z]+).*$/Sprint:        id=\1 name=\2 state=\3/'
+  ' <<<"$ISSUES_JSON" | sed -E -e 's/^Sprint:.*id=([0-9]+),.*name=([^,]+),.*state=([A-Z]+).*$/Sprint:        id=\1 name=\2 state=\3/' \
+    -e 's/^Sprint:.*id=([0-9]+),.*state=([A-Z]+),.*name=([^,]+),.*$/Sprint:        id=\1 name=\3 state=\2/'
   exit 0
 fi
 
 if [[ "$ACTION" == "refine" ]]; then
   RESPONSE=$(curl -s -w '\n%{http_code}' \
     -H "Authorization: Bearer $JIRA_PAT" \
-    "${JIRA_BASE_URL}/rest/api/2/issue/${ISSUE_KEY}?fields=${DETAIL_FIELDS},customfield_10006")
+    "${JIRA_BASE_URL}/rest/api/2/issue/${ISSUE_KEY}?fields=${DETAIL_FIELDS}${F_DEV_INFO:+,$F_DEV_INFO}")
 
   HTTP_CODE=$(tail -n1 <<<"$RESPONSE")
   RESPONSE_BODY=$(sed '$d' <<<"$RESPONSE")
@@ -846,7 +792,14 @@ if [[ "$ACTION" == "refine" ]]; then
   EPICS_JSON=$(fetch_epic_names "$ISSUES_JSON")
   unset JIRA_PAT
 
-  jq -r --arg base "$JIRA_BASE_URL" --argjson epics "$EPICS_JSON" '
+  jq -r --arg base "$JIRA_BASE_URL" --argjson epics "$EPICS_JSON" "${JQF[@]}" \
+    --argjson pri "$(json_list "${REFINE_PRIORITIES:-}")" \
+    --argjson fts "$(json_list "${REFINE_FEATURE_TYPES:-}")" \
+    --argjson rts "$(json_list "${REFINE_REQUEST_TYPES:-}")" \
+    --argjson evals "$(json_list "${REFINE_EVALUATIONS:-}")" \
+    --argjson userstory "$([[ "${REFINE_USER_STORY:-}" == "yes" ]] && echo true || echo false)" \
+    --arg draft "${REFINE_DRAFT_STATE:-Draft}" \
+    --arg doc "${REFINE_DOC:-}" '
     def blank: . == null or . == [] or ((type == "string") and (gsub("\\s"; "") == ""));
     def val: if type == "object" then .value else . end;
     def cap: ascii_downcase | (.[0:1] | ascii_upcase) + .[1:];
@@ -859,57 +812,60 @@ if [[ "$ACTION" == "refine" ]]; then
     (($f.description // "") | gsub("[*{}_]"; "") | gsub(":"; " ") | gsub("[ \\t]+"; " ")) as $d |
     ($d | ascii_downcase) as $dl |
     ($f.status.statusCategory.key == "done" or $f.resolution != null) as $done |
-    ([($f.customfield_10006 // "") | tostring | capture("pullrequest=.*?stateCount=(?<n>[0-9]+)") | .n] | .[0] // "?") as $prs |
-    ["Blocker","Critical","High","Medium","Low"] as $pri |
-    ["Feature","Enabler","Spike","None"] as $fts |
-    ["Development","Enhancement","Modernization","Research","Sustainment","Technical Debt","Other"] as $rts |
+    ([($f[$fDev] // "") | tostring | capture("pullrequest=.*?stateCount=(?<n>[0-9]+)") | .n] | .[0] // "?") as $prs |
 
     [
       {s: (if $f.summary | blank then "MISSING" else "OK" end), n: "Title", x: ($f.summary // "add a summary title")},
 
       ($f.priority.name as $p |
-        if $p == null then {s: "MISSING", n: "Priority", x: "set one of \($pri | join("/"))"}
+        if ($pri | length) == 0 then empty
+        elif $p == null then {s: "MISSING", n: "Priority", x: "set one of \($pri | join("/"))"}
         elif ($pri | index($p)) then {s: "OK", n: "Priority", x: $p}
         else {s: "GAP", n: "Priority", x: "\($p) is not one of \($pri | join("/"))"} end),
 
-      ([ (if ($dl | test("\\bas an?\\b")) then empty else "As a" end),
+      (if $userstory | not then empty else
+       ([ (if ($dl | test("\\bas an?\\b")) then empty else "As a" end),
          (if ($dl | test("\\bi want to\\b")) then empty else "I want to" end),
          (if ($dl | test("\\bso that\\b")) then empty else "So that" end) ] as $m |
         {s: (if ($m | length) == 0 then "OK" elif ($m | length) == 3 then "MISSING" else "GAP" end),
          n: "User story",
-         x: (if ($m | length) == 0 then "As a / I want to / So that present" else "missing: " + ($m | join(", ")) end)}),
+         x: (if ($m | length) == 0 then "As a / I want to / So that present" else "missing: " + ($m | join(", ")) end)}) end),
 
-      ([["Complexity", rating($d; "complexity")], ["Volume", rating($d; "volume")], ["Risk", rating($d; "\\brisk\\b")]] as $r |
+      (if ($evals | length) == 0 then empty else
+       ([$evals[] as $e | [$e, rating($d; "\\b" + ($e | ascii_downcase) + "\\b")]] as $r |
         [$r[] | select(.[1] == null) | .[0]] as $m |
-        (($dl | index("so that")) as $st | ($dl | index("complexity")) as $cx | ($st != null and $cx != null and $cx < $st)) as $early |
-        {s: (if ($m | length) == 3 then "MISSING" elif ($m | length) > 0 or $early then "GAP" else "OK" end),
+        (($dl | index("so that")) as $st | ($dl | index($evals[0] | ascii_downcase)) as $cx | ($st != null and $cx != null and $cx < $st)) as $early |
+        {s: (if ($m | length) == ($evals | length) then "MISSING" elif ($m | length) > 0 or $early then "GAP" else "OK" end),
          n: "Evaluation",
          x: (($r | map("\(.[0])=\(.[1] // "none")") | join(", "))
              + (if ($m | length) > 0 then " - needs Low/Medium/High for: " + ($m | join(", ")) else "" end)
-             + (if $early then " - move after the user story" else "" end))}),
+             + (if $early then " - move after the user story" else "" end))}) end),
 
-      (($f.customfield_10500 // "") as $ac |
-        if ($ac | blank) then {s: "MISSING", n: "Acceptance crit.", x: "add GIVEN/WHEN/THEN (or checklist) criteria"}
+      (($f[$fAccept] // "") as $ac |
+        if $fAccept == "" then empty
+        elif ($ac | blank) then {s: "MISSING", n: "Acceptance crit.", x: "add GIVEN/WHEN/THEN (or checklist) criteria"}
         elif ($ac | test("(?i)\\bgiven\\b") and test("(?i)\\bwhen\\b") and test("(?i)\\bthen\\b")) then {s: "OK", n: "Acceptance crit.", x: "GIVEN/WHEN/THEN"}
         else {s: "OK", n: "Acceptance crit.", x: "checklist - use GIVEN/WHEN/THEN where possible"} end),
 
-      (($f.customfield_23300 | val) as $ft |
-        if $ft == null then {s: "MISSING", n: "Feature type", x: "set one of \($fts | join("/"))"}
+      (($f[$fFeature] | val) as $ft |
+        if $fFeature == "" or ($fts | length) == 0 then empty
+        elif $ft == null then {s: "MISSING", n: "Feature type", x: "set one of \($fts | join("/"))"}
         elif ($fts | index($ft)) then {s: "OK", n: "Feature type", x: $ft}
         else {s: "GAP", n: "Feature type", x: "\($ft) is not one of \($fts | join("/"))"} end),
 
-      (($f.customfield_16455 | val) as $rt |
-        if $rt == null then {s: "MISSING", n: "Request type", x: "set one of \($rts | join("/"))"}
+      (($f[$fRequest] | val) as $rt |
+        if $fRequest == "" or ($rts | length) == 0 then empty
+        elif $rt == null then {s: "MISSING", n: "Request type", x: "set one of \($rts | join("/"))"}
         elif ($rts | index($rt)) then {s: "OK", n: "Request type", x: $rt}
         else {s: "GAP", n: "Request type", x: "\($rt) is not one of \($rts | join("/"))"} end)
     ] as $std |
 
     [
       (if $done and $prs == "0" then {s: "WARN", n: "Pull request", x: "issue is resolved but no pull request is linked"} else empty end),
-      (if $done and ($f.customfield_13214 | blank | not) then {s: "WARN", n: "Resolution desc.", x: "\"\($f.customfield_13214)\" (Resolution: \($f.resolution.name // "none")) - confirm it supports closing"} else empty end),
-      (if $done and (($f.customfield_11700 | val) == "Draft") then {s: "WARN", n: "Story state", x: "Draft on a resolved issue"} else empty end),
-      (if $f.customfield_10001 == null then {s: "WARN", n: "Epic", x: "no Epic Link"} else empty end),
-      (if $f.customfield_10000 | blank then {s: "WARN", n: "Sprint", x: "not in a sprint"} else empty end),
+      (if $fResDesc != "" and $done and ($f[$fResDesc] | blank | not) then {s: "WARN", n: "Resolution desc.", x: "\"\($f[$fResDesc])\" (Resolution: \($f.resolution.name // "none")) - confirm it supports closing"} else empty end),
+      (if $fState != "" and $done and (($f[$fState] | val) == $draft) then {s: "WARN", n: "Story state", x: "\($draft) on a resolved issue"} else empty end),
+      (if $fEpic != "" and $f[$fEpic] == null then {s: "WARN", n: "Epic", x: "no Epic Link"} else empty end),
+      (if $fSprint != "" and ($f[$fSprint] | blank) then {s: "WARN", n: "Sprint", x: "not in a sprint"} else empty end),
       (if $f.assignee == null then {s: "WARN", n: "Assignee", x: "unassigned"} else empty end),
       (if $f.duedate == null then {s: "WARN", n: "Due date", x: "not set"} else empty end),
       (if $f.fixVersions | blank then {s: "WARN", n: "Fix version", x: "not set"} else empty end)
@@ -918,8 +874,8 @@ if [[ "$ACTION" == "refine" ]]; then
     ([$std[], $con[]] | map(.s)) as $all |
     "Refinement check: \($i.key) - \($f.summary)\n" +
     "\($base)/browse/\($i.key)\n" +
-    "Status: \($f.status.name) | Resolution: \($f.resolution.name // "Unresolved") | Epic: \(if $f.customfield_10001 then "\($f.customfield_10001) - \($epics[$f.customfield_10001] // "?")" else "(none)" end)\n\n" +
-    "Standard (.github/prompts/refine-eawm.prompt.md):\n" + ($std | map(row) | join("\n")) + "\n\n" +
+    "Status: \($f.status.name) | Resolution: \($f.resolution.name // "Unresolved") | Epic: \(if $f[$fEpic] then "\($f[$fEpic]) - \($epics[$f[$fEpic]] // "?")" else "(none)" end)\n\n" +
+    "Standard\(if $doc != "" then " (" + $doc + ")" else "" end):\n" + ($std | map(row) | join("\n")) + "\n\n" +
     "Consistency:\n" + (if ($con | length) == 0 then "  (no issues found)" else ($con | map(row) | join("\n")) end) + "\n\n" +
     "Totals: \([$all[] | select(. == "OK")] | length) OK, \([$all[] | select(. == "GAP")] | length) GAP, \([$all[] | select(. == "MISSING")] | length) MISSING, \([$all[] | select(. == "WARN")] | length) WARN"
   ' <<<"$ISSUES_JSON"
@@ -1032,7 +988,7 @@ if [[ "$ACTION" == "futureactivity" ]]; then
 
   RESPONSE=$(curl -s -w '\n%{http_code}' \
     -H "Authorization: Bearer ${JIRA_PAT}" \
-    "${JIRA_BASE_URL}/rest/api/2/search?jql=${ENCODED_JQL}&fields=summary,status,issuetype,description,customfield_10000&maxResults=100")
+    "${JIRA_BASE_URL}/rest/api/2/search?jql=${ENCODED_JQL}&fields=summary,status,issuetype,description${F_SPRINT:+,$F_SPRINT}&maxResults=100")
 
   HTTP_CODE=$(tail -n1 <<<"$RESPONSE")
   RESPONSE_BODY=$(sed '$d' <<<"$RESPONSE")
@@ -1050,20 +1006,21 @@ if [[ "$ACTION" == "futureactivity" ]]; then
     exit 0
   fi
 
-  # customfield_10000 (Sprint) values come back as greenhopper Sprint
+  # The Sprint field (profile F_SPRINT) values come back as greenhopper Sprint
   # object toString()s, same as 'mysprint' - pull out id/name/state with
   # a small regex rather than parsing it as JSON.
-  jq -r --arg base "$JIRA_BASE_URL" '
+  jq -r --arg base "$JIRA_BASE_URL" "${JQF[@]}" '
     .issues[] |
     "Key:         \(.key)\n" +
     "URL:         \($base)/browse/\(.key)\n" +
     "Type:        \(.fields.issuetype.name)\n" +
     "Status:      \(.fields.status.name)\n" +
-    "Sprint:      \((.fields.customfield_10000 // ["(none)"])[-1])\n" +
+    "Sprint:      \((.fields[$fSprint] // ["(none)"])[-1])\n" +
     "Summary:     \(.fields.summary)\n" +
     "Description:\n\(.fields.description // "(none)")\n" +
     "----------------------------------------"
-  ' <<<"$RESPONSE_BODY" | sed -E 's/^Sprint:.*id=([0-9]+),.*name=([^,]+),.*state=([A-Z]+).*$/Sprint:      id=\1 name=\2 state=\3/'
+  ' <<<"$RESPONSE_BODY" | sed -E -e 's/^Sprint:.*id=([0-9]+),.*name=([^,]+),.*state=([A-Z]+).*$/Sprint:      id=\1 name=\2 state=\3/' \
+    -e 's/^Sprint:.*id=([0-9]+),.*state=([A-Z]+),.*name=([^,]+),.*$/Sprint:      id=\1 name=\3 state=\2/'
   exit 0
 fi
 
@@ -1163,6 +1120,8 @@ if [[ "$ACTION" == "removelabel" ]]; then
 fi
 
 if [[ "$ACTION" == "scorecard" ]]; then
+  validate text "$IT_STORY" "IT_STORY"; validate text "$IT_BUG" "IT_BUG"
+  SC_DONE_JQL="$(jql_list "$ST_DONE_LIST")"
   M_START="${SC_MONTH}-01"
   M_END=$(date -d "${M_START} +1 month" +%Y-%m-%d)
   P="$SC_PROJECT"
@@ -1197,10 +1156,10 @@ if [[ "$ACTION" == "scorecard" ]]; then
   }
 
   # Lead / cycle time
-  LC_JQL="project = ${P} AND issuetype in (Story, Bug) AND statusCategory = Done AND ((resolved >= \"${M_START}\" AND resolved < \"${M_END}\") OR status changed to (Resolved, Closed) during (\"${M_START}\", \"${M_END}\"))"
+  LC_JQL="project = ${P} AND issuetype in (\"${IT_STORY}\", \"${IT_BUG}\") AND statusCategory = Done AND ((resolved >= \"${M_START}\" AND resolved < \"${M_END}\") OR status changed to (${SC_DONE_JQL}) during (\"${M_START}\", \"${M_END}\"))"
   sc_fetch "$LC_JQL" "issuetype,created,resolutiondate" changelog "$SC_TMP/lc.ndjson" || exit 1
   SC_QUERIES+=("Lead/Cycle candidates|$LC_JQL")
-  LC=$(jq -s --arg m "$SC_MONTH" '
+  LC=$(jq -s --arg m "$SC_MONTH" --arg story "$IT_STORY" --arg bug "$IT_BUG" --argjson done "$(json_list "$ST_DONE_LIST")" --argjson active "$(json_list "$ST_ACTIVE_LIST")" '
     def ts: (.[0:19] + "Z" | fromdateiso8601) as $t
       | .[-5:] as $o
       | (($o[1:3] | tonumber) * 3600 + ($o[3:5] | tonumber) * 60) as $off
@@ -1209,23 +1168,23 @@ if [[ "$ACTION" == "scorecard" ]]; then
     [ .[]
       | [ (.changelog.histories // [])[] | .created as $c | .items[]
           | select(.field == "status") | {c: $c, to: .toString} ] as $moves
-      | ([ $moves[] | select(.to == "Resolved" or .to == "Closed") | .c ]
+      | ([ $moves[] | select(.to | IN($done[])) | .c ]
           + [ .fields.resolutiondate // empty ]
           | map({c: ., t: ts}) | min_by(.t)) as $end
       | select($end != null and $end.c[0:7] == $m)
-      | ([ $moves[] | select(.to | IN("In Work", "In Progress", "Peer Review", "In Test")) | .c | ts ] | min) as $start
+      | ([ $moves[] | select(.to | IN($active[])) | .c | ts ] | min) as $start
       | { type: .fields.issuetype.name,
           lead: (($end.t - (.fields.created | ts)) / 86400),
           cycle: (if $start != null and $start <= $end.t then ($end.t - $start) / 86400 else null end) }
     ] as $rows
-    | { story_lead:  ([ $rows[] | select(.type == "Story") | .lead ] | avg),
-        bug_lead:    ([ $rows[] | select(.type == "Bug") | .lead ] | avg),
+    | { story_lead:  ([ $rows[] | select(.type == $story) | .lead ] | avg),
+        bug_lead:    ([ $rows[] | select(.type == $bug) | .lead ] | avg),
         all_lead:    ([ $rows[].lead ] | avg),
-        story_cycle: ([ $rows[] | select(.type == "Story" and .cycle != null) | .cycle ] | avg),
-        bug_cycle:   ([ $rows[] | select(.type == "Bug" and .cycle != null) | .cycle ] | avg),
+        story_cycle: ([ $rows[] | select(.type == $story and .cycle != null) | .cycle ] | avg),
+        bug_cycle:   ([ $rows[] | select(.type == $bug and .cycle != null) | .cycle ] | avg),
         all_cycle:   ([ $rows[] | select(.cycle != null) | .cycle ] | avg),
-        n_story:     ([ $rows[] | select(.type == "Story") ] | length),
-        n_bug:       ([ $rows[] | select(.type == "Bug") ] | length),
+        n_story:     ([ $rows[] | select(.type == $story) ] | length),
+        n_bug:       ([ $rows[] | select(.type == $bug) ] | length),
         no_cycle:    ([ $rows[] | select(.cycle == null) ] | length) }
   ' "$SC_TMP/lc.ndjson")
 
@@ -1245,10 +1204,11 @@ if [[ "$ACTION" == "scorecard" ]]; then
         names: ([ $in[].name ] | join(", ")) }
   ' "$SC_TMP/versions.json")
   REL_IDS=$(jq -r '.ids' <<<"$REL")
+  [[ -z "$REL_IDS" ]] || validate idlist "$REL_IDS" "release ids"
 
   # Defect severity (by Priority)
-  BUG_CREATED="project = ${P} AND issuetype = Bug AND created >= \"${M_START}\" AND created < \"${M_END}\""
-  declare -A SEV_PRI=([1]="Blocker, Critical" [2]="High" [3]="Medium" [4]="Low")
+  BUG_CREATED="project = ${P} AND issuetype = \"${IT_BUG}\" AND created >= \"${M_START}\" AND created < \"${M_END}\""
+  declare -A SEV_PRI=([1]="$(jql_list "${SEV1_PRIORITIES:-Blocker,Critical}")" [2]="$(jql_list "${SEV2_PRIORITIES:-High}")" [3]="$(jql_list "${SEV3_PRIORITIES:-Medium}")" [4]="$(jql_list "${SEV4_PRIORITIES:-Low}")")
   declare -A SEV
   for s in 1 2 3 4; do
     q="${BUG_CREATED} AND priority in (${SEV_PRI[$s]})"
@@ -1259,28 +1219,33 @@ if [[ "$ACTION" == "scorecard" ]]; then
   SEV_UNMAPPED=$(( BUG_TOTAL - SEV[1] - SEV[2] - SEV[3] - SEV[4] ))
 
   # Red zone risks
-  RISK_JQL="project = ${P} AND issuetype = Risk AND statusCategory != Done"
-  sc_fetch "$RISK_JQL" "customfield_16485,customfield_16486" "" "$SC_TMP/risk.ndjson" || exit 1
-  SC_QUERIES+=("Open risks (filtered to High client-side)|$RISK_JQL")
-  # Exposure fields come back as a Java toString, e.g. "Exposure{id=84, name='High', ...}".
-  RED=$(jq -s '
-    def exposure: if . == null then null elif type == "object" then .name
-      else ([ tostring | capture("name=.(?<n>[A-Za-z ]+)") ][0].n) end;
-    [ .[] | ((.fields.customfield_16486 | exposure) // (.fields.customfield_16485 | exposure))
-      | select(. != null and test("High$")) ] | length
-  ' "$SC_TMP/risk.ndjson")
+  # Only when the profile defines the Risk issue type and its exposure fields.
+  RED="N/A"
+  if [[ -n "$IT_RISK" && ( -n "${F_RISK_RESIDUAL:-}" || -n "${F_RISK_INHERENT:-}" ) ]]; then
+    validate text "$IT_RISK" "IT_RISK"
+    RISK_JQL="project = ${P} AND issuetype = \"${IT_RISK}\" AND statusCategory != Done"
+    sc_fetch "$RISK_JQL" "${F_RISK_RESIDUAL:-},${F_RISK_INHERENT:-}" "" "$SC_TMP/risk.ndjson" || exit 1
+    SC_QUERIES+=("Open risks (filtered to High client-side)|$RISK_JQL")
+    # Exposure fields can come back as a Java toString, e.g. "Exposure{id=84, name='High', ...}".
+    RED=$(jq -s --arg res "${F_RISK_RESIDUAL:-}" --arg inh "${F_RISK_INHERENT:-}" '
+      def exposure: if . == null then null elif type == "object" then .name
+        else ([ tostring | capture("name=.(?<n>[A-Za-z ]+)") ][0].n) end;
+      [ .[] | ((.fields[$res] | exposure) // (.fields[$inh] | exposure))
+        | select(. != null and test("High$")) ] | length
+    ' "$SC_TMP/risk.ndjson")
+  fi
 
   # Throughput
-  q="project = ${P} AND issuetype = Story AND created >= \"${M_START}\" AND created < \"${M_END}\""
+  q="project = ${P} AND issuetype = \"${IT_STORY}\" AND created >= \"${M_START}\" AND created < \"${M_END}\""
   STORIES_ADDED=$(sc_count "$q") || exit 1
   SC_QUERIES+=("Stories added|$q")
   STORIES_REL=0
   BUGS_REL=0
   if [[ -n "$REL_IDS" ]]; then
-    q="project = ${P} AND issuetype = Story AND statusCategory = Done AND fixVersion in (${REL_IDS})"
+    q="project = ${P} AND issuetype = \"${IT_STORY}\" AND statusCategory = Done AND fixVersion in (${REL_IDS})"
     STORIES_REL=$(sc_count "$q") || exit 1
     SC_QUERIES+=("Stories released|$q")
-    q="project = ${P} AND issuetype = Bug AND statusCategory = Done AND fixVersion in (${REL_IDS})"
+    q="project = ${P} AND issuetype = \"${IT_BUG}\" AND statusCategory = Done AND fixVersion in (${REL_IDS})"
     BUGS_REL=$(sc_count "$q") || exit 1
     SC_QUERIES+=("Defect fixes released|$q")
   fi
@@ -1323,7 +1288,7 @@ if [[ "$ACTION" == "scorecard" ]]; then
     "$BUGS_REL"
   )
 
-  echo "${P} Product Scorecard - ${SC_MONTH}"
+  echo "${P} ${SC_TITLE:-Product Scorecard} - ${SC_MONTH}"
   echo "========================================================================"
   for i in "${!HEADERS[@]}"; do
     printf '  %-46s %s\n' "${HEADERS[$i]}" "${VALUES[$i]}"
@@ -1331,11 +1296,12 @@ if [[ "$ACTION" == "scorecard" ]]; then
   echo
   echo "Notes:"
   echo "  Lead/cycle sample: $(jq -r '.n_story' <<<"$LC") stories, $(jq -r '.n_bug' <<<"$LC") defects first resolved/closed in ${SC_MONTH};"
-  echo "    $(jq -r '.no_cycle' <<<"$LC") never entered an In Progress status (excluded from cycle time)."
+  echo "    $(jq -r '.no_cycle' <<<"$LC") never entered an active status (excluded from cycle time)."
   echo "  Releases in month: $(na "$(jq -r '.names' <<<"$REL")")"
   echo "  Failed Releases: not tracked in Jira - enter manually."
-  echo "  Sev = Bug priority (Blocker/Critical=1, High=2, Medium=3, Low=4); ${SEV_UNMAPPED} bug(s) created in month had another priority."
-  echo "  Red Zone = open Risks with Residual (else Inherent) risk High, as of $(date +%Y-%m-%d)."
+  echo "  Sev = Bug priority mapped by the profile (SEV1..SEV4_PRIORITIES); ${SEV_UNMAPPED} bug(s) created in month had another priority."
+  if [[ "$RED" == "N/A" ]]; then echo "  Red Zone: not configured in this profile (IT_RISK / F_RISK_RESIDUAL / F_RISK_INHERENT)."
+  else echo "  Red Zone = open Risks with Residual (else Inherent) risk High, as of $(date +%Y-%m-%d)."; fi
   echo
   echo "JQL used:"
   for entry in "${SC_QUERIES[@]}"; do
@@ -1354,6 +1320,7 @@ if [[ "$ACTION" == "scorecard" ]]; then
 fi
 
 if [[ "$ACTION" == "sprintreview" ]]; then
+  need_cfg F_SPRINT "Sprint custom field id"
   SR_TMP=$(mktemp -d)
   trap 'rm -rf "$SR_TMP"' EXIT
   SR_JQL="project = ${SR_PROJECT} AND sprint = ${SR_SPRINT} AND statusCategory != Done AND issuetype not in subTaskIssueTypes()"
@@ -1363,7 +1330,7 @@ if [[ "$ACTION" == "sprintreview" ]]; then
   total=1
   while (( start < total )); do
     curl -s -f -H "Authorization: Bearer ${JIRA_PAT}" \
-      "${JIRA_BASE_URL}/rest/api/2/search?jql=${SR_ENC}&fields=summary,status,issuetype,assignee,components,customfield_10000,issuelinks,comment,created&expand=changelog&maxResults=50&startAt=${start}" \
+      "${JIRA_BASE_URL}/rest/api/2/search?jql=${SR_ENC}&fields=summary,status,issuetype,assignee,components,${F_SPRINT},issuelinks,comment,created&expand=changelog&maxResults=50&startAt=${start}" \
       > "$SR_TMP/page.json" || { echo "ERROR: Jira search failed for JQL: $SR_JQL" >&2; exit 1; }
     total=$(jq -r '.total' "$SR_TMP/page.json")
     got=$(jq -r '.issues | length' "$SR_TMP/page.json")
@@ -1377,17 +1344,21 @@ if [[ "$ACTION" == "sprintreview" ]]; then
     --arg sid "$SR_SPRINT" \
     --arg since "$SR_SINCE" \
     --arg base "$JIRA_BASE_URL" \
-    --arg re 'roll.?over|carr(y|ied).?over|next sprint|FY27Q1|SP-?1\b|move[ds]? to|push(ed)? to' '
+    --arg re "${ROLLOVER_REGEX:-roll.?over|carr(y|ied).?over|next sprint|move[ds]? to|push(ed)? to}" \
+    --arg fSprint "$F_SPRINT" \
+    --arg laneTodo "${LANE_TODO_REGEX:-to.?do}" \
+    --arg lanePlanned "${LANE_PLANNED_REGEX:-planned|not started|backlog|open}" \
+    --arg laneActive "${LANE_ACTIVE_REGEX:-in work|in progress|peer review|in test|in review}" '
     def d: .[0:19] + "Z" | fromdateiso8601;
     def lane: ascii_downcase as $s |
-      if $s | test("to.?do") then "2 Sprint TO-DO"
-      elif $s | test("planned|not started|backlog|open") then "1 Planned / Not Started"
-      elif $s | test("in work|in progress|peer review|in test|in review") then "3 In Progress"
+      if $s | test($laneTodo) then "2 Sprint TO-DO"
+      elif $s | test($lanePlanned) then "1 Planned / Not Started"
+      elif $s | test($laneActive) then "3 In Progress"
       else "4 Other (not Done)" end;
     def snip: gsub("\\s+"; " ") | .[0:200];
     map(
       .fields as $f |
-      ($f.customfield_10000 // []) as $sp |
+      ($f[$fSprint] // []) as $sp |
       (($sp | map(select(test("id=" + $sid + "[,\\]]"))) | .[0]) // "") as $cur |
       (if $since != "" then $since
        else ((try ($cur | capture("startDate=(?<d>[0-9]{4}-[0-9]{2}-[0-9]{2})").d) catch null) // "") end) as $from |
@@ -1442,7 +1413,7 @@ if [[ "$ACTION" == "sprintreview" ]]; then
     "  Total not Done: " + (length | tostring),
     (group_by(.lane)[] | "  " + (.[0].lane | .[2:]) + ": " + (length | tostring)),
     "",
-    "NEEDS COMMENT (Planned / Sprint TO-DO / In Progress, no assignee rollover note):",
+    "NEEDS COMMENT (not Done and no assignee rollover note):",
     ([.[] | select((.lane | startswith("4")) | not) | select(.rollover == null)]
       | if length == 0 then "  none" else .[] | "  " + .key + "  " + .assignee + " <" + .assigneeName + ">  [" + .status + "]" end)
   ' "$SR_TMP/rows.json"
@@ -1534,8 +1505,6 @@ if [[ "$ACTION" == "dates" ]]; then
   unset JIRA_PAT
   exit 0
 fi
-  exit 0
-fi
 
 case "$ACTION" in
   comment)
@@ -1576,9 +1545,14 @@ case "$ACTION" in
     METHOD="POST"
     ;;
   create)
-    EPIC_FIELD="${EPIC_LINK_FIELD:-customfield_10100}"
-    SPRINT_FIELD="${SPRINT_FIELD:-customfield_10104}"
-    EPIC_NAME_FIELD="${EPIC_NAME_FIELD:-customfield_10102}"
+    # Instance-specific field ids come from the profile; fail clearly if an
+    # option needs one the profile does not define.
+    [[ -z "$EPIC_LINK" ]] || need_cfg F_EPIC_LINK "Epic Link field id (for --epic)"
+    [[ -z "$SPRINT_ID" ]] || need_cfg F_SPRINT "Sprint field id (for --sprint)"
+    [[ -z "$EPIC_NAME" ]] || need_cfg F_EPIC_NAME "Epic Name field id (for --epicname)"
+    EPIC_FIELD="${F_EPIC_LINK:-}"
+    SPRINT_FIELD="${F_SPRINT:-}"
+    EPIC_NAME_FIELD="${F_EPIC_NAME:-}"
     BODY_JSON=$(jq -n \
       --arg project "$PROJECT_KEY" \
       --arg issuetype "$ISSUETYPE" \
@@ -1618,7 +1592,8 @@ case "$ACTION" in
     METHOD="POST"
     ;;
   setparent)
-    PARENT_FIELD="${PARENT_LINK_FIELD:-customfield_11601}"
+    need_cfg F_PARENT_LINK "Parent Link field id (Advanced Roadmaps)"
+    PARENT_FIELD="$F_PARENT_LINK"
     BODY_JSON=$(jq -n --arg parent "$PARENT_KEY" --arg field "$PARENT_FIELD" '{fields: {($field): $parent}}')
     URL="${JIRA_BASE_URL}/rest/api/2/issue/${ISSUE_KEY}"
     METHOD="PUT"
