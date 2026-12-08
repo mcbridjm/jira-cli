@@ -1,5 +1,7 @@
 ---
+name: refine-eawm
 description: "Refine an EAWM Jira story: evaluate it against the team's refinement standard and recommend changes (no edits without approval)."
+disable-model-invocation: true
 argument-hint: "EAWM issue key, e.g. EAWM-9295"
 ---
 # Refine EAWM Jira story

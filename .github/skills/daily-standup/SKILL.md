@@ -1,5 +1,7 @@
 ---
+name: daily-standup
 description: "Prepare the EAWM daily stand-up: sprint day, lane counts, and a per-person table to start the call with and add notes to."
+disable-model-invocation: true
 argument-hint: "Optional: sprint name/id or date override"
 ---
 # EAWM daily stand-up report
