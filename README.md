@@ -43,11 +43,11 @@ git-ignored and must never be committed.
 | `search`      | Look up issue(s) by issue key or free text and print their full content |
 | `setparent`   | Set an issue's Advanced Roadmaps "Parent Link" field to nest it (e.g. an Epic) under a parent issue |
 | `removelabel` | Remove a single label from an existing issue, leaving all other labels untouched |
-| `refine`      | Read-only scorecard of an issue against a team refinement standard (OK / GAP / MISSING / WARN) |
+| `refine`      | Read-only scorecard of an issue against the EAWM refinement standard (OK / GAP / MISSING / WARN) |
 | `setcomponent` | Set an existing issue's components field to a single named component (replaces existing components) |
 | `summary`     | Replace an existing issue's summary/title |
 | `dates`       | Print status, resolution date, and per-comment author/timestamp for one or more issues |
-| `scorecard`   | Read-only monthly "Product Scorecard" (lead/cycle time, releases, defect severity, red zone risks, throughput); table + optional CSV |
+| `scorecard`   | Read-only monthly "EAWM Product Scorecard" (lead/cycle time, releases, defect severity, red zone risks, throughput); table + optional CSV |
 | `sprintreview` | Read-only end-of-sprint carryover review of one sprint's not-Done issues, flagging any without an assignee rollover comment; table + optional CSV |
 
 ### Usage
@@ -87,13 +87,13 @@ usage/help text and exits without making any Jira calls.
 ./jira-cli.sh assign PROJ-102 user@example.com
 ./jira-cli.sh mysprint PROJ
 ./jira-cli.sh field sprint
-./jira-cli.sh search PROJ-101
-./jira-cli.sh search "Account Re-use" --project PROJ --sprint
-./jira-cli.sh setparent PROJ-103 PROJ-104
-./jira-cli.sh removelabel PROJ-103 Team5
-./jira-cli.sh refine PROJ-105
-./jira-cli.sh scorecard --month 2026-09 --csv scorecard.csv
-./jira-cli.sh sprintreview 1234 --project PROJ --csv sprint-review.csv
+./jira-cli.sh search EAWM-8812
+./jira-cli.sh search "Account Re-use" --project EAWM --sprint
+./jira-cli.sh setparent EAWM-9246 EAWM-9263
+./jira-cli.sh removelabel EAWM-9246 Team5
+./jira-cli.sh refine EAWM-9295
+./jira-cli.sh scorecard --month 2026-09 --csv eawm-scorecard.csv
+./jira-cli.sh sprintreview 52479 --project EAWM --csv sp7-review.csv
 ```
 
 ## How each action works
@@ -190,14 +190,15 @@ usage/help text and exits without making any Jira calls.
   instead of an error, since the desired end state (label absent)
   already holds.
 - **`refine`** — Read-only. Fetches one issue and scores it against the
-  refinement standard (kept with the team's refinement skill, outside this repo):
+  EAWM refinement standard in
+  [.github/prompts/refine-eawm.prompt.md](.github/prompts/refine-eawm.prompt.md):
   Title, Priority (Blocker/Critical/High/Medium/Low), As a / I want to /
   So that, Complexity/Volume/Risk evaluation rated Low/Medium/High after
   the user story, Acceptance Criteria (GIVEN/WHEN/THEN preferred,
 - **`setcomponent`** — Resolves the component name to its id via `GET /rest/api/2/project/<project-key>/components` (project key taken from the issue key prefix), then `PUT /rest/api/2/issue/<key>` with `{"fields": {"components": [{"id": "<id>"}]}}`. This replaces any existing components on the issue. Fails with a clear error if no component with that exact name exists in the project.
 - **`summary`** — Replace an existing issue's summary/title.
 - **`dates`** — Print status, resolution date, and per-comment author/timestamp for one or more issues.
-- **`scorecard`** — Read-only. Builds the "Product Scorecard" for one calendar month (`--month`, default = last full month; `--project`, default `EAWM`). `--csv <file>` appends a row (writing the header first if the file is new). The JQL behind each count is printed for checking in Jira's issue navigator. Definitions:
+- **`scorecard`** — Read-only. Builds the "EAWM Product Scorecard" for one calendar month (`--month`, default = last full month; `--project`, default `EAWM`). `--csv <file>` appends a row (writing the header first if the file is new). The JQL behind each count is printed for checking in Jira's issue navigator. Definitions:
 
   | Metric | Definition |
   |---|---|

@@ -62,11 +62,11 @@
 #                 parent issue in the Advanced Roadmaps hierarchy)
 #   removelabel - remove a single label from an existing issue's labels
 #                 field, leaving all other labels on the issue untouched
-#   refine      - read-only scorecard of one issue against a team
-#                 refinement standard (see the team's refinement skill),
+#   refine      - read-only scorecard of one issue against the EAWM
+#                 refinement standard (.github/prompts/refine-eawm.prompt.md),
 #                 flagging each item OK / GAP / MISSING plus consistency
 #                 WARNings (e.g. "Feature type: MISSING")
-#   scorecard   - read-only monthly "Product Scorecard" (lead/cycle
+#   scorecard   - read-only monthly "EAWM Product Scorecard" (lead/cycle
 #                 time, releases, defect severity counts, red zone risks,
 #                 backlog/release throughput), printed as a table and
 #                 optionally appended to a CSV file
@@ -122,11 +122,11 @@
 #   ./jira-cli.sh recentactivity --days 14 --project PROJ
 #   ./jira-cli.sh recentactivity --user user@example.com --days 7
 #   ./jira-cli.sh futureactivity
-#   ./jira-cli.sh futureactivity --user user@example.com --project PROJ
-#   ./jira-cli.sh duesoon Infrastructure --project PROJ --days 30
-#   ./jira-cli.sh refine PROJ-105
-#   ./jira-cli.sh scorecard --month 2026-09 --csv scorecard.csv
-#   ./jira-cli.sh sprintreview 1234 --project PROJ --csv sprint-review.csv
+#   ./jira-cli.sh futureactivity --user macklin.mcbride@va.gov --project EAWM
+#   ./jira-cli.sh duesoon Infrastructure --project EAWM --days 30
+#   ./jira-cli.sh refine EAWM-9295
+#   ./jira-cli.sh scorecard --month 2026-09 --csv eawm-scorecard.csv
+#   ./jira-cli.sh sprintreview 52479 --project EAWM --csv sp7-review.csv
 #
 # Notes on 'assign' / create's --assignee (the issue "owner"):
 #   The assignee value must be the Jira account's "name" (username), which
@@ -926,7 +926,7 @@ if [[ "$ACTION" == "refine" ]]; then
     "Refinement check: \($i.key) - \($f.summary)\n" +
     "\($base)/browse/\($i.key)\n" +
     "Status: \($f.status.name) | Resolution: \($f.resolution.name // "Unresolved") | Epic: \(if $f.customfield_10001 then "\($f.customfield_10001) - \($epics[$f.customfield_10001] // "?")" else "(none)" end)\n\n" +
-    "Standard:\n" + ($std | map(row) | join("\n")) + "\n\n" +
+    "Standard (.github/prompts/refine-eawm.prompt.md):\n" + ($std | map(row) | join("\n")) + "\n\n" +
     "Consistency:\n" + (if ($con | length) == 0 then "  (no issues found)" else ($con | map(row) | join("\n")) end) + "\n\n" +
     "Totals: \([$all[] | select(. == "OK")] | length) OK, \([$all[] | select(. == "GAP")] | length) GAP, \([$all[] | select(. == "MISSING")] | length) MISSING, \([$all[] | select(. == "WARN")] | length) WARN"
   ' <<<"$ISSUES_JSON"
