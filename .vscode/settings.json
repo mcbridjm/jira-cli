@@ -1,0 +1,6 @@
+{
+  "chat.agentSkillsLocations": {
+    ".github/skills": true,
+    "eawm/.github/skills": true
+  }
+}

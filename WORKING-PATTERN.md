@@ -73,13 +73,13 @@ so an assistant can read/write Jira issues non-interactively on your behalf.
 
 | Action        | Example |
 |---------------|---------|
-| `comment`     | `./jira-cli.sh comment EAWM-7384 "Applied the fix."` |
-| `description` | `./jira-cli.sh description EAWM-7384 "$(cat new-description.txt)"` |
-| `transition`  | `./jira-cli.sh transition EAWM-7384 "Resolved"` |
-| `create`      | `./jira-cli.sh create EAWM "Summary" "Description" --type Story --assignee adam.schaefer2@va.gov` |
-| `create` (with epic/sprint) | `./jira-cli.sh create EAWM "Summary" "Description" --epic EAWM-8837 --sprint 52476 --assignee adam.schaefer2@va.gov` |
-| `assign`      | `./jira-cli.sh assign EAWM-7385 adam.schaefer2@va.gov` |
-| `mysprint`    | `./jira-cli.sh mysprint EAWM` (also shows each issue's Sprint id/name — use this to find a `--sprint` value) |
+| `comment`     | `./jira-cli.sh comment PROJ-101 "Applied the fix."` |
+| `description` | `./jira-cli.sh description PROJ-101 "$(cat new-description.txt)"` |
+| `transition`  | `./jira-cli.sh transition PROJ-101 "Resolved"` |
+| `create`      | `./jira-cli.sh create PROJ "Summary" "Description" --type Story --assignee user@example.com` |
+| `create` (with epic/sprint) | `./jira-cli.sh create PROJ "Summary" "Description" --epic PROJ-100 --sprint 1234 --assignee user@example.com` |
+| `assign`      | `./jira-cli.sh assign PROJ-102 user@example.com` |
+| `mysprint`    | `./jira-cli.sh mysprint PROJ` (also shows each issue's Sprint id/name — use this to find a `--sprint` value) |
 | `field`       | `./jira-cli.sh field sprint` (looks up custom field ids by name, e.g. Epic Link/Sprint) |
 
 Run the script with no arguments (or `-h`) for the full built-in help text,

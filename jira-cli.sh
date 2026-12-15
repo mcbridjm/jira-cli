@@ -62,11 +62,11 @@
 #                 parent issue in the Advanced Roadmaps hierarchy)
 #   removelabel - remove a single label from an existing issue's labels
 #                 field, leaving all other labels on the issue untouched
-#   refine      - read-only scorecard of one issue against the EAWM
-#                 refinement standard (.github/prompts/refine-eawm.prompt.md),
+#   refine      - read-only scorecard of one issue against a team
+#                 refinement standard (see the team's refinement skill),
 #                 flagging each item OK / GAP / MISSING plus consistency
 #                 WARNings (e.g. "Feature type: MISSING")
-#   scorecard   - read-only monthly "EAWM Product Scorecard" (lead/cycle
+#   scorecard   - read-only monthly "Product Scorecard" (lead/cycle
 #                 time, releases, defect severity counts, red zone risks,
 #                 backlog/release throughput), printed as a table and
 #                 optionally appended to a CSV file
@@ -106,32 +106,32 @@
 #   ./jira-cli.sh dates       <ISSUE-KEY> [ISSUE-KEY...]            [--env <env-file>]
 #
 # Examples:
-#   ./jira-cli.sh comment EAWM-7384 "Applied topology spread constraints."
-#   ./jira-cli.sh description EAWM-7384 "$(cat new-description.txt)"
-#   ./jira-cli.sh transition EAWM-7384 "Resolved"
-#   ./jira-cli.sh create EAWM "Promote topology spread constraints to Production" "$(cat followup-desc.txt)" --type Story --assignee adam.schaefer2@va.gov
-#   ./jira-cli.sh create EAWM "Research OCR true-up" "$(cat desc.txt)" --epic EAWM-8837 --sprint 52476 --assignee adam.schaefer2@va.gov
-#   ./jira-cli.sh create EAWM "WASA support" "$(cat desc.txt)" --labels Infrastructure,WASA --assignee adam.schaefer2@va.gov
-#   ./jira-cli.sh assign EAWM-7385 adam.schaefer2@va.gov
-#   ./jira-cli.sh link EAWM-9200 EAWM-5833 --type Relates
-#   ./jira-cli.sh mysprint EAWM
+#   ./jira-cli.sh comment PROJ-101 "Applied the fix."
+#   ./jira-cli.sh description PROJ-101 "$(cat new-description.txt)"
+#   ./jira-cli.sh transition PROJ-101 "Resolved"
+#   ./jira-cli.sh create PROJ "Follow-up task" "$(cat followup-desc.txt)" --type Story --assignee user@example.com
+#   ./jira-cli.sh create PROJ "Research task" "$(cat desc.txt)" --epic PROJ-100 --sprint 1234 --assignee user@example.com
+#   ./jira-cli.sh create PROJ "Infrastructure support" "$(cat desc.txt)" --labels Infrastructure,Support --assignee user@example.com
+#   ./jira-cli.sh assign PROJ-102 user@example.com
+#   ./jira-cli.sh link PROJ-103 PROJ-104 --type Relates
+#   ./jira-cli.sh mysprint PROJ
 #   ./jira-cli.sh field sprint
-#   ./jira-cli.sh search EAWM-8812
-#   ./jira-cli.sh search "Account Re-use" --project EAWM --sprint
+#   ./jira-cli.sh search PROJ-101
+#   ./jira-cli.sh search "Account Re-use" --project PROJ --sprint
 #   ./jira-cli.sh recentactivity
-#   ./jira-cli.sh recentactivity --days 14 --project EAWM
-#   ./jira-cli.sh recentactivity --user macklin.mcbride@va.gov --days 7
+#   ./jira-cli.sh recentactivity --days 14 --project PROJ
+#   ./jira-cli.sh recentactivity --user user@example.com --days 7
 #   ./jira-cli.sh futureactivity
-#   ./jira-cli.sh futureactivity --user macklin.mcbride@va.gov --project EAWM
-#   ./jira-cli.sh duesoon Infrastructure --project EAWM --days 30
-#   ./jira-cli.sh refine EAWM-9295
-#   ./jira-cli.sh scorecard --month 2026-09 --csv eawm-scorecard.csv
-#   ./jira-cli.sh sprintreview 52479 --project EAWM --csv sp7-review.csv
+#   ./jira-cli.sh futureactivity --user user@example.com --project PROJ
+#   ./jira-cli.sh duesoon Infrastructure --project PROJ --days 30
+#   ./jira-cli.sh refine PROJ-105
+#   ./jira-cli.sh scorecard --month 2026-09 --csv scorecard.csv
+#   ./jira-cli.sh sprintreview 1234 --project PROJ --csv sprint-review.csv
 #
 # Notes on 'assign' / create's --assignee (the issue "owner"):
 #   The assignee value must be the Jira account's "name" (username), which
 #   on this Server/Data Center instance is the user's login (often their
-#   email address, e.g. adam.schaefer2@va.gov) - NOT a Cloud accountId.
+#   email address, e.g. user@example.com) - NOT a Cloud accountId.
 #   You can look it up with:
 #     curl -s -H "Authorization: Bearer $PAT" \
 #       "https://jira.devops.va.gov/rest/api/2/user/search?username=<email>"
@@ -139,8 +139,8 @@
 # Notes on create's --epic / --sprint:
 #   These map to custom fields discovered via the 'field' action on this
 #   instance: Epic Link = customfield_10001 (takes the epic's issue key,
-#   e.g. EAWM-8837) and Sprint = customfield_10000 (takes the sprint's
-#   numeric id, e.g. 52476 - NOT its display name). Run
+#   e.g. PROJ-100) and Sprint = customfield_10000 (takes the sprint's
+#   numeric id, e.g. 1234 - NOT its display name). Run
 #   `./jira-cli.sh mysprint <PROJECT-KEY>` to see the active
 #   sprint's id/name from issues already in it, or
 #   `./jira-cli.sh field sprint` / `field epic` to re-discover the
@@ -148,7 +148,7 @@
 #   instance where custom field ids differ).
 #
 # Notes on 'search':
-#   If the query looks like an issue key (e.g. EAWM-8812 - letters, a dash,
+#   If the query looks like an issue key (e.g. PROJ-101 - letters, a dash,
 #   digits), it is fetched directly via GET /rest/api/2/issue/<key> and its
 #   full content is printed. Otherwise the query is treated as free text
 #   and run as a JQL `text ~ "<query>"` search (Jira's full-text search
@@ -223,7 +223,7 @@
 #   labeled Infrastructure due in the next 30 days") that prints key,
 #   URL, due date, assignee, and full description for each match. Jira's
 #   `duedate` field must actually be set on an issue for it to appear
-#   here; on this instance, EAWM-8762 is an example of an issue with both
+#   here; for example, an issue like PROJ-106 with both
 #   a duedate and the Infrastructure label set.
 #
 # Notes on 'setparent':
@@ -677,7 +677,7 @@ if [[ "$ACTION" == "mysprint" ]]; then
   fi
 
   # customfield_10000 (Sprint) values come back as greenhopper Sprint
-  # object toString()s, e.g. "...,id=52476,...,name=EAWM FY26Q4-SP4
+  # object toString()s, e.g. "...,id=1234,...,name=Team FY26Q4-SP4
   # (8/12-8/25),...,state=ACTIVE,...]" - pull out id/name/state with a
   # small regex rather than parsing it as JSON.
   jq -r --arg base "$JIRA_BASE_URL" '
@@ -734,7 +734,7 @@ fetch_epic_names() {
 }
 
 if [[ "$ACTION" == "search" ]]; then
-  # A bare issue key (e.g. EAWM-8812) is fetched directly; anything else is
+  # A bare issue key (e.g. PROJ-101) is fetched directly; anything else is
   # treated as free text for a JQL full-text search.
   if [[ "$SEARCH_QUERY" =~ ^[A-Za-z][A-Za-z0-9]*-[0-9]+$ ]]; then
     RESPONSE=$(curl -s -w '\n%{http_code}' \
@@ -926,7 +926,7 @@ if [[ "$ACTION" == "refine" ]]; then
     "Refinement check: \($i.key) - \($f.summary)\n" +
     "\($base)/browse/\($i.key)\n" +
     "Status: \($f.status.name) | Resolution: \($f.resolution.name // "Unresolved") | Epic: \(if $f.customfield_10001 then "\($f.customfield_10001) - \($epics[$f.customfield_10001] // "?")" else "(none)" end)\n\n" +
-    "Standard (.github/prompts/refine-eawm.prompt.md):\n" + ($std | map(row) | join("\n")) + "\n\n" +
+    "Standard:\n" + ($std | map(row) | join("\n")) + "\n\n" +
     "Consistency:\n" + (if ($con | length) == 0 then "  (no issues found)" else ($con | map(row) | join("\n")) end) + "\n\n" +
     "Totals: \([$all[] | select(. == "OK")] | length) OK, \([$all[] | select(. == "GAP")] | length) GAP, \([$all[] | select(. == "MISSING")] | length) MISSING, \([$all[] | select(. == "WARN")] | length) WARN"
   ' <<<"$ISSUES_JSON"
