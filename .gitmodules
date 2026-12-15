@@ -1,0 +1,3 @@
+[submodule "eawm"]
+	path = eawm
+	url = https://github.com/mcbridjm/eawm-jira.git
