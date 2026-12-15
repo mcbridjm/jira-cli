@@ -1,15 +1,4 @@
 {
   "servers": {
-    "jira": {
-      "type": "stdio",
-      "command": "powershell",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        "${workspaceFolder}/.vscode/jira-mcp.ps1"
-      ]
-    }
   }
 }

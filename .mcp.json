@@ -1,0 +1,18 @@
+{
+	"mcpServers": {
+		"jira": {
+			"type": "stdio",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"C:\\Users\\VHAALTMcbriM\\Git\\jira-copilot/.vscode/jira-mcp.ps1"
+			],
+			"tools": [
+				"*"
+			]
+		}
+	}
+}
