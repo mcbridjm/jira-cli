@@ -4,4 +4,5 @@ $value = ($line -replace '^\s*(export\s+)?PAT\s*=\s*', '').Trim().Trim('"').Trim
 $env:JIRA_PERSONAL_TOKEN = $value
 $env:JIRA_URL = 'https://jira.devops.va.gov'
 $env:READ_ONLY_MODE = 'false'
-uvx mcp-atlassian
+$exe = Join-Path $env:USERPROFILE '.local\bin\mcp-atlassian.exe'
+if (Test-Path $exe) { & $exe } else { uvx mcp-atlassian==0.24.10 }
