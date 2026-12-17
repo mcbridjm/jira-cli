@@ -3,3 +3,4 @@
 !.env.example
 dormant-cleanup-desc.txt
 IBMJira.env.BAK.txt
+standup-*-*-*.md

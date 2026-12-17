@@ -1,1 +1,1 @@
-For EAWM Jira work, follow [eawm/.github/copilot-instructions.md](../eawm/.github/copilot-instructions.md). Its skills are in `eawm/.github/skills`. If `eawm/` is empty, run `git submodule update --init`.
+For EAWM Jira work, follow [eawm/.github/copilot-instructions.md](../eawm/.github/copilot-instructions.md). Its skills are in `eawm/.github/skills` and are linked into `.github/skills` by `setup.ps1`. If `eawm/` is empty or its skills are missing, run `.\setup.ps1` (it also runs `git submodule update --init`).
